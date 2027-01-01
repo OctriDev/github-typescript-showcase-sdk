@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksMembership } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookOrganizationMemberRemoved` API schema.
+ * organization member_removed event
  */
 export interface WebhookOrganizationMemberRemoved {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "member_removed" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

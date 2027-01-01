@@ -43,12 +43,10 @@ export interface PackagesGetAllPackageVersionsForPackageOwnedByOrgParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param state - The state of the package, either active or deleted.
  */
 export function packagesGetAllPackageVersionsForPackageOwnedByOrg(
@@ -69,7 +67,7 @@ export function packagesGetAllPackageVersionsForPackageOwnedByOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/packages/${encodePathSegment(packageType, "package_type")}/${encodePathSegment(packageName, "package_name")}/versions`,
         operationId: "packagesGetAllPackageVersionsForPackageOwnedByOrg",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -79,19 +77,19 @@ export function packagesGetAllPackageVersionsForPackageOwnedByOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPackageVersion);
               }),
               "PackageVersion",
             ) as PackageVersion[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -143,17 +141,17 @@ export function packagesGetPackageVersionForOrganization(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPackageVersion),
+              checkResponse(response.data, checkPackageVersion),
               "PackageVersion",
             ) as PackageVersion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -205,7 +203,7 @@ export function packagesDeletePackageVersionForOrg(
           `/${encodePathSegment(packageName, "package_name")}` +
           `/versions/${encodePathSegment(packageVersionId, "package_version_id")}`,
         operationId: "packagesDeletePackageVersionForOrg",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -264,7 +262,7 @@ export function packagesRestorePackageVersionForOrg(
           `/${encodePathSegment(packageName, "package_name")}` +
           `/versions/${encodePathSegment(packageVersionId, "package_version_id")}/restore`,
         operationId: "packagesRestorePackageVersionForOrg",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -298,12 +296,10 @@ export interface PackagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser
  * @param packageName - The name of the package.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param state - The state of the package, either active or deleted.
  */
 export function packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
@@ -323,7 +319,7 @@ export function packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
         method: "GET",
         path: `/user/packages/${encodePathSegment(packageType, "package_type")}/${encodePathSegment(packageName, "package_name")}/versions`,
         operationId: "packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -333,19 +329,19 @@ export function packagesGetAllPackageVersionsForPackageOwnedByAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPackageVersion);
               }),
               "PackageVersion",
             ) as PackageVersion[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -393,17 +389,17 @@ export function packagesGetPackageVersionForAuthenticatedUser(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPackageVersion),
+              checkResponse(response.data, checkPackageVersion),
               "PackageVersion",
             ) as PackageVersion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -452,7 +448,7 @@ export function packagesDeletePackageVersionForAuthenticatedUser(
           `/${encodePathSegment(packageName, "package_name")}` +
           `/versions/${encodePathSegment(packageVersionId, "package_version_id")}`,
         operationId: "packagesDeletePackageVersionForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -507,7 +503,7 @@ export function packagesRestorePackageVersionForAuthenticatedUser(
           `/${encodePathSegment(packageName, "package_name")}` +
           `/versions/${encodePathSegment(packageVersionId, "package_version_id")}/restore`,
         operationId: "packagesRestorePackageVersionForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -553,24 +549,24 @@ export function packagesGetAllPackageVersionsForPackageOwnedByUser(
           `/packages/${encodePathSegment(packageType, "package_type")}` +
           `/${encodePathSegment(packageName, "package_name")}/versions`,
         operationId: "packagesGetAllPackageVersionsForPackageOwnedByUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPackageVersion);
               }),
               "PackageVersion",
             ) as PackageVersion[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -617,17 +613,17 @@ export function packagesGetPackageVersionForUser(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPackageVersion),
+              checkResponse(response.data, checkPackageVersion),
               "PackageVersion",
             ) as PackageVersion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -683,7 +679,7 @@ export function packagesDeletePackageVersionForUser(
           `/${encodePathSegment(packageName, "package_name")}` +
           `/versions/${encodePathSegment(packageVersionId, "package_version_id")}`,
         operationId: "packagesDeletePackageVersionForUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -746,7 +742,7 @@ export function packagesRestorePackageVersionForUser(
           `/${encodePathSegment(packageName, "package_name")}` +
           `/versions/${encodePathSegment(packageVersionId, "package_version_id")}/restore`,
         operationId: "packagesRestorePackageVersionForUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

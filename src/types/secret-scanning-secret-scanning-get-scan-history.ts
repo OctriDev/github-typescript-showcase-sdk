@@ -29,25 +29,10 @@ export interface SecretScanningScan {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SecretScanningScanHistory` API schema.
- */
 export interface SecretScanningScanHistory {
-  /**
-   * Optional array value serialized in the `incremental_scans` wire field.
-   */
   incrementalScans?: SecretScanningScan[];
-  /**
-   * Optional array value serialized in the `pattern_update_scans` wire field.
-   */
   patternUpdateScans?: SecretScanningScan[];
-  /**
-   * Optional array value serialized in the `backfill_scans` wire field.
-   */
   backfillScans?: SecretScanningScan[];
-  /**
-   * Optional array value serialized in the `custom_pattern_backfill_scans` wire field.
-   */
   customPatternBackfillScans?: {
     /**
      * The type of scan
@@ -80,9 +65,6 @@ export interface SecretScanningScanHistory {
     patternScope?: string;
     [key: string]: any;
   }[];
-  /**
-   * Optional array value serialized in the `generic_secrets_backfill_scans` wire field.
-   */
   genericSecretsBackfillScans?: SecretScanningScan[];
   [key: string]: any;
 }

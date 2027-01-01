@@ -44,21 +44,18 @@ export interface CodeQualityListFindingsForRepoParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param direction - The direction to sort the results by.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param state - If specified, only code quality findings with this state will
  *   be returned.
  */
@@ -85,19 +82,19 @@ export function codeQualityListFindingsForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCodeQualityFinding);
               }),
               "CodeQualityFinding",
             ) as CodeQualityFinding[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -137,17 +134,17 @@ export function codeQualityGetFinding(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeQualityFinding),
+              checkResponse(response.data, checkCodeQualityFinding),
               "CodeQualityFinding",
             ) as CodeQualityFinding,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -185,10 +182,10 @@ export function codeQualityGetSetup(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "CodeQualitySetup") as CodeQualitySetup),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "CodeQualitySetup") as CodeQualitySetup),
+        response.data,
       ),
   );
 }
@@ -253,7 +250,7 @@ export function codeQualityUpdateSetup(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

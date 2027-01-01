@@ -172,17 +172,17 @@ export function reposCreateForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFullRepository),
+              checkResponse(response.data, checkFullRepository),
               "FullRepository",
             ) as FullRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -208,12 +208,10 @@ export interface ReposListForUserParams {
  *   `full_name`, otherwise `desc`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListForUser(
   config: ClientConfig,
@@ -237,19 +235,19 @@ export function reposListForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMinimalRepository);
               }),
               "MinimalRepository",
             ) as MinimalRepository[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

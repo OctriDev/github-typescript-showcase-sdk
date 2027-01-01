@@ -46,27 +46,22 @@ export function copilotGetCopilotSeatDetailsForUser(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/members/${encodePathSegment(username, "username")}/copilot`,
         operationId: "copilotGetCopilotSeatDetailsForUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotSeatDetails),
+              checkResponse(response.data, checkCopilotSeatDetails),
               "CopilotSeatDetails",
             ) as CopilotSeatDetails,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

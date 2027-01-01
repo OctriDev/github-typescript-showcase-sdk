@@ -50,12 +50,10 @@ export interface ReposListWebhooksParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListWebhooks(
   config: ClientConfig,
@@ -68,7 +66,7 @@ export function reposListWebhooks(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/hooks`,
         operationId: "reposListWebhooks",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -77,19 +75,19 @@ export function reposListWebhooks(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkHook);
               }),
               "Hook",
             ) as Hook[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -168,10 +166,13 @@ export function reposCreateWebhook(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkHook), "Hook") as Hook),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkHook), "Hook") as Hook,
+        ),
+        response.data,
       ),
   );
 }
@@ -205,15 +206,18 @@ export function reposGetWebhook(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/hooks/${encodePathSegment(hookId, "hook_id")}`,
         operationId: "reposGetWebhook",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkHook), "Hook") as Hook),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkHook), "Hook") as Hook,
+        ),
+        response.data,
       ),
   );
 }
@@ -289,10 +293,13 @@ export function reposUpdateWebhook(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkHook), "Hook") as Hook),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkHook), "Hook") as Hook,
+        ),
+        response.data,
       ),
   );
 }
@@ -326,7 +333,7 @@ export function reposDeleteWebhook(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/hooks/${encodePathSegment(hookId, "hook_id")}`,
         operationId: "reposDeleteWebhook",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -368,10 +375,10 @@ export function reposGetWebhookConfigForRepo(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "WebhookConfig") as WebhookConfig),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "WebhookConfig") as WebhookConfig),
+        response.data,
       ),
   );
 }
@@ -425,7 +432,7 @@ export function reposUpdateWebhookConfigForRepo(
 ): SdkPromise<SdkResource<WebhookConfig>> {
   return sdkPromise(
     async () => {
-      if (url != null) {
+      if (url !== undefined) {
         validateUri("url", url);
       }
 
@@ -444,10 +451,10 @@ export function reposUpdateWebhookConfigForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "WebhookConfig") as WebhookConfig),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "WebhookConfig") as WebhookConfig),
+        response.data,
       ),
   );
 }
@@ -474,8 +481,7 @@ export interface ReposListWebhookDeliveriesParams {
  *   the `X-GitHub-Hook-ID` header of a webhook delivery.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param cursor - Used for pagination: the starting delivery from which the page
  *   of deliveries is fetched. Refer to the `link` header for the next and previous
  *   page cursors.
@@ -506,19 +512,19 @@ export function reposListWebhookDeliveries(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkHookDeliveryItem);
               }),
               "HookDeliveryItem",
             ) as HookDeliveryItem[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -565,14 +571,17 @@ export function reposGetWebhookDelivery(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkHookDelivery), "HookDelivery") as HookDelivery,
+            fromWire(
+              checkResponse(response.data, checkHookDelivery),
+              "HookDelivery",
+            ) as HookDelivery,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -619,7 +628,7 @@ export function reposRedeliverWebhookDelivery(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -652,7 +661,7 @@ export function reposPingWebhook(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/hooks/${encodePathSegment(hookId, "hook_id")}/pings`,
         operationId: "reposPingWebhook",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -693,7 +702,7 @@ export function reposTestPushWebhook(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/hooks/${encodePathSegment(hookId, "hook_id")}/tests`,
         operationId: "reposTestPushWebhook",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `ActionsForkPrContributorApproval` API schema.
- */
 export interface ActionsForkPrContributorApproval {
   /**
    * The policy that controls when fork PR workflows require approval from a maintainer.
@@ -23,9 +20,6 @@ export const checkActionsForkPrContributorApproval: ResponseCheck = (value, path
   requireFields(value, path, ["approval_policy"]);
 };
 
-/**
- * Typed representation of the `ActionsForkPrWorkflowsPrivateRepos` API schema.
- */
 export interface ActionsForkPrWorkflowsPrivateRepos {
   /**
    * Whether workflows triggered by pull requests from forks are allowed to run on private repositories.
@@ -56,9 +50,6 @@ export const checkActionsForkPrWorkflowsPrivateRepos: ResponseCheck = (value, pa
   ]);
 };
 
-/**
- * Typed representation of the `ActionsForkPrWorkflowsPrivateReposRequest` API schema.
- */
 export interface ActionsForkPrWorkflowsPrivateReposRequest {
   /**
    * Whether workflows triggered by pull requests from forks are allowed to run on private repositories.

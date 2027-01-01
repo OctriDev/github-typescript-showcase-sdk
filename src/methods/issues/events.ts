@@ -42,12 +42,10 @@ export interface IssuesListEventsForRepoParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListEventsForRepo(
   config: ClientConfig,
@@ -60,7 +58,7 @@ export function issuesListEventsForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/events`,
         operationId: "issuesListEventsForRepo",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -69,19 +67,19 @@ export function issuesListEventsForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkIssueEvent);
               }),
               "IssueEvent",
             ) as IssueEvent[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -115,18 +113,18 @@ export function issuesGetEvent(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/events/${encodePathSegment(eventId, "event_id")}`,
         operationId: "issuesGetEvent",
-        errors: { "403": "BasicError", "404": "BasicError", "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkIssueEvent), "IssueEvent") as IssueEvent,
+          response,
+          () => fromWire(checkResponse(response.data, checkIssueEvent), "IssueEvent") as IssueEvent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -153,12 +151,10 @@ export interface IssuesListEventsParams {
  * @param issueNumber - The number that identifies the issue.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListEvents(
   config: ClientConfig,
@@ -171,7 +167,7 @@ export function issuesListEvents(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/${encodePathSegment(issueNumber, "issue_number")}/events`,
         operationId: "issuesListEvents",
-        errors: { "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -180,12 +176,12 @@ export function issuesListEvents(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, checkIssueEventForIssue);
             }),
             "IssueEventForIssue",

@@ -12,20 +12,13 @@ import { checkTraffic } from "./repos-shared";
  */
 export interface CloneTraffic {
   /**
-   * Required `integer` value serialized in the `count` wire field.
-   *
    * @example 173
    */
   count: number;
   /**
-   * Required `integer` value serialized in the `uniques` wire field.
-   *
    * @example 128
    */
   uniques: number;
-  /**
-   * Required array value serialized in the `clones` wire field.
-   */
   clones: Traffic[];
   [key: string]: any;
 }

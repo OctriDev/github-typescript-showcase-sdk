@@ -2,5 +2,5 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./repos-repository-rule-shared";
-export * from "./repos-repository-rule-params-code-scanning-tool";
+export * from "./repos-repository-rule-params-reviewer";
 export * from "./repos-repository-rule-repos-get-branch-rules";

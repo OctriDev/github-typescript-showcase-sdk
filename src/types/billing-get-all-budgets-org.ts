@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, checkField, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `Budget` API schema.
- */
 export interface Budget {
   /**
    * The unique identifier for the budget
@@ -63,9 +60,6 @@ export interface Budget {
    * A single product or sku to apply the budget to.
    */
   budgetProductSku: string;
-  /**
-   * Required object value serialized in the `budget_alerting` wire field.
-   */
   budgetAlerting: {
     /**
      * Whether alerts are enabled for this budget. Ignored for user-scope as alerting is disabled for them.
@@ -109,9 +103,6 @@ export const checkBudget: ResponseCheck = (value, path) => {
   });
 };
 
-/**
- * Typed representation of the `GetAllBudgets` API schema.
- */
 export interface GetAllBudgets {
   /**
    * Array of budget objects for the enterprise

@@ -59,13 +59,14 @@ export function reposGetReadme(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkContentFile), "ContentFile") as ContentFile,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkContentFile), "ContentFile") as ContentFile,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -115,13 +116,14 @@ export function reposGetReadmeInDirectory(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkContentFile), "ContentFile") as ContentFile,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkContentFile), "ContentFile") as ContentFile,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

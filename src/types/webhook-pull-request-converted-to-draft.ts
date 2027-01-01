@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksNumber } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookPullRequestConvertedToDraft` API schema.
+ * pull_request converted_to_draft event
  */
 export interface WebhookPullRequestConvertedToDraft {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "converted_to_draft" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -40,9 +37,6 @@ export interface WebhookPullRequestConvertedToDraft {
    * organization, or when the event occurs from activity in a repository owned by an organization.
    */
   organization?: OrganizationSimpleWebhooks;
-  /**
-   * Required API value serialized in the `pull_request` wire field.
-   */
   pullRequest: PullRequestWebhook;
   /**
    * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property

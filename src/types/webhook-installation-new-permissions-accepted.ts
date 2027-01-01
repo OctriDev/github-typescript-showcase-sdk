@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { WebhooksRepositories } from "./webhooks-repositories";
 
 /**
- * Typed representation of the `WebhookInstallationNewPermissionsAccepted` API schema.
+ * installation new_permissions_accepted event
  */
 export interface WebhookInstallationNewPermissionsAccepted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "new_permissions_accepted" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -43,9 +40,6 @@ export interface WebhookInstallationNewPermissionsAccepted {
    * when the event occurs from activity in a repository.
    */
   repository?: RepositoryWebhooks;
-  /**
-   * Optional API value serialized in the `requester` wire field.
-   */
   requester?: unknown | null;
   /**
    * A GitHub user.

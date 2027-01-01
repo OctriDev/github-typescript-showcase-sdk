@@ -8,8 +8,6 @@ import { type ResponseCheck, nullWhenMissing, requireFields } from "../response-
  */
 export interface Autolink {
   /**
-   * Required `integer` value serialized in the `id` wire field.
-   *
    * @example 3
    */
   id: number;
@@ -31,9 +29,6 @@ export interface Autolink {
    * @example true
    */
   isAlphanumeric: boolean;
-  /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt?: string | null;
   [key: string]: any;
 }
@@ -85,45 +80,15 @@ export const checkCustomDeploymentRuleApp: ResponseCheck = (value, path) => {
  * An SSH key granting access to a single repository.
  */
 export interface DeployKey {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `key` wire field.
-   */
   key: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
-  /**
-   * Required `string` value serialized in the `title` wire field.
-   */
   title: string;
-  /**
-   * Required `boolean` value serialized in the `verified` wire field.
-   */
   verified: boolean;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `boolean` value serialized in the `read_only` wire field.
-   */
   readOnly: boolean;
-  /**
-   * Optional `string` value serialized in the `added_by` wire field.
-   */
   addedBy?: string | null;
-  /**
-   * Optional `date-time`-formatted value serialized in the `last_used` wire field.
-   */
   lastUsed?: string | null;
-  /**
-   * Optional `boolean` value serialized in the `enabled` wire field.
-   */
   enabled?: boolean;
   [key: string]: any;
 }
@@ -137,181 +102,58 @@ export const checkDeployKey: ResponseCheck = (value, path) => {
  * File Commit
  */
 export interface FileCommit {
-  /**
-   * Required object value serialized in the `content` wire field.
-   */
   content: {
-    /**
-     * Optional `string` value serialized in the `name` wire field.
-     */
     name?: string;
-    /**
-     * Optional `string` value serialized in the `path` wire field.
-     */
     path?: string;
-    /**
-     * Optional `string` value serialized in the `sha` wire field.
-     */
     sha?: string;
-    /**
-     * Optional `integer` value serialized in the `size` wire field.
-     */
     size?: number;
-    /**
-     * Optional `string` value serialized in the `url` wire field.
-     */
     url?: string;
-    /**
-     * Optional `string` value serialized in the `html_url` wire field.
-     */
     htmlUrl?: string;
-    /**
-     * Optional `string` value serialized in the `git_url` wire field.
-     */
     gitUrl?: string;
-    /**
-     * Optional `string` value serialized in the `download_url` wire field.
-     */
     downloadUrl?: string;
-    /**
-     * Optional `string` value serialized in the `type` wire field.
-     */
     type?: string;
-    /**
-     * Optional object value serialized in the `_links` wire field.
-     */
     links?: {
-      /**
-       * Optional `string` value serialized in the `self` wire field.
-       */
       self?: string;
-      /**
-       * Optional `string` value serialized in the `git` wire field.
-       */
       git?: string;
-      /**
-       * Optional `string` value serialized in the `html` wire field.
-       */
       html?: string;
       [key: string]: any;
     };
     [key: string]: any;
   } | null;
-  /**
-   * Required object value serialized in the `commit` wire field.
-   */
   commit: {
-    /**
-     * Optional `string` value serialized in the `sha` wire field.
-     */
     sha?: string;
-    /**
-     * Optional `string` value serialized in the `node_id` wire field.
-     */
     nodeId?: string;
-    /**
-     * Optional `string` value serialized in the `url` wire field.
-     */
     url?: string;
-    /**
-     * Optional `string` value serialized in the `html_url` wire field.
-     */
     htmlUrl?: string;
-    /**
-     * Optional object value serialized in the `author` wire field.
-     */
     author?: {
-      /**
-       * Optional `string` value serialized in the `date` wire field.
-       */
       date?: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `committer` wire field.
-     */
     committer?: {
-      /**
-       * Optional `string` value serialized in the `date` wire field.
-       */
       date?: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string;
       [key: string]: any;
     };
-    /**
-     * Optional `string` value serialized in the `message` wire field.
-     */
     message?: string;
-    /**
-     * Optional object value serialized in the `tree` wire field.
-     */
     tree?: {
-      /**
-       * Optional `string` value serialized in the `url` wire field.
-       */
       url?: string;
-      /**
-       * Optional `string` value serialized in the `sha` wire field.
-       */
       sha?: string;
       [key: string]: any;
     };
-    /**
-     * Optional array value serialized in the `parents` wire field.
-     */
     parents?: {
-      /**
-       * Optional `string` value serialized in the `url` wire field.
-       */
       url?: string;
-      /**
-       * Optional `string` value serialized in the `html_url` wire field.
-       */
       htmlUrl?: string;
-      /**
-       * Optional `string` value serialized in the `sha` wire field.
-       */
       sha?: string;
       [key: string]: any;
     }[];
-    /**
-     * Optional object value serialized in the `verification` wire field.
-     */
     verification?: {
-      /**
-       * Optional `boolean` value serialized in the `verified` wire field.
-       */
       verified?: boolean;
-      /**
-       * Optional `string` value serialized in the `reason` wire field.
-       */
       reason?: string;
-      /**
-       * Optional `string` value serialized in the `signature` wire field.
-       */
       signature?: string | null;
-      /**
-       * Optional `string` value serialized in the `payload` wire field.
-       */
       payload?: string | null;
-      /**
-       * Optional `string` value serialized in the `verified_at` wire field.
-       */
       verifiedAt?: string | null;
       [key: string]: any;
     };
@@ -330,9 +172,6 @@ export const checkFileCommit: ResponseCheck = (value, path) => {
  * A topic aggregates entities that are related to a subject.
  */
 export interface Topic {
-  /**
-   * Required array value serialized in the `names` wire field.
-   */
   names: string[];
   [key: string]: any;
 }
@@ -343,20 +182,11 @@ export const checkTopic: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `Traffic` API schema.
+ * Traffic
  */
 export interface Traffic {
-  /**
-   * Required `date-time`-formatted value serialized in the `timestamp` wire field.
-   */
   timestamp: string;
-  /**
-   * Required `integer` value serialized in the `uniques` wire field.
-   */
   uniques: number;
-  /**
-   * Required `integer` value serialized in the `count` wire field.
-   */
   count: number;
   [key: string]: any;
 }

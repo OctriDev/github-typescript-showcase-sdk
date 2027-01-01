@@ -44,19 +44,19 @@ export function reposListAutolinks(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkAutolink);
               }),
               "Autolink",
             ) as Autolink[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -107,7 +107,7 @@ export function reposCreateAutolink(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/autolinks`,
         operationId: "reposCreateAutolink",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -118,13 +118,13 @@ export function reposCreateAutolink(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAutolink), "Autolink") as Autolink,
+          response,
+          () => fromWire(checkResponse(response.data, checkAutolink), "Autolink") as Autolink,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -157,18 +157,18 @@ export function reposGetAutolink(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/autolinks/${encodePathSegment(autolinkId, "autolink_id")}`,
         operationId: "reposGetAutolink",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkAutolink), "Autolink") as Autolink,
+          response,
+          () => fromWire(checkResponse(response.data, checkAutolink), "Autolink") as Autolink,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -201,7 +201,7 @@ export function reposDeleteAutolink(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/autolinks/${encodePathSegment(autolinkId, "autolink_id")}`,
         operationId: "reposDeleteAutolink",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

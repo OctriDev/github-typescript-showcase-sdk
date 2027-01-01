@@ -81,14 +81,17 @@ export function reposUploadReleaseAsset(
         contentType: "application/octet-stream",
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkReleaseAsset), "ReleaseAsset") as ReleaseAsset,
+            fromWire(
+              checkResponse(response.data, checkReleaseAsset),
+              "ReleaseAsset",
+            ) as ReleaseAsset,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

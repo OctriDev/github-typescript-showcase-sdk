@@ -9,21 +9,15 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksSponsorship } from "./webhooks-security-advisory";
+import type { WebhooksSponsorship } from "./webhooks-rule";
 
 import type { WebhooksChanges8 } from "./webhooks-shared";
 
 /**
- * Typed representation of the `WebhookSponsorshipTierChanged` API schema.
+ * sponsorship tier_changed event
  */
 export interface WebhookSponsorshipTierChanged {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "tier_changed" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: WebhooksChanges8;
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -51,9 +45,6 @@ export interface WebhookSponsorshipTierChanged {
    * A GitHub user.
    */
   sender: SimpleUser;
-  /**
-   * Required object value serialized in the `sponsorship` wire field.
-   */
   sponsorship: WebhooksSponsorship;
   [key: string]: any;
 }

@@ -40,12 +40,10 @@ export interface ActionsListHostedRunnersForOrgParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListHostedRunnersForOrg(
   config: ClientConfig,
@@ -74,12 +72,12 @@ export function actionsListHostedRunnersForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "runners"]);
               checkItems(value, path, "runners", checkActionsHostedRunner);
             }),
@@ -174,17 +172,17 @@ export function actionsCreateHostedRunnerForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsHostedRunner),
+              checkResponse(response.data, checkActionsHostedRunner),
               "ActionsHostedRunner",
             ) as ActionsHostedRunner,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -221,12 +219,12 @@ export function actionsListCustomImagesForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "images"]);
               checkItems(value, path, "images", checkActionsHostedRunnerCustomImage);
             }),
@@ -266,17 +264,17 @@ export function actionsGetCustomImageForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsHostedRunnerCustomImage),
+              checkResponse(response.data, checkActionsHostedRunnerCustomImage),
               "ActionsHostedRunnerCustomImage",
             ) as ActionsHostedRunnerCustomImage,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -345,12 +343,12 @@ export function actionsListCustomImageVersionsForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "image_versions"]);
               checkItems(value, path, "image_versions", checkActionsHostedRunnerCustomImageVersion);
             }),
@@ -399,17 +397,17 @@ export function actionsGetCustomImageVersionForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsHostedRunnerCustomImageVersion),
+              checkResponse(response.data, checkActionsHostedRunnerCustomImageVersion),
               "ActionsHostedRunnerCustomImageVersion",
             ) as ActionsHostedRunnerCustomImageVersion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -484,12 +482,12 @@ export function actionsGetHostedRunnersGithubOwnedImagesForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "images"]);
               checkItems(value, path, "images", checkActionsHostedRunnerCuratedImage);
             }),
@@ -535,12 +533,12 @@ export function actionsGetHostedRunnersPartnerImagesForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "images"]);
               checkItems(value, path, "images", checkActionsHostedRunnerCuratedImage);
             }),
@@ -578,17 +576,17 @@ export function actionsGetHostedRunnersLimitsForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsHostedRunnerLimits),
+              checkResponse(response.data, checkActionsHostedRunnerLimits),
               "ActionsHostedRunnerLimits",
             ) as ActionsHostedRunnerLimits,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -625,12 +623,12 @@ export function actionsGetHostedRunnersMachineSpecsForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "machine_specs"]);
               checkItems(value, path, "machine_specs", checkActionsHostedRunnerMachineSpec);
             }),
@@ -676,12 +674,12 @@ export function actionsGetHostedRunnersPlatformsForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "platforms"]);
             }),
             "actionsGetHostedRunnersPlatformsForOrg response",
@@ -720,17 +718,17 @@ export function actionsGetHostedRunnerForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsHostedRunner),
+              checkResponse(response.data, checkActionsHostedRunner),
               "ActionsHostedRunner",
             ) as ActionsHostedRunner,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -818,17 +816,17 @@ export function actionsUpdateHostedRunnerForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsHostedRunner),
+              checkResponse(response.data, checkActionsHostedRunner),
               "ActionsHostedRunner",
             ) as ActionsHostedRunner,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

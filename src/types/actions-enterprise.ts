@@ -5,9 +5,6 @@
  * Parameters for an organization ID condition
  */
 export interface EnterpriseRulesetConditionsOrganizationIdTarget {
-  /**
-   * Required object value serialized in the `organization_id` wire field.
-   */
   organizationId: {
     /**
      * The organization IDs that the ruleset applies to. One of these IDs must match for the condition to pass.
@@ -22,9 +19,6 @@ export interface EnterpriseRulesetConditionsOrganizationIdTarget {
  * Parameters for an organization name condition
  */
 export interface EnterpriseRulesetConditionsOrganizationNameTarget {
-  /**
-   * Required object value serialized in the `organization_name` wire field.
-   */
   organizationName: {
     /**
      * Array of organization names or patterns to include. One of these patterns must match for the
@@ -60,9 +54,6 @@ export interface EnterpriseRulesetConditionsOrganizationPropertySpec {
  * Parameters for a organization property condition
  */
 export interface EnterpriseRulesetConditionsOrganizationPropertyTarget {
-  /**
-   * Required object value serialized in the `organization_property` wire field.
-   */
   organizationProperty: {
     /**
      * The organization properties and values to include. All of these properties must match for the condition to pass.

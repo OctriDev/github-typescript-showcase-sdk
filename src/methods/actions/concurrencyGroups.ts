@@ -40,14 +40,12 @@ export interface ActionsListConcurrencyGroupsForRepositoryParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListConcurrencyGroupsForRepository(
   config: ClientConfig,
@@ -60,7 +58,7 @@ export function actionsListConcurrencyGroupsForRepository(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/concurrency_groups`,
         operationId: "actionsListConcurrencyGroupsForRepository",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -69,17 +67,17 @@ export function actionsListConcurrencyGroupsForRepository(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkConcurrencyGroupList),
+              checkResponse(response.data, checkConcurrencyGroupList),
               "ConcurrencyGroupList",
             ) as ConcurrencyGroupList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -132,11 +130,11 @@ export function actionsGetConcurrencyGroupForRepository(
 ): SdkPromise<SdkResource<ConcurrencyGroup>> {
   return sdkPromise(
     async () => {
-      if (aheadOfRun != null) {
+      if (aheadOfRun !== undefined) {
         validateRange("ahead_of_run", aheadOfRun, { min: 1 });
       }
 
-      if (aheadOfJob != null) {
+      if (aheadOfJob !== undefined) {
         validateRange("ahead_of_job", aheadOfJob, { min: 1 });
       }
 
@@ -156,17 +154,17 @@ export function actionsGetConcurrencyGroupForRepository(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkConcurrencyGroup),
+              checkResponse(response.data, checkConcurrencyGroup),
               "ConcurrencyGroup",
             ) as ConcurrencyGroup,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -63,19 +63,19 @@ export function orgsExternalPropertiesForReposGetOrganizationAppInstallations(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOrganizationExternalPropertyInstallation);
               }),
               "OrganizationExternalPropertyInstallation",
             ) as OrganizationExternalPropertyInstallation[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -147,17 +147,17 @@ export function orgsExternalPropertiesForReposRegisterOrganizationAppInstallatio
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrganizationExternalPropertyInstallation),
+              checkResponse(response.data, checkOrganizationExternalPropertyInstallation),
               "OrganizationExternalPropertyInstallation",
             ) as OrganizationExternalPropertyInstallation,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -193,19 +193,19 @@ export function orgsExternalPropertiesForReposGetOrganizationDefinitions(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkExternalProperty);
               }),
               "ExternalProperty",
             ) as ExternalProperty[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -384,24 +384,24 @@ export function orgsCustomPropertiesForReposGetOrganizationDefinitions(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/properties/schema`,
         operationId: "orgsCustomPropertiesForReposGetOrganizationDefinitions",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCustomProperty);
               }),
               "CustomProperty",
             ) as CustomProperty[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -444,7 +444,7 @@ export function orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition
         method: "PATCH",
         path: `/orgs/${encodePathSegment(org, "org")}/properties/schema`,
         operationId: "orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinitions",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -454,19 +454,19 @@ export function orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCustomProperty);
               }),
               "CustomProperty",
             ) as CustomProperty[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -495,22 +495,22 @@ export function orgsCustomPropertiesForReposGetOrganizationDefinition(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/properties/schema/${encodePathSegment(customPropertyName, "custom_property_name")}`,
         operationId: "orgsCustomPropertiesForReposGetOrganizationDefinition",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCustomProperty),
+              checkResponse(response.data, checkCustomProperty),
               "CustomProperty",
             ) as CustomProperty,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -562,7 +562,7 @@ export function orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition
         method: "PUT",
         path: `/orgs/${encodePathSegment(org, "org")}/properties/schema/${encodePathSegment(customPropertyName, "custom_property_name")}`,
         operationId: "orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -577,17 +577,17 @@ export function orgsCustomPropertiesForReposCreateOrUpdateOrganizationDefinition
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCustomProperty),
+              checkResponse(response.data, checkCustomProperty),
               "CustomProperty",
             ) as CustomProperty,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -619,7 +619,7 @@ export function orgsCustomPropertiesForReposDeleteOrganizationDefinition(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/properties/schema/${encodePathSegment(customPropertyName, "custom_property_name")}`,
         operationId: "orgsCustomPropertiesForReposDeleteOrganizationDefinition",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -643,19 +643,17 @@ export interface OrgsCustomPropertiesForReposGetOrganizationValuesParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param repositoryQuery - Finds repositories in the organization with a query
  *   containing one or more search keywords and qualifiers. Qualifiers allow you to
  *   limit your search to specific areas of GitHub. The REST API supports the same
  *   qualifiers as the web interface for GitHub. To learn more about the format of
  *   the query, see [Constructing a search
- *   query](https://docs.github.com/rest/search/search#constructing-a-search-query)
- *   . See "[Searching for
+ *   query](https://docs.github.com/rest/search/search#constructing-a-search-query).
+ *   See "[Searching for
  *   repositories](https://docs.github.com/articles/searching-for-repositories/)"
  *   for a detailed list of qualifiers.
  */
@@ -670,7 +668,7 @@ export function orgsCustomPropertiesForReposGetOrganizationValues(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/properties/values`,
         operationId: "orgsCustomPropertiesForReposGetOrganizationValues",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -680,19 +678,19 @@ export function orgsCustomPropertiesForReposGetOrganizationValues(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOrgRepoCustomPropertyValues);
               }),
               "OrgRepoCustomPropertyValues",
             ) as OrgRepoCustomPropertyValues[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

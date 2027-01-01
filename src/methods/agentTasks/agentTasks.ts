@@ -222,15 +222,15 @@ export function agentTasksListTasksForRepo(
 }> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -393,12 +393,12 @@ export function agentTasksListTasksForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["tasks"]);
               checkItems(value, path, "tasks", (value, path) => {
                 requireFields(value, path, ["id", "state", "created_at"]);

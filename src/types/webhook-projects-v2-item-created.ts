@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookProjectsV2ItemCreated` API schema.
+ * Projects v2 Item Created Event
  */
 export interface WebhookProjectsV2ItemCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured

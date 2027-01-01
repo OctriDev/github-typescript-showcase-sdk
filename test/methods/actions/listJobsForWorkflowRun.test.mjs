@@ -19,7 +19,6 @@ import {
 import { configureClient } from "../../../dist/client.js";
 import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../../dist/errors.js";
 import {
-  actionsForceCancelWorkflowRun,
   actionsListJobsForWorkflowRun,
   actionsDownloadWorkflowRunLogs,
   actionsDeleteWorkflowRunLogs,
@@ -28,7 +27,7 @@ import {
   actionsReRunWorkflow,
   actionsReRunWorkflowFailedJobs,
   actionsGetWorkflowRunUsage,
-} from "../../../dist/methods/actions/forceCancelWorkflowRun.js";
+} from "../../../dist/methods/actions/listJobsForWorkflowRun.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
 // the call map below is built here too, and a config-first SDK's call
@@ -40,17 +39,6 @@ let config;
 // the generated part: it encodes each method's real signature (argument order
 // for positional style, the params object otherwise).
 const CALL = {
-  actionsForceCancelWorkflowRun: {
-    route: "actionsForceCancelWorkflowRun",
-    endpoint: "POST /repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel",
-    mediaType: null,
-    invoke: (bag) =>
-      actionsForceCancelWorkflowRun(config, {
-        owner: bag["owner"],
-        repo: bag["repo"],
-        runId: bag["run_id"],
-      }),
-  },
   actionsListJobsForWorkflowRun: {
     route: "actionsListJobsForWorkflowRun",
     endpoint: "GET /repos/{owner}/{repo}/actions/runs/{run_id}/jobs",
@@ -151,7 +139,7 @@ const CALL = {
   },
 };
 
-test("actions/forceCancelWorkflowRun methods reach the mock server and decode its responses", async (t) => {
+test("actions/listJobsForWorkflowRun methods reach the mock server and decode its responses", async (t) => {
   const mock = await startMockServer();
   config = configureClient({ baseUrl: mock.baseUrl });
   void config;

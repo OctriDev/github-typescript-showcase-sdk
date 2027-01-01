@@ -82,17 +82,17 @@ export function reposCreateUsingTemplate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFullRepository),
+              checkResponse(response.data, checkFullRepository),
               "FullRepository",
             ) as FullRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -40,13 +40,11 @@ export interface CopilotSpacesListForOrgParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100).
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor.
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor.
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor.
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor.
  */
 export function copilotSpacesListForOrg(
   config: ClientConfig,
@@ -61,7 +59,7 @@ export function copilotSpacesListForOrg(
 }> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -75,7 +73,7 @@ export function copilotSpacesListForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot-spaces`,
         operationId: "copilotSpacesListForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -86,12 +84,12 @@ export function copilotSpacesListForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["spaces"]);
               checkItems(value, path, "spaces", checkCopilotSpace);
             }),
@@ -194,7 +192,7 @@ export function copilotSpacesCreateForOrg(
 ): SdkPromise<SdkResource<CopilotSpace>> {
   return sdkPromise(
     async () => {
-      if (generalInstructions != null) {
+      if (generalInstructions !== undefined) {
         validateLength("general_instructions", generalInstructions, { max: 4000 });
       }
 
@@ -219,14 +217,17 @@ export function copilotSpacesCreateForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkCopilotSpace), "CopilotSpace") as CopilotSpace,
+            fromWire(
+              checkResponse(response.data, checkCopilotSpace),
+              "CopilotSpace",
+            ) as CopilotSpace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -260,19 +261,22 @@ export function copilotSpacesGetForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}`,
         operationId: "copilotSpacesGetForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkCopilotSpace), "CopilotSpace") as CopilotSpace,
+            fromWire(
+              checkResponse(response.data, checkCopilotSpace),
+              "CopilotSpace",
+            ) as CopilotSpace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -367,7 +371,7 @@ export function copilotSpacesUpdateForOrg(
 ): SdkPromise<SdkResource<CopilotSpace>> {
   return sdkPromise(
     async () => {
-      if (generalInstructions != null) {
+      if (generalInstructions !== undefined) {
         validateLength("general_instructions", generalInstructions, { max: 4000 });
       }
 
@@ -392,14 +396,17 @@ export function copilotSpacesUpdateForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkCopilotSpace), "CopilotSpace") as CopilotSpace,
+            fromWire(
+              checkResponse(response.data, checkCopilotSpace),
+              "CopilotSpace",
+            ) as CopilotSpace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -463,13 +470,11 @@ export interface CopilotSpacesListForUserParams {
  * @param username - The handle for the GitHub user account.
  * @param perPage - The number of results per page (max 100).
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor.
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor.
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor.
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor.
  */
 export function copilotSpacesListForUser(
   config: ClientConfig,
@@ -484,7 +489,7 @@ export function copilotSpacesListForUser(
 }> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -498,7 +503,7 @@ export function copilotSpacesListForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/copilot-spaces`,
         operationId: "copilotSpacesListForUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -509,12 +514,12 @@ export function copilotSpacesListForUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["spaces"]);
               checkItems(value, path, "spaces", checkCopilotSpace);
             }),
@@ -611,7 +616,7 @@ export function copilotSpacesCreateForUser(
 ): SdkPromise<SdkResource<CopilotSpace>> {
   return sdkPromise(
     async () => {
-      if (generalInstructions != null) {
+      if (generalInstructions !== undefined) {
         validateLength("general_instructions", generalInstructions, { max: 4000 });
       }
 
@@ -636,14 +641,17 @@ export function copilotSpacesCreateForUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkCopilotSpace), "CopilotSpace") as CopilotSpace,
+            fromWire(
+              checkResponse(response.data, checkCopilotSpace),
+              "CopilotSpace",
+            ) as CopilotSpace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -675,19 +683,22 @@ export function copilotSpacesGetForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}`,
         operationId: "copilotSpacesGetForUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkCopilotSpace), "CopilotSpace") as CopilotSpace,
+            fromWire(
+              checkResponse(response.data, checkCopilotSpace),
+              "CopilotSpace",
+            ) as CopilotSpace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -777,7 +788,7 @@ export function copilotSpacesUpdateForUser(
 ): SdkPromise<SdkResource<CopilotSpace>> {
   return sdkPromise(
     async () => {
-      if (generalInstructions != null) {
+      if (generalInstructions !== undefined) {
         validateLength("general_instructions", generalInstructions, { max: 4000 });
       }
 
@@ -802,14 +813,53 @@ export function copilotSpacesUpdateForUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkCopilotSpace), "CopilotSpace") as CopilotSpace,
+            fromWire(
+              checkResponse(response.data, checkCopilotSpace),
+              "CopilotSpace",
+            ) as CopilotSpace,
         ),
-        _resp.data,
+        response.data,
       ),
+  );
+}
+
+export type CopilotSpacesDeleteForUserError = BasicError | ValidationError;
+
+export interface CopilotSpacesDeleteForUserParams {
+  username: string;
+  spaceNumber: number;
+}
+
+/**
+ * Deletes a Copilot Space owned by a user. The authenticated user must be the owner of the space.
+ * **Warning:** This action is permanent and cannot be undone. Deleting a space will remove all
+ * associated resources and configurations. OAuth app tokens and personal access tokens (classic)
+ * need the `user` scope to use this endpoint.
+ *
+ * @param username - The handle for the GitHub user account.
+ * @param spaceNumber - The unique identifier of the Copilot Space.
+ */
+export function copilotSpacesDeleteForUser(
+  config: ClientConfig,
+  { username, spaceNumber }: CopilotSpacesDeleteForUserParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<void> {
+  return sdkPromise(
+    () =>
+      sdkRequest<void>({
+        method: "DELETE",
+        path: `/users/${encodePathSegment(username, "username")}/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}`,
+        operationId: "copilotSpacesDeleteForUser",
+        errors: { "404": "BasicError", "422": "ValidationError" },
+        responseDecoder: "empty",
+        ...requestOptions,
+        config,
+      }),
+    () => undefined,
   );
 }

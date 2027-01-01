@@ -39,7 +39,7 @@ export function appsAddRepoToInstallationForAuthenticatedUser(
         method: "PUT",
         path: `/user/installations/${encodePathSegment(installationId, "installation_id")}/repositories/${encodePathSegment(repositoryId, "repository_id")}`,
         operationId: "appsAddRepoToInstallationForAuthenticatedUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -74,7 +74,7 @@ export function appsRemoveRepoFromInstallationForAuthenticatedUser(
         method: "DELETE",
         path: `/user/installations/${encodePathSegment(installationId, "installation_id")}/repositories/${encodePathSegment(repositoryId, "repository_id")}`,
         operationId: "appsRemoveRepoFromInstallationForAuthenticatedUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -95,12 +95,10 @@ export interface AppsListSubscriptionsForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function appsListSubscriptionsForAuthenticatedUser(
   config: ClientConfig,
@@ -113,7 +111,7 @@ export function appsListSubscriptionsForAuthenticatedUser(
         method: "GET",
         path: `/user/marketplace_purchases`,
         operationId: "appsListSubscriptionsForAuthenticatedUser",
-        errors: { "401": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -122,19 +120,19 @@ export function appsListSubscriptionsForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkUserMarketplacePurchase);
               }),
               "UserMarketplacePurchase",
             ) as UserMarketplacePurchase[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -151,12 +149,10 @@ export interface AppsListSubscriptionsForAuthenticatedUserStubbedParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function appsListSubscriptionsForAuthenticatedUserStubbed(
   config: ClientConfig,
@@ -169,7 +165,7 @@ export function appsListSubscriptionsForAuthenticatedUserStubbed(
         method: "GET",
         path: `/user/marketplace_purchases/stubbed`,
         operationId: "appsListSubscriptionsForAuthenticatedUserStubbed",
-        errors: { "401": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -178,19 +174,19 @@ export function appsListSubscriptionsForAuthenticatedUserStubbed(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkUserMarketplacePurchase);
               }),
               "UserMarketplacePurchase",
             ) as UserMarketplacePurchase[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

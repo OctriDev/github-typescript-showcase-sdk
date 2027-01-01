@@ -25,12 +25,10 @@ export interface UsersListSocialAccountsForUserParams {
  * @param username - The handle for the GitHub user account.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListSocialAccountsForUser(
   config: ClientConfig,
@@ -51,14 +49,14 @@ export function usersListSocialAccountsForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkSocialAccount);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

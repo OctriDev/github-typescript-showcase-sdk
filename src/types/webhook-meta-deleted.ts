@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookMetaDeleted` API schema.
+ * meta deleted event
  */
 export interface WebhookMetaDeleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "deleted" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -27,39 +24,15 @@ export interface WebhookMetaDeleted {
    * The deleted webhook. This will contain different keys based on the type of webhook it is: repository, organization, business, app, or GitHub Marketplace.
    */
   hook: {
-    /**
-     * Required `boolean` value serialized in the `active` wire field.
-     */
     active: boolean;
-    /**
-     * Required object value serialized in the `config` wire field.
-     */
     config: {
-      /**
-       * Required enumerated value serialized in the `content_type` wire field.
-       */
       contentType: "json" | "form" | (string & {});
-      /**
-       * Required `string` value serialized in the `insecure_ssl` wire field.
-       */
       insecureSsl: string;
-      /**
-       * Optional `string` value serialized in the `secret` wire field.
-       */
       secret?: string;
-      /**
-       * Required `uri`-formatted value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     };
-    /**
-     * Required `string` value serialized in the `created_at` wire field.
-     */
     createdAt: string;
-    /**
-     * Required array value serialized in the `events` wire field.
-     */
     events: (
       | "*"
       | "branch_protection_rule"
@@ -115,21 +88,9 @@ export interface WebhookMetaDeleted {
       | "projects_v2_item"
       | (string & {})
     )[];
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     type: string;
-    /**
-     * Required `string` value serialized in the `updated_at` wire field.
-     */
     updatedAt: string;
     [key: string]: any;
   };

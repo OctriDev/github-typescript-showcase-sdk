@@ -31,17 +31,8 @@ export interface OrganizationProgrammaticAccessGrant {
    * Permissions requested, categorized by type of permission.
    */
   permissions: {
-    /**
-     * Optional object value serialized in the `organization` wire field.
-     */
     organization?: { [key: string]: string };
-    /**
-     * Optional object value serialized in the `repository` wire field.
-     */
     repository?: { [key: string]: string };
-    /**
-     * Optional object value serialized in the `other` wire field.
-     */
     other?: { [key: string]: string };
     [key: string]: any;
   };

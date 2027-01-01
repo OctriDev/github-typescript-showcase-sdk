@@ -14,12 +14,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDeploymentProtectionRuleRequested` API schema.
+ * deployment protection rule requested event
  */
 export interface WebhookDeploymentProtectionRuleRequested {
-  /**
-   * Optional enumerated value serialized in the `action` wire field.
-   */
   action?: "requested" | (string & {});
   /**
    * The name of the environment that has the deployment protection rule.
@@ -45,9 +42,6 @@ export interface WebhookDeploymentProtectionRuleRequested {
    * A request for a specific ref(branch,sha,tag) to be deployed
    */
   deployment?: NullableDeployment | null;
-  /**
-   * Optional array value serialized in the `pull_requests` wire field.
-   */
   pullRequests?: PullRequest[];
   /**
    * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property

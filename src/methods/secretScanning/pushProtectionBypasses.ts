@@ -59,7 +59,7 @@ export function secretScanningCreatePushProtectionBypass(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/secret-scanning/push-protection-bypasses`,
         operationId: "secretScanningCreatePushProtectionBypass",
-        errors: { "503": "ServiceUnavailable" },
+        errors: "ServiceUnavailable",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -69,17 +69,17 @@ export function secretScanningCreatePushProtectionBypass(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "SecretScanningPushProtectionBypass",
             ) as SecretScanningPushProtectionBypass,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

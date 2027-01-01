@@ -9,19 +9,16 @@ import type { Installation } from "./shared-installation";
 
 import type { SimpleUser } from "./shared-simple";
 
-import type { WebhooksRepositorySelection } from "./webhooks-release1";
+import type { WebhooksRepositorySelection } from "./webhooks-marketplace-purchase";
 
 import type { WebhooksRepositoriesAdded } from "./webhooks-repositories";
 
 import type { WebhooksUser } from "./webhooks-user";
 
 /**
- * Typed representation of the `WebhookInstallationRepositoriesAdded` API schema.
+ * installation_repositories added event
  */
 export interface WebhookInstallationRepositoriesAdded {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "added" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -46,9 +43,6 @@ export interface WebhookInstallationRepositoriesAdded {
    * An array of repository objects, which were removed from the installation. When `repository_selection` changes from `all` to `selected`, this array is empty.
    */
   repositoriesRemoved: {
-    /**
-     * Optional `string` value serialized in the `full_name` wire field.
-     */
     fullName?: string;
     /**
      * Unique identifier of the repository
@@ -58,9 +52,6 @@ export interface WebhookInstallationRepositoriesAdded {
      * The name of the repository.
      */
     name?: string;
-    /**
-     * Optional `string` value serialized in the `node_id` wire field.
-     */
     nodeId?: string;
     /**
      * Whether the repository is private or public.
@@ -78,7 +69,7 @@ export interface WebhookInstallationRepositoriesAdded {
    */
   repositorySelection: WebhooksRepositorySelection;
   /**
-   * Required object value serialized in the `requester` wire field.
+   * User
    */
   requester: WebhooksUser | null;
   /**

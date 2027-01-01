@@ -10,54 +10,24 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookRepositoryEdited` API schema.
+ * repository edited event
  */
 export interface WebhookRepositoryEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Optional object value serialized in the `default_branch` wire field.
-     */
     defaultBranch?: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `description` wire field.
-     */
     description?: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `homepage` wire field.
-     */
     homepage?: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `topics` wire field.
-     */
     topics?: {
-      /**
-       * Optional array value serialized in the `from` wire field.
-       */
       from?: string[] | null;
       [key: string]: any;
     };

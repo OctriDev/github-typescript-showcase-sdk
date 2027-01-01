@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksSecurityAdvisory } from "./webhooks-security-advisory";
+import type { WebhooksSecurityAdvisory } from "./webhooks-rule";
 
 /**
- * Typed representation of the `WebhookSecurityAdvisoryPublished` API schema.
+ * security_advisory published event
  */
 export interface WebhookSecurityAdvisoryPublished {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "published" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

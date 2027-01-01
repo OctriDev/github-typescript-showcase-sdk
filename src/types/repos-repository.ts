@@ -3,29 +3,24 @@
 
 import type { NullableCollaborator } from "./repos-nullable";
 
-import type { MinimalRepository } from "./shared-label";
+import type { MinimalRepository } from "./shared-minimal-repository";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import { type ResponseCheck, checkField, nullWhenMissing, requireFields } from "../response-checks";
 
-import { checkMinimalRepository } from "./shared-label";
+import { checkMinimalRepository } from "./shared-minimal-repository";
 
 import { checkNullableCollaborator } from "./repos-nullable";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 /**
  * Repository Collaborator Permission
  */
 export interface RepositoryCollaboratorPermission {
-  /**
-   * Required `string` value serialized in the `permission` wire field.
-   */
   permission: string;
   /**
-   * Required `string` value serialized in the `role_name` wire field.
-   *
    * @example "admin"
    */
   roleName: string;
@@ -90,8 +85,6 @@ export interface RepositoryInvitation {
    */
   permissions: "read" | "write" | "admin" | "triage" | "triage_plus" | "maintain" | (string & {});
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2016-06-13T14:52:50-05:00"
    */
   createdAt: string;
@@ -106,14 +99,9 @@ export interface RepositoryInvitation {
    */
   url: string;
   /**
-   * Required `string` value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/invitations"
    */
   htmlUrl: string;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   [key: string]: any;
 }

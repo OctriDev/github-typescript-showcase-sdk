@@ -3,5 +3,4 @@
 
 export * from "./shared-app-permissions";
 export * from "./shared-full-repository";
-export * from "./shared-label";
-export * from "./shared-public-user";
+export * from "./shared-minimal-repository";

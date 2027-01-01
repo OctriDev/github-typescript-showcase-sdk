@@ -83,9 +83,6 @@ export interface HookDelivery {
    * @example "https://www.example.com"
    */
   url?: string;
-  /**
-   * Required object value serialized in the `request` wire field.
-   */
   request: {
     /**
      * The request headers sent with the webhook delivery.
@@ -97,9 +94,6 @@ export interface HookDelivery {
     payload: { [key: string]: unknown } | null;
     [key: string]: any;
   };
-  /**
-   * Required object value serialized in the `response` wire field.
-   */
   response: {
     /**
      * The response headers received when the delivery was made.

@@ -3,9 +3,9 @@
 
 import type { AuthorAssociation } from "./shared-app-permissions";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { PublicUser } from "./shared-minimal-repository";
 
-import type { PublicUser } from "./shared-public-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -17,9 +17,9 @@ import {
   requireFields,
 } from "../response-checks";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
-import { checkPublicUser } from "./shared-public-user";
+import { checkPublicUser } from "./shared-minimal-repository";
 
 import { checkSimpleUser } from "./shared-simple";
 
@@ -27,41 +27,14 @@ import { checkSimpleUser } from "./shared-simple";
  * Base Gist
  */
 export interface BaseGist {
-  /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   */
   url: string;
-  /**
-   * Required `uri`-formatted value serialized in the `forks_url` wire field.
-   */
   forksUrl: string;
-  /**
-   * Required `uri`-formatted value serialized in the `commits_url` wire field.
-   */
   commitsUrl: string;
-  /**
-   * Required `string` value serialized in the `id` wire field.
-   */
   id: string;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `uri`-formatted value serialized in the `git_pull_url` wire field.
-   */
   gitPullUrl: string;
-  /**
-   * Required `uri`-formatted value serialized in the `git_push_url` wire field.
-   */
   gitPushUrl: string;
-  /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl: string;
-  /**
-   * Required object value serialized in the `files` wire field.
-   */
   files: {
     [key: string]: {
       filename?: string;
@@ -76,53 +49,23 @@ export interface BaseGist {
       [key: string]: any;
     };
   };
-  /**
-   * Required `boolean` value serialized in the `public` wire field.
-   */
   public: boolean;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
-  /**
-   * Required `string` value serialized in the `description` wire field.
-   */
   description: string | null;
-  /**
-   * Required `integer` value serialized in the `comments` wire field.
-   */
   comments: number;
-  /**
-   * Optional `boolean` value serialized in the `comments_enabled` wire field.
-   */
   commentsEnabled?: boolean;
   /**
    * A GitHub user.
    */
   user: NullableSimpleUser | null;
-  /**
-   * Required `uri`-formatted value serialized in the `comments_url` wire field.
-   */
   commentsUrl: string;
   /**
    * A GitHub user.
    */
   owner?: SimpleUser;
-  /**
-   * Optional `boolean` value serialized in the `truncated` wire field.
-   */
   truncated?: boolean;
-  /**
-   * Optional array value serialized in the `forks` wire field.
-   */
   forks?: unknown[];
-  /**
-   * Optional array value serialized in the `history` wire field.
-   */
   history?: unknown[];
   [key: string]: any;
 }
@@ -150,35 +93,14 @@ export const checkBaseGist: ResponseCheck = (value, path) => {
   checkField(value, path, "owner", checkSimpleUser);
 };
 
-/**
- * Typed representation of the `ForbiddenGist` API schema.
- */
 export interface ForbiddenGist {
-  /**
-   * Optional object value serialized in the `block` wire field.
-   */
   block?: {
-    /**
-     * Optional `string` value serialized in the `reason` wire field.
-     */
     reason?: string;
-    /**
-     * Optional `string` value serialized in the `created_at` wire field.
-     */
     createdAt?: string;
-    /**
-     * Optional `string` value serialized in the `html_url` wire field.
-     */
     htmlUrl?: string | null;
     [key: string]: any;
   };
-  /**
-   * Optional `string` value serialized in the `message` wire field.
-   */
   message?: string;
-  /**
-   * Optional `string` value serialized in the `documentation_url` wire field.
-   */
   documentationUrl?: string;
   [key: string]: any;
 }
@@ -188,20 +110,14 @@ export interface ForbiddenGist {
  */
 export interface GistComment {
   /**
-   * Required `integer` value serialized in the `id` wire field.
-   *
    * @example 1
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDExOkdpc3RDb21tZW50MQ=="
    */
   nodeId: string;
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/gists/a6db0bec360bb87e9418/comments/1"
    */
   url: string;
@@ -216,14 +132,10 @@ export interface GistComment {
    */
   user: NullableSimpleUser | null;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-04-18T23:23:56Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2011-04-18T23:23:56Z"
    */
   updatedAt: string;
@@ -256,14 +168,10 @@ export const checkGistComment: ResponseCheck = (value, path) => {
  */
 export interface GistCommit {
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/gists/aa5a315d61ae9438b18d/57a7f021a713b1c5a6a199b54cc514735d2d462f"
    */
   url: string;
   /**
-   * Required `string` value serialized in the `version` wire field.
-   *
    * @example "57a7f021a713b1c5a6a199b54cc514735d2d462f"
    */
   version: string;
@@ -271,27 +179,13 @@ export interface GistCommit {
    * A GitHub user.
    */
   user: NullableSimpleUser | null;
-  /**
-   * Required object value serialized in the `change_status` wire field.
-   */
   changeStatus: {
-    /**
-     * Optional `integer` value serialized in the `total` wire field.
-     */
     total?: number;
-    /**
-     * Optional `integer` value serialized in the `additions` wire field.
-     */
     additions?: number;
-    /**
-     * Optional `integer` value serialized in the `deletions` wire field.
-     */
     deletions?: number;
     [key: string]: any;
   };
   /**
-   * Required `date-time`-formatted value serialized in the `committed_at` wire field.
-   *
    * @example "2010-04-14T02:15:15Z"
    */
   committedAt: string;
@@ -313,35 +207,14 @@ export interface GistHistory {
    * A GitHub user.
    */
   user?: NullableSimpleUser | null;
-  /**
-   * Optional `string` value serialized in the `version` wire field.
-   */
   version?: string;
-  /**
-   * Optional `date-time`-formatted value serialized in the `committed_at` wire field.
-   */
   committedAt?: string;
-  /**
-   * Optional object value serialized in the `change_status` wire field.
-   */
   changeStatus?: {
-    /**
-     * Optional `integer` value serialized in the `total` wire field.
-     */
     total?: number;
-    /**
-     * Optional `integer` value serialized in the `additions` wire field.
-     */
     additions?: number;
-    /**
-     * Optional `integer` value serialized in the `deletions` wire field.
-     */
     deletions?: number;
     [key: string]: any;
   };
-  /**
-   * Optional `uri`-formatted value serialized in the `url` wire field.
-   */
   url?: string;
   [key: string]: any;
 }
@@ -355,77 +228,32 @@ export const checkGistHistory: ResponseCheck = (value, path) => {
  * Gist Simple
  */
 export interface GistSimple {
-  /**
-   * Optional array value serialized in the `forks` wire field.
-   */
   forks?:
     | {
-        /**
-         * Optional `string` value serialized in the `id` wire field.
-         */
         id?: string;
-        /**
-         * Optional `uri`-formatted value serialized in the `url` wire field.
-         */
         url?: string;
         /**
          * Public User
          */
         user?: PublicUser;
-        /**
-         * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-         */
         createdAt?: string;
-        /**
-         * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-         */
         updatedAt?: string;
         [key: string]: any;
       }[]
     | null;
-  /**
-   * Optional array value serialized in the `history` wire field.
-   */
   history?: GistHistory[] | null;
   /**
    * Gist
    */
   forkOf?: {
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string;
-    /**
-     * Required `uri`-formatted value serialized in the `forks_url` wire field.
-     */
     forksUrl: string;
-    /**
-     * Required `uri`-formatted value serialized in the `commits_url` wire field.
-     */
     commitsUrl: string;
-    /**
-     * Required `string` value serialized in the `id` wire field.
-     */
     id: string;
-    /**
-     * Required `string` value serialized in the `node_id` wire field.
-     */
     nodeId: string;
-    /**
-     * Required `uri`-formatted value serialized in the `git_pull_url` wire field.
-     */
     gitPullUrl: string;
-    /**
-     * Required `uri`-formatted value serialized in the `git_push_url` wire field.
-     */
     gitPushUrl: string;
-    /**
-     * Required `uri`-formatted value serialized in the `html_url` wire field.
-     */
     htmlUrl: string;
-    /**
-     * Required object value serialized in the `files` wire field.
-     */
     files: {
       [key: string]: {
         filename?: string;
@@ -436,91 +264,34 @@ export interface GistSimple {
         [key: string]: any;
       };
     };
-    /**
-     * Required `boolean` value serialized in the `public` wire field.
-     */
     public: boolean;
-    /**
-     * Required `date-time`-formatted value serialized in the `created_at` wire field.
-     */
     createdAt: string;
-    /**
-     * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-     */
     updatedAt: string;
-    /**
-     * Required `string` value serialized in the `description` wire field.
-     */
     description: string | null;
-    /**
-     * Required `integer` value serialized in the `comments` wire field.
-     */
     comments: number;
-    /**
-     * Optional `boolean` value serialized in the `comments_enabled` wire field.
-     */
     commentsEnabled?: boolean;
     /**
      * A GitHub user.
      */
     user: NullableSimpleUser | null;
-    /**
-     * Required `uri`-formatted value serialized in the `comments_url` wire field.
-     */
     commentsUrl: string;
     /**
      * A GitHub user.
      */
     owner?: NullableSimpleUser | null;
-    /**
-     * Optional `boolean` value serialized in the `truncated` wire field.
-     */
     truncated?: boolean;
-    /**
-     * Optional array value serialized in the `forks` wire field.
-     */
     forks?: unknown[];
-    /**
-     * Optional array value serialized in the `history` wire field.
-     */
     history?: unknown[];
     [key: string]: any;
   } | null;
-  /**
-   * Optional `string` value serialized in the `url` wire field.
-   */
   url?: string;
-  /**
-   * Optional `string` value serialized in the `forks_url` wire field.
-   */
   forksUrl?: string;
-  /**
-   * Optional `string` value serialized in the `commits_url` wire field.
-   */
   commitsUrl?: string;
-  /**
-   * Optional `string` value serialized in the `id` wire field.
-   */
   id?: string;
-  /**
-   * Optional `string` value serialized in the `node_id` wire field.
-   */
   nodeId?: string;
-  /**
-   * Optional `string` value serialized in the `git_pull_url` wire field.
-   */
   gitPullUrl?: string;
-  /**
-   * Optional `string` value serialized in the `git_push_url` wire field.
-   */
   gitPushUrl?: string;
-  /**
-   * Optional `string` value serialized in the `html_url` wire field.
-   */
   htmlUrl?: string;
-  /**
-   * Optional object value serialized in the `files` wire field.
-   */
   files?: {
     [key: string]: {
       filename?: string;
@@ -537,45 +308,18 @@ export interface GistSimple {
       [key: string]: any;
     } | null;
   };
-  /**
-   * Optional `boolean` value serialized in the `public` wire field.
-   */
   public?: boolean;
-  /**
-   * Optional `string` value serialized in the `created_at` wire field.
-   */
   createdAt?: string;
-  /**
-   * Optional `string` value serialized in the `updated_at` wire field.
-   */
   updatedAt?: string;
-  /**
-   * Optional `string` value serialized in the `description` wire field.
-   */
   description?: string | null;
-  /**
-   * Optional `integer` value serialized in the `comments` wire field.
-   */
   comments?: number;
-  /**
-   * Optional `boolean` value serialized in the `comments_enabled` wire field.
-   */
   commentsEnabled?: boolean;
-  /**
-   * Optional `string` value serialized in the `user` wire field.
-   */
   user?: string | null;
-  /**
-   * Optional `string` value serialized in the `comments_url` wire field.
-   */
   commentsUrl?: string;
   /**
    * A GitHub user.
    */
   owner?: SimpleUser;
-  /**
-   * Optional `boolean` value serialized in the `truncated` wire field.
-   */
   truncated?: boolean;
   [key: string]: any;
 }

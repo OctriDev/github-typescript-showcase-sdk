@@ -46,12 +46,10 @@ export interface ActivityListRepoEventsParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function activityListRepoEvents(
   config: ClientConfig,
@@ -72,19 +70,19 @@ export function activityListRepoEvents(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkEvent);
               }),
               "Event",
             ) as Event[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -118,12 +116,10 @@ export interface ActivityListRepoNotificationsForAuthenticatedUserParams {
  *   `YYYY-MM-DDTHH:MM:SSZ`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function activityListRepoNotificationsForAuthenticatedUser(
   config: ClientConfig,
@@ -141,11 +137,11 @@ export function activityListRepoNotificationsForAuthenticatedUser(
 ): SdkPromise<SdkResource<Thread>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
-      if (before != null) {
+      if (before !== undefined) {
         validateDateTime("before", before);
       }
 
@@ -166,19 +162,19 @@ export function activityListRepoNotificationsForAuthenticatedUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkThread);
               }),
               "Thread",
             ) as Thread[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -220,7 +216,7 @@ export function activityMarkRepoNotificationsAsRead(
 }> {
   return sdkPromise(
     async () => {
-      if (lastReadAt != null) {
+      if (lastReadAt !== undefined) {
         validateDateTime("last_read_at", lastReadAt);
       }
 
@@ -241,7 +237,7 @@ export function activityMarkRepoNotificationsAsRead(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -266,12 +262,10 @@ export interface ActivityListStargazersForRepoParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function activityListStargazersForRepo(
   config: ClientConfig,
@@ -284,7 +278,7 @@ export function activityListStargazersForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/stargazers`,
         operationId: "activityListStargazersForRepo",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -293,12 +287,12 @@ export function activityListStargazersForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               if (Array.isArray(value)) {
                 checkFirstFit(value, path, [
                   (value, path) => {
@@ -337,7 +331,6 @@ export function activityGetStargazerCountForRepo(
   requestOptions?: RequestOptions,
 ): SdkPromise<{
   /**
-   *
    * @example 42
    */
   count: number;
@@ -347,7 +340,6 @@ export function activityGetStargazerCountForRepo(
     () =>
       sdkRequest<{
         /**
-         *
          * @example 42
          */
         count: number;
@@ -356,14 +348,14 @@ export function activityGetStargazerCountForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/stargazers/count`,
         operationId: "activityGetStargazerCountForRepo",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           requireFields(value, path, ["count"]);
         }),
       ),
@@ -392,12 +384,10 @@ export interface ActivityGetStargazerHistoryForRepoParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 30). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function activityGetStargazerHistoryForRepo(
   config: ClientConfig,
@@ -406,11 +396,11 @@ export function activityGetStargazerHistoryForRepo(
 ): SdkPromise<SdkResource<StargazerHistory>[]> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 30 });
       }
 
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1, max: 100 });
       }
 
@@ -418,7 +408,7 @@ export function activityGetStargazerHistoryForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/stargazers/history`,
         operationId: "activityGetStargazerHistoryForRepo",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -428,14 +418,14 @@ export function activityGetStargazerHistoryForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkStargazerHistory);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -456,12 +446,10 @@ export interface ActivityListWatchersForRepoParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function activityListWatchersForRepo(
   config: ClientConfig,
@@ -482,19 +470,19 @@ export function activityListWatchersForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -525,22 +513,22 @@ export function activityGetRepoSubscription(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/subscription`,
         operationId: "activityGetRepoSubscription",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositorySubscription),
+              checkResponse(response.data, checkRepositorySubscription),
               "RepositorySubscription",
             ) as RepositorySubscription,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -589,17 +577,17 @@ export function activitySetRepoSubscription(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositorySubscription),
+              checkResponse(response.data, checkRepositorySubscription),
               "RepositorySubscription",
             ) as RepositorySubscription,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

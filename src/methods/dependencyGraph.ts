@@ -71,12 +71,12 @@ export function dependencyGraphDiffRange(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkDependencyGraphDiff),
+            checkResponse(response.data, checkDependencyGraphDiff),
             "DependencyGraphDiff",
           ) as DependencyGraphDiff,
       ),
@@ -119,22 +119,22 @@ export function dependencyGraphExportSbom(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/dependency-graph/sbom`,
         operationId: "dependencyGraphExportSbom",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDependencyGraphSpdxSbom),
+              checkResponse(response.data, checkDependencyGraphSpdxSbom),
               "DependencyGraphSpdxSbom",
             ) as DependencyGraphSpdxSbom,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -171,7 +171,7 @@ export function dependencyGraphFetchSbomReport(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/dependency-graph/sbom/fetch-report/${encodePathSegment(sbomUuid, "sbom_uuid")}`,
         operationId: "dependencyGraphFetchSbomReport",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -218,16 +218,16 @@ export function dependencyGraphGenerateSbomReport(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/dependency-graph/sbom/generate-report`,
         operationId: "dependencyGraphGenerateSbomReport",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
-          fromWire(_resp.data, "dependencyGraphGenerateSbomReport response") as {
+          fromWire(response.data, "dependencyGraphGenerateSbomReport response") as {
             /**
              * URL to poll for the SBOM export result.
              */
@@ -259,7 +259,6 @@ export type DependencyGraphCreateRepositorySnapshotParams = Snapshot & {
  * @param repo - The name of the repository without the `.git` extension. The
  *   name is not case sensitive.
  * @param version - The version of the repository snapshot submission.
- * @param job - Required object value serialized in the `job` wire field.
  * @param sha - The commit SHA associated with this dependency snapshot. Maximum
  *   length: 64 characters.
  * @param ref - The repository branch that triggered this snapshot.
@@ -356,12 +355,12 @@ export function dependencyGraphCreateRepositorySnapshot(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["id", "created_at", "result", "message"]);
             }),
             "dependencyGraphCreateRepositorySnapshot response",

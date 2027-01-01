@@ -246,9 +246,6 @@ export const checkActionsHostedRunnerCustomImageVersion: ResponseCheck = (value,
   requireFields(value, path, ["version", "state", "size_gb", "created_on", "state_details"]);
 };
 
-/**
- * Typed representation of the `ActionsHostedRunnerLimits` API schema.
- */
 export interface ActionsHostedRunnerLimits {
   /**
    * Provides details of static public IP limits for GitHub-hosted Hosted Runners

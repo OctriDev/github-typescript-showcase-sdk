@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksDeployKey } from "./webhooks-deploy";
 
 /**
- * Typed representation of the `WebhookDeployKeyCreated` API schema.
+ * deploy_key created event
  */
 export interface WebhookDeployKeyCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

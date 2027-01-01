@@ -54,22 +54,17 @@ export function copilotGetCopilotOrganizationDetails(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/billing`,
         operationId: "copilotGetCopilotOrganizationDetails",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkCopilotOrganizationDetails),
+            checkResponse(response.data, checkCopilotOrganizationDetails),
             "CopilotOrganizationDetails",
           ) as CopilotOrganizationDetails,
       ),
@@ -98,12 +93,10 @@ export interface CopilotListCopilotSeatsParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function copilotListCopilotSeats(
   config: ClientConfig,
@@ -130,12 +123,7 @@ export function copilotListCopilotSeats(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/billing/seats`,
         operationId: "copilotListCopilotSeats",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -144,12 +132,12 @@ export function copilotListCopilotSeats(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkItems(value, path, "seats", checkCopilotSeatDetails);
             }),
             "copilotListCopilotSeats response",
@@ -219,12 +207,7 @@ export function copilotAddCopilotSeatsForTeams(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/billing/selected_teams`,
         operationId: "copilotAddCopilotSeatsForTeams",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -234,12 +217,12 @@ export function copilotAddCopilotSeatsForTeams(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["seats_created"]);
             }),
             "copilotAddCopilotSeatsForTeams response",
@@ -299,12 +282,7 @@ export function copilotCancelCopilotSeatAssignmentForTeams(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/billing/selected_teams`,
         operationId: "copilotCancelCopilotSeatAssignmentForTeams",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -314,12 +292,12 @@ export function copilotCancelCopilotSeatAssignmentForTeams(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["seats_cancelled"]);
             }),
             "copilotCancelCopilotSeatAssignmentForTeams response",
@@ -385,12 +363,7 @@ export function copilotAddCopilotSeatsForUsers(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/billing/selected_users`,
         operationId: "copilotAddCopilotSeatsForUsers",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -400,12 +373,12 @@ export function copilotAddCopilotSeatsForUsers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["seats_created"]);
             }),
             "copilotAddCopilotSeatsForUsers response",
@@ -465,12 +438,7 @@ export function copilotCancelCopilotSeatAssignmentForUsers(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/billing/selected_users`,
         operationId: "copilotCancelCopilotSeatAssignmentForUsers",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -480,12 +448,12 @@ export function copilotCancelCopilotSeatAssignmentForUsers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["seats_cancelled"]);
             }),
             "copilotCancelCopilotSeatAssignmentForUsers response",

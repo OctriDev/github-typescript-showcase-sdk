@@ -21,7 +21,7 @@ export * from "./actions/oidc";
 export * from "./actions/organizationSecrets";
 export * from "./actions/organizationVariables";
 export * from "./actions/runs";
-export * from "./actions/forceCancelWorkflowRun";
+export * from "./actions/listJobsForWorkflowRun";
 export * from "./actions/workflows";
 export * from "./actions/repos";
 import type { ClientConfig, RequestOptions } from "../client";
@@ -419,6 +419,7 @@ import type {
   ActionsCancelWorkflowRunParams,
   ActionsDeleteWorkflowRunParams,
   ActionsDownloadWorkflowRunAttemptLogsParams,
+  ActionsForceCancelWorkflowRunParams,
   ActionsGetReviewsForRunParams,
   ActionsGetWorkflowRunAttemptParams,
   ActionsGetWorkflowRunParams,
@@ -433,6 +434,7 @@ import {
   actionsCancelWorkflowRun,
   actionsDeleteWorkflowRun,
   actionsDownloadWorkflowRunAttemptLogs,
+  actionsForceCancelWorkflowRun,
   actionsGetReviewsForRun,
   actionsGetWorkflowRun,
   actionsGetWorkflowRunAttempt,
@@ -445,25 +447,23 @@ import {
 import type {
   ActionsDeleteWorkflowRunLogsParams,
   ActionsDownloadWorkflowRunLogsParams,
-  ActionsForceCancelWorkflowRunParams,
   ActionsGetPendingDeploymentsForRunParams,
   ActionsGetWorkflowRunUsageParams,
   ActionsListJobsForWorkflowRunParams,
   ActionsReRunWorkflowFailedJobsParams,
   ActionsReRunWorkflowParams,
   ActionsReviewPendingDeploymentsForRunParams,
-} from "./actions/forceCancelWorkflowRun";
+} from "./actions/listJobsForWorkflowRun";
 import {
   actionsDeleteWorkflowRunLogs,
   actionsDownloadWorkflowRunLogs,
-  actionsForceCancelWorkflowRun,
   actionsGetPendingDeploymentsForRun,
   actionsGetWorkflowRunUsage,
   actionsListJobsForWorkflowRun,
   actionsReRunWorkflow,
   actionsReRunWorkflowFailedJobs,
   actionsReviewPendingDeploymentsForRun,
-} from "./actions/forceCancelWorkflowRun";
+} from "./actions/listJobsForWorkflowRun";
 import type {
   ActionsCreateWorkflowDispatchParams,
   ActionsDisableWorkflowParams,

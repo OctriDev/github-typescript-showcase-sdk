@@ -15,19 +15,10 @@ export interface RulesetVersion {
    * The actor who updated the ruleset
    */
   actor: {
-    /**
-     * Optional `integer` value serialized in the `id` wire field.
-     */
     id?: number;
-    /**
-     * Optional `string` value serialized in the `type` wire field.
-     */
     type?: string;
     [key: string]: any;
   };
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   [key: string]: any;
 }

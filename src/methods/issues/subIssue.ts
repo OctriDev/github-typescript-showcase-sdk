@@ -59,7 +59,7 @@ export function issuesRemoveSubIssue(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/${encodePathSegment(issueNumber, "issue_number")}/sub_issue`,
         operationId: "issuesRemoveSubIssue",
-        errors: { "400": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -68,10 +68,13 @@ export function issuesRemoveSubIssue(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkIssue), "Issue") as Issue),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkIssue), "Issue") as Issue,
+        ),
+        response.data,
       ),
   );
 }

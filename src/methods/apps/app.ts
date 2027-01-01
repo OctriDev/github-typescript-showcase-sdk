@@ -63,10 +63,11 @@ export function appsGetAuthenticated(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
-        () => fromWire(checkResponse(_resp.data, checkIntegration), "Integration") as Integration,
+        response,
+        () =>
+          fromWire(checkResponse(response.data, checkIntegration), "Integration") as Integration,
       ),
   );
 }
@@ -91,10 +92,10 @@ export function appsGetWebhookConfigForApp(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "WebhookConfig") as WebhookConfig),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "WebhookConfig") as WebhookConfig),
+        response.data,
       ),
   );
 }
@@ -137,7 +138,7 @@ export function appsUpdateWebhookConfigForApp(
 ): SdkPromise<SdkResource<WebhookConfig>> {
   return sdkPromise(
     async () => {
-      if (url != null) {
+      if (url !== undefined) {
         validateUri("url", url);
       }
 
@@ -157,10 +158,10 @@ export function appsUpdateWebhookConfigForApp(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "WebhookConfig") as WebhookConfig),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "WebhookConfig") as WebhookConfig),
+        response.data,
       ),
   );
 }
@@ -180,8 +181,7 @@ export interface AppsListWebhookDeliveriesParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param cursor - Used for pagination: the starting delivery from which the page
  *   of deliveries is fetched. Refer to the `link` header for the next and previous
  *   page cursors.
@@ -212,19 +212,19 @@ export function appsListWebhookDeliveries(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkHookDeliveryItem);
               }),
               "HookDeliveryItem",
             ) as HookDeliveryItem[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -260,14 +260,17 @@ export function appsGetWebhookDelivery(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkHookDelivery), "HookDelivery") as HookDelivery,
+            fromWire(
+              checkResponse(response.data, checkHookDelivery),
+              "HookDelivery",
+            ) as HookDelivery,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -303,7 +306,7 @@ export function appsRedeliverWebhookDelivery(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -319,12 +322,10 @@ export interface AppsListInstallationRequestsForAuthenticatedAppParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function appsListInstallationRequestsForAuthenticatedApp(
   config: ClientConfig,
@@ -337,7 +338,7 @@ export function appsListInstallationRequestsForAuthenticatedApp(
         method: "GET",
         path: `/app/installation-requests`,
         operationId: "appsListInstallationRequestsForAuthenticatedApp",
-        errors: { "401": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -346,19 +347,19 @@ export function appsListInstallationRequestsForAuthenticatedApp(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkIntegrationInstallationRequest);
               }),
               "IntegrationInstallationRequest",
             ) as IntegrationInstallationRequest[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -382,12 +383,10 @@ export interface AppsListInstallationsParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param since - Only show results that were last updated after the given time.
  *   This is a timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
  *   format: `YYYY-MM-DDTHH:MM:SSZ`.
@@ -399,7 +398,7 @@ export function appsListInstallations(
 ): SdkPromise<SdkResource<Installation>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -418,19 +417,19 @@ export function appsListInstallations(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkInstallation);
               }),
               "Installation",
             ) as Installation[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -460,19 +459,22 @@ export function appsGetInstallation(
         method: "GET",
         path: `/app/installations/${encodePathSegment(installationId, "installation_id")}`,
         operationId: "appsGetInstallation",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkInstallation), "Installation") as Installation,
+            fromWire(
+              checkResponse(response.data, checkInstallation),
+              "Installation",
+            ) as Installation,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -504,7 +506,7 @@ export function appsDeleteInstallation(
         method: "DELETE",
         path: `/app/installations/${encodePathSegment(installationId, "installation_id")}`,
         operationId: "appsDeleteInstallation",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -587,17 +589,17 @@ export function appsCreateInstallationAccessToken(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkInstallationToken),
+              checkResponse(response.data, checkInstallationToken),
               "InstallationToken",
             ) as InstallationToken,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -628,7 +630,7 @@ export function appsSuspendInstallation(
         method: "PUT",
         path: `/app/installations/${encodePathSegment(installationId, "installation_id")}/suspended`,
         operationId: "appsSuspendInstallation",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -661,7 +663,7 @@ export function appsUnsuspendInstallation(
         method: "DELETE",
         path: `/app/installations/${encodePathSegment(installationId, "installation_id")}/suspended`,
         operationId: "appsUnsuspendInstallation",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

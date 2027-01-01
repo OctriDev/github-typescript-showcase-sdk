@@ -11,10 +11,10 @@ import type { SimpleInstallation } from "./simple";
 
 import type { WebhooksDeployPusherType } from "./webhooks-deploy";
 
-import type { WebhooksRef0 } from "./webhooks-previous-marketplace-purchase";
+import type { WebhooksRef0 } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookDelete` API schema.
+ * delete event
  */
 export interface WebhookDelete {
   /**

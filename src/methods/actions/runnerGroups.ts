@@ -36,12 +36,10 @@ export interface ActionsListSelfHostedRunnerGroupsForOrgParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param visibleToRepository - Only return runner groups that are allowed to be
  *   used by this repository.
  */
@@ -78,12 +76,12 @@ export function actionsListSelfHostedRunnerGroupsForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "runner_groups"]);
               checkItems(value, path, "runner_groups", checkRunnerGroupsOrg);
             }),
@@ -168,17 +166,17 @@ export function actionsCreateSelfHostedRunnerGroupForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRunnerGroupsOrg),
+              checkResponse(response.data, checkRunnerGroupsOrg),
               "RunnerGroupsOrg",
             ) as RunnerGroupsOrg,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -209,17 +207,17 @@ export function actionsGetSelfHostedRunnerGroupForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRunnerGroupsOrg),
+              checkResponse(response.data, checkRunnerGroupsOrg),
               "RunnerGroupsOrg",
             ) as RunnerGroupsOrg,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -289,17 +287,17 @@ export function actionsUpdateSelfHostedRunnerGroupForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRunnerGroupsOrg),
+              checkResponse(response.data, checkRunnerGroupsOrg),
               "RunnerGroupsOrg",
             ) as RunnerGroupsOrg,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -348,12 +346,10 @@ export interface ActionsListGithubHostedRunnersInGroupForOrgParams {
  * @param runnerGroupId - Unique identifier of the self-hosted runner group.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListGithubHostedRunnersInGroupForOrg(
   config: ClientConfig,
@@ -382,12 +378,12 @@ export function actionsListGithubHostedRunnersInGroupForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "runners"]);
               checkItems(value, path, "runners", checkActionsHostedRunner);
             }),
@@ -417,12 +413,10 @@ export interface ActionsListRepoAccessToSelfHostedRunnerGroupInOrgParams {
  * @param runnerGroupId - Unique identifier of the self-hosted runner group.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
   config: ClientConfig,
@@ -451,12 +445,12 @@ export function actionsListRepoAccessToSelfHostedRunnerGroupInOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", checkMinimalRepository);
             }),
@@ -605,12 +599,10 @@ export interface ActionsListSelfHostedRunnersInGroupForOrgParams {
  * @param runnerGroupId - Unique identifier of the self-hosted runner group.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListSelfHostedRunnersInGroupForOrg(
   config: ClientConfig,
@@ -639,12 +631,12 @@ export function actionsListSelfHostedRunnersInGroupForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "runners"]);
               checkItems(value, path, "runners", checkRunner);
             }),

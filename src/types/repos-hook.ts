@@ -9,9 +9,6 @@ import { type ResponseCheck, checkField, nullWhenMissing, requireFields } from "
  * Webhooks for repositories.
  */
 export interface Hook {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: string;
   /**
    * Unique identifier of the webhook.
@@ -42,43 +39,31 @@ export interface Hook {
    */
   config: WebhookConfig;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2011-09-06T20:39:23Z"
    */
   updatedAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-09-06T17:26:27Z"
    */
   createdAt: string;
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/hooks/1"
    */
   url: string;
   /**
-   * Required `uri`-formatted value serialized in the `test_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/hooks/1/test"
    */
   testUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `ping_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/hooks/1/pings"
    */
   pingUrl: string;
   /**
-   * Optional `uri`-formatted value serialized in the `deliveries_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/hooks/1/deliveries"
    */
   deliveriesUrl?: string;
   /**
-   * Required object value serialized in the `last_response` wire field.
+   * Hook Response
    */
   lastResponse: HookResponse;
   [key: string]: any;
@@ -104,20 +89,11 @@ export const checkHook: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `HookResponse` API schema.
+ * Hook Response
  */
 export interface HookResponse {
-  /**
-   * Required `integer` value serialized in the `code` wire field.
-   */
   code: number | null;
-  /**
-   * Required `string` value serialized in the `status` wire field.
-   */
   status: string | null;
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string | null;
   [key: string]: any;
 }

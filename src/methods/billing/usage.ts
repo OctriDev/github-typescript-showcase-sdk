@@ -79,10 +79,10 @@ export function billingGetGithubBillingUsageReportOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBillingUsageReport)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBillingUsageReport)),
+        response.data,
       ),
   );
 }
@@ -161,10 +161,10 @@ export function billingGetGithubBillingUsageSummaryReportOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBillingUsageSummaryReportOrg)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBillingUsageSummaryReportOrg)),
+        response.data,
       ),
   );
 }
@@ -221,10 +221,10 @@ export function billingGetGithubBillingUsageReportUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBillingUsageReportUser)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBillingUsageReportUser)),
+        response.data,
       ),
   );
 }
@@ -302,10 +302,10 @@ export function billingGetGithubBillingUsageSummaryReportUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBillingUsageSummaryReportUser)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBillingUsageSummaryReportUser)),
+        response.data,
       ),
   );
 }

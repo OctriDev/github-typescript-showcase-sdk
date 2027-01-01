@@ -8,13 +8,6 @@ import type { BlockingAddedIssueEvent, BlockingRemovedIssueEvent } from "./issue
 import type { AssignedIssueEvent, UnassignedIssueEvent } from "./issues-list-events";
 
 import type {
-  MovedColumnInProjectIssueEvent,
-  RemovedFromProjectIssueEvent,
-  RenamedIssueEvent,
-  UnlabeledIssueEvent,
-} from "./issues-moved-column-in-project-issue-event";
-
-import type {
   NullableIssue,
   NullableIssueEventIntent,
   NullableIssueReference,
@@ -35,15 +28,19 @@ import type {
   LabeledIssueEvent,
   LockedIssueEvent,
   MilestonedIssueEvent,
+  MovedColumnInProjectIssueEvent,
+  RemovedFromProjectIssueEvent,
+  RenamedIssueEvent,
+  UnlabeledIssueEvent,
 } from "./issues-shared";
 
 import type { SubIssueAddedIssueEvent, SubIssueRemovedIssueEvent } from "./issues-sub";
 
 import type { AuthorAssociation } from "./shared-app-permissions";
 
-import type { NullableIntegration } from "./shared-nullable-shared";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableIntegration } from "./shared-nullable-shared";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -64,6 +61,10 @@ import {
   checkLabeledIssueEvent,
   checkLockedIssueEvent,
   checkMilestonedIssueEvent,
+  checkMovedColumnInProjectIssueEvent,
+  checkRemovedFromProjectIssueEvent,
+  checkRenamedIssueEvent,
+  checkUnlabeledIssueEvent,
 } from "./issues-shared";
 
 import { checkAssignedIssueEvent, checkUnassignedIssueEvent } from "./issues-list-events";
@@ -72,18 +73,11 @@ import { checkBlockedByAddedIssueEvent, checkBlockedByRemovedIssueEvent } from "
 
 import { checkBlockingAddedIssueEvent, checkBlockingRemovedIssueEvent } from "./issues-blocking";
 
-import {
-  checkMovedColumnInProjectIssueEvent,
-  checkRemovedFromProjectIssueEvent,
-  checkRenamedIssueEvent,
-  checkUnlabeledIssueEvent,
-} from "./issues-moved-column-in-project-issue-event";
-
 import { checkNullableIntegration } from "./shared-nullable-shared";
 
 import { checkNullableIssue, checkNullableIssueReference } from "./issues-nullable";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 import {
   checkParentIssueAddedIssueEvent,
@@ -107,20 +101,14 @@ import { checkTeam } from "./shared-team";
  */
 export interface IssueEvent {
   /**
-   * Required `int64`-formatted value serialized in the `id` wire field.
-   *
    * @example 1
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDEwOklzc3VlRXZlbnQx"
    */
   nodeId: string;
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/issues/events/1"
    */
   url: string;
@@ -129,26 +117,18 @@ export interface IssueEvent {
    */
   actor: NullableSimpleUser | null;
   /**
-   * Required `string` value serialized in the `event` wire field.
-   *
    * @example "closed"
    */
   event: string;
   /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   *
    * @example "6dcb09b5b57875f334f61aebed695e2e4193db5e"
    */
   commitId: string | null;
   /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/commits/6dcb09b5b57875f334f61aebed695e2e4193db5e"
    */
   commitUrl: string | null;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-04-14T16:00:49Z"
    */
   createdAt: string;
@@ -181,7 +161,7 @@ export interface IssueEvent {
    */
   requestedTeam?: Team;
   /**
-   * Optional object value serialized in the `dismissed_review` wire field.
+   * Issue Event Dismissed Review
    */
   dismissedReview?: IssueEventDismissedReview;
   /**
@@ -233,9 +213,6 @@ export interface IssueEvent {
    * @example "OWNER"
    */
   authorAssociation?: AuthorAssociation;
-  /**
-   * Optional `string` value serialized in the `lock_reason` wire field.
-   */
   lockReason?: string | null;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -272,24 +249,12 @@ export const checkIssueEvent: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `IssueEventDismissedReview` API schema.
+ * Issue Event Dismissed Review
  */
 export interface IssueEventDismissedReview {
-  /**
-   * Required `string` value serialized in the `state` wire field.
-   */
   state: string;
-  /**
-   * Required `integer` value serialized in the `review_id` wire field.
-   */
   reviewId: number;
-  /**
-   * Required `string` value serialized in the `dismissal_message` wire field.
-   */
   dismissalMessage: string | null;
-  /**
-   * Optional `string` value serialized in the `dismissal_commit_id` wire field.
-   */
   dismissalCommitId?: string | null;
   [key: string]: any;
 }
@@ -366,13 +331,7 @@ export const checkIssueEventForIssue: ResponseCheck = (value, path) => {
  * Issue Event Label
  */
 export interface IssueEventLabel {
-  /**
-   * Required `string` value serialized in the `name` wire field.
-   */
   name: string | null;
-  /**
-   * Required `string` value serialized in the `color` wire field.
-   */
   color: string | null;
   [key: string]: any;
 }
@@ -386,9 +345,6 @@ export const checkIssueEventLabel: ResponseCheck = (value) => {
  * Issue Event Milestone
  */
 export interface IssueEventMilestone {
-  /**
-   * Required `string` value serialized in the `title` wire field.
-   */
   title: string;
   [key: string]: any;
 }
@@ -402,29 +358,11 @@ export const checkIssueEventMilestone: ResponseCheck = (value, path) => {
  * Issue Event Project Card
  */
 export interface IssueEventProjectCard {
-  /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   */
   url: string;
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `uri`-formatted value serialized in the `project_url` wire field.
-   */
   projectUrl: string;
-  /**
-   * Required `integer` value serialized in the `project_id` wire field.
-   */
   projectId: number;
-  /**
-   * Required `string` value serialized in the `column_name` wire field.
-   */
   columnName: string;
-  /**
-   * Optional `string` value serialized in the `previous_column_name` wire field.
-   */
   previousColumnName?: string;
   [key: string]: any;
 }
@@ -438,13 +376,7 @@ export const checkIssueEventProjectCard: ResponseCheck = (value, path) => {
  * Issue Event Rename
  */
 export interface IssueEventRename {
-  /**
-   * Required `string` value serialized in the `from` wire field.
-   */
   from: string;
-  /**
-   * Required `string` value serialized in the `to` wire field.
-   */
   to: string;
   [key: string]: any;
 }
@@ -538,37 +470,16 @@ export const checkIssueSuggestion: ResponseCheck = (value, path) => {
  * Issue Type Added Issue Event
  */
 export interface IssueTypeAddedIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -603,37 +514,16 @@ export const checkIssueTypeAddedIssueEvent: ResponseCheck = (value, path) => {
  * Issue Type Changed Issue Event
  */
 export interface IssueTypeChangedIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -679,37 +569,16 @@ export const checkIssueTypeChangedIssueEvent: ResponseCheck = (value, path) => {
  * Issue Type Removed Issue Event
  */
 export interface IssueTypeRemovedIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and

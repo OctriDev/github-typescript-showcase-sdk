@@ -34,12 +34,10 @@ export interface HostedComputeListNetworkConfigurationsForOrgParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function hostedComputeListNetworkConfigurationsForOrg(
   config: ClientConfig,
@@ -68,12 +66,12 @@ export function hostedComputeListNetworkConfigurationsForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "network_configurations"]);
               checkItems(value, path, "network_configurations", checkNetworkConfiguration);
             }),
@@ -133,7 +131,7 @@ export function hostedComputeCreateNetworkConfigurationForOrg(
     async () => {
       validateItems("network_settings_ids", networkSettingsIds, { min: 1, max: 1 });
 
-      if (failoverNetworkSettingsIds != null) {
+      if (failoverNetworkSettingsIds !== undefined) {
         validateItems("failover_network_settings_ids", failoverNetworkSettingsIds, {
           min: 0,
           max: 1,
@@ -157,17 +155,17 @@ export function hostedComputeCreateNetworkConfigurationForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNetworkConfiguration),
+              checkResponse(response.data, checkNetworkConfiguration),
               "NetworkConfiguration",
             ) as NetworkConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -201,17 +199,17 @@ export function hostedComputeGetNetworkConfigurationForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNetworkConfiguration),
+              checkResponse(response.data, checkNetworkConfiguration),
               "NetworkConfiguration",
             ) as NetworkConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -264,11 +262,11 @@ export function hostedComputeUpdateNetworkConfigurationForOrg(
 ): SdkPromise<SdkResource<NetworkConfiguration>> {
   return sdkPromise(
     async () => {
-      if (networkSettingsIds != null) {
+      if (networkSettingsIds !== undefined) {
         validateItems("network_settings_ids", networkSettingsIds, { min: 0, max: 1 });
       }
 
-      if (failoverNetworkSettingsIds != null) {
+      if (failoverNetworkSettingsIds !== undefined) {
         validateItems("failover_network_settings_ids", failoverNetworkSettingsIds, {
           min: 0,
           max: 1,
@@ -292,17 +290,17 @@ export function hostedComputeUpdateNetworkConfigurationForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNetworkConfiguration),
+              checkResponse(response.data, checkNetworkConfiguration),
               "NetworkConfiguration",
             ) as NetworkConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -369,17 +367,17 @@ export function hostedComputeGetNetworkSettingsForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkNetworkSettings),
+              checkResponse(response.data, checkNetworkSettings),
               "NetworkSettings",
             ) as NetworkSettings,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

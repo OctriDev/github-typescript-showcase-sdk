@@ -3,13 +3,7 @@
 
 import { type ResponseCheck, checkField, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `BillingUsageSummaryReportOrg` API schema.
- */
 export interface BillingUsageSummaryReportOrg {
-  /**
-   * Required object value serialized in the `timePeriod` wire field.
-   */
   timePeriod: {
     /**
      * The year for the usage report.
@@ -41,9 +35,6 @@ export interface BillingUsageSummaryReportOrg {
    * The SKU for the usage report.
    */
   sku?: string;
-  /**
-   * Required array value serialized in the `usageItems` wire field.
-   */
   usageItems: {
     /**
      * Product name.

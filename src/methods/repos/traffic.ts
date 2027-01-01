@@ -52,7 +52,7 @@ export function reposGetClones(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/traffic/clones`,
         operationId: "reposGetClones",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -60,10 +60,10 @@ export function reposGetClones(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkCloneTraffic)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkCloneTraffic)),
+        response.data,
       ),
   );
 }
@@ -94,19 +94,19 @@ export function reposGetTopPaths(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/traffic/popular/paths`,
         operationId: "reposGetTopPaths",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkContentTraffic);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -139,19 +139,19 @@ export function reposGetTopReferrers(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/traffic/popular/referrers`,
         operationId: "reposGetTopReferrers",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkReferrerTraffic);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -185,7 +185,7 @@ export function reposGetViews(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/traffic/views`,
         operationId: "reposGetViews",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -193,10 +193,10 @@ export function reposGetViews(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkViewTraffic)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkViewTraffic)),
+        response.data,
       ),
   );
 }

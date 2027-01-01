@@ -49,13 +49,13 @@ export function codeScanningGetDefaultSetup(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "CodeScanningDefaultSetup") as CodeScanningDefaultSetup,
+          response,
+          () => fromWire(response.data, "CodeScanningDefaultSetup") as CodeScanningDefaultSetup,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -125,6 +125,6 @@ export function codeScanningUpdateDefaultSetup(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

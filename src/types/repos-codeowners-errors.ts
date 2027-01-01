@@ -7,9 +7,6 @@ import { type ResponseCheck, checkItems, requireFields } from "../response-check
  * A list of errors found in a repo's CODEOWNERS file
  */
 export interface CodeownersErrors {
-  /**
-   * Required array value serialized in the `errors` wire field.
-   */
   errors: {
     /**
      * The line number where this errors occurs.

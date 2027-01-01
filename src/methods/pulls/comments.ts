@@ -58,12 +58,10 @@ export interface PullsListReviewCommentsForRepoParams {
  *   format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function pullsListReviewCommentsForRepo(
   config: ClientConfig,
@@ -72,7 +70,7 @@ export function pullsListReviewCommentsForRepo(
 ): SdkPromise<SdkResource<PullRequestReviewComment>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -92,19 +90,19 @@ export function pullsListReviewCommentsForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPullRequestReviewComment);
               }),
               "PullRequestReviewComment",
             ) as PullRequestReviewComment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -147,22 +145,22 @@ export function pullsGetReviewComment(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/pulls/comments/${encodePathSegment(commentId, "comment_id")}`,
         operationId: "pullsGetReviewComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReviewComment),
+              checkResponse(response.data, checkPullRequestReviewComment),
               "PullRequestReviewComment",
             ) as PullRequestReviewComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -214,17 +212,17 @@ export function pullsUpdateReviewComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReviewComment),
+              checkResponse(response.data, checkPullRequestReviewComment),
               "PullRequestReviewComment",
             ) as PullRequestReviewComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -261,7 +259,7 @@ export function pullsDeleteReviewComment(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/pulls/comments/${encodePathSegment(commentId, "comment_id")}`,
         operationId: "pullsDeleteReviewComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -308,12 +306,10 @@ export interface PullsListReviewCommentsParams {
  *   format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function pullsListReviewComments(
   config: ClientConfig,
@@ -322,7 +318,7 @@ export function pullsListReviewComments(
 ): SdkPromise<SdkResource<PullRequestReviewComment>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -342,19 +338,19 @@ export function pullsListReviewComments(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPullRequestReviewComment);
               }),
               "PullRequestReviewComment",
             ) as PullRequestReviewComment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -427,8 +423,8 @@ export interface PullsCreateReviewCommentParams {
  *   or unchanged lines that appear in white and are shown for context. For a
  *   multi-line comment, side represents whether the last line of the comment range
  *   is a deletion or addition. For more information, see "[Diff view
- *   options](https://docs.github.com/articles/about-comparing-branches-in-pull-req
- *   uests#diff-view-options)" in the GitHub Help documentation.
+ *   options](https://docs.github.com/articles/about-comparing-branches-in-pull-requests#diff-view-options)"
+ *   in the GitHub Help documentation.
  * @param line - **Required unless using `subject_type:file`**. The line of the
  *   blob in the pull request diff that the comment applies to. For a multi-line
  *   comment, the last line of the range that your comment applies to.
@@ -436,15 +432,15 @@ export interface PullsCreateReviewCommentParams {
  *   `in_reply_to`**. The `start_line` is the first line in the pull request diff
  *   that your multi-line comment applies to. To learn more about multi-line
  *   comments, see "[Commenting on a pull
- *   request](https://docs.github.com/articles/commenting-on-a-pull-request#adding-
- *   line-comments-to-a-pull-request)" in the GitHub Help documentation.
+ *   request](https://docs.github.com/articles/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request)"
+ *   in the GitHub Help documentation.
  * @param startSide - **Required when using multi-line comments unless using
  *   `in_reply_to`**. The `start_side` is the starting side of the diff that the
  *   comment applies to. Can be `LEFT` or `RIGHT`. To learn more about multi-line
  *   comments, see "[Commenting on a pull
- *   request](https://docs.github.com/articles/commenting-on-a-pull-request#adding-
- *   line-comments-to-a-pull-request)" in the GitHub Help documentation. See `side`
- *   in this table for additional context.
+ *   request](https://docs.github.com/articles/commenting-on-a-pull-request#adding-line-comments-to-a-pull-request)"
+ *   in the GitHub Help documentation. See `side` in this table for additional
+ *   context.
  * @param inReplyTo - The ID of the review comment to reply to. To find the ID of
  *   a review comment with "List review comments on a pull request". When
  *   specified, all parameters other than `body` in the request body are ignored.
@@ -494,17 +490,17 @@ export function pullsCreateReviewComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReviewComment),
+              checkResponse(response.data, checkPullRequestReviewComment),
               "PullRequestReviewComment",
             ) as PullRequestReviewComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -570,7 +566,7 @@ export function pullsCreateReplyForReviewComment(
           `/pulls/${encodePathSegment(pullNumber, "pull_number")}` +
           `/comments/${encodePathSegment(commentId, "comment_id")}/replies`,
         operationId: "pullsCreateReplyForReviewComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -579,17 +575,17 @@ export function pullsCreateReplyForReviewComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReviewComment),
+              checkResponse(response.data, checkPullRequestReviewComment),
               "PullRequestReviewComment",
             ) as PullRequestReviewComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -10,70 +10,28 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookProjectsV2StatusUpdateEdited` API schema.
+ * Projects v2 Status Update Edited Event
  */
 export interface WebhookProjectsV2StatusUpdateEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
-  /**
-   * Optional object value serialized in the `changes` wire field.
-   */
   changes?: {
-    /**
-     * Optional object value serialized in the `body` wire field.
-     */
     body?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string | null;
-      /**
-       * Optional `string` value serialized in the `to` wire field.
-       */
       to?: string | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `status` wire field.
-     */
     status?: {
-      /**
-       * Optional enumerated value serialized in the `from` wire field.
-       */
       from?: "INACTIVE" | "ON_TRACK" | "AT_RISK" | "OFF_TRACK" | "COMPLETE" | (string & {}) | null;
-      /**
-       * Optional enumerated value serialized in the `to` wire field.
-       */
       to?: "INACTIVE" | "ON_TRACK" | "AT_RISK" | "OFF_TRACK" | "COMPLETE" | (string & {}) | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `start_date` wire field.
-     */
     startDate?: {
-      /**
-       * Optional `date`-formatted value serialized in the `from` wire field.
-       */
       from?: string | null;
-      /**
-       * Optional `date`-formatted value serialized in the `to` wire field.
-       */
       to?: string | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `target_date` wire field.
-     */
     targetDate?: {
-      /**
-       * Optional `date`-formatted value serialized in the `from` wire field.
-       */
       from?: string | null;
-      /**
-       * Optional `date`-formatted value serialized in the `to` wire field.
-       */
       to?: string | null;
       [key: string]: any;
     };

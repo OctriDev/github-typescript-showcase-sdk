@@ -7,19 +7,16 @@ import type { RepositoryWebhooks } from "./repository";
 
 import type { Issue } from "./shared-issue";
 
-import type { Repository } from "./shared-repository-shared";
+import type { Repository } from "./shared-repository";
 
 import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookIssueDependenciesBlockedByRemoved` API schema.
+ * blocked by issue removed event
  */
 export interface WebhookIssueDependenciesBlockedByRemoved {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "blocked_by_removed" | (string & {});
   /**
    * The ID of the blocked issue.

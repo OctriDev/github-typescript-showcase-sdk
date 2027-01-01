@@ -42,7 +42,7 @@ export function copilotSetEnterpriseCodingAgentPolicy(
         method: "PUT",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/copilot/policies/coding_agent`,
         operationId: "copilotSetEnterpriseCodingAgentPolicy",
-        errors: { "400": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -108,7 +108,7 @@ export function copilotAddOrganizationsToEnterpriseCodingAgentPolicy(
         method: "POST",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/copilot/policies/coding_agent/organizations`,
         operationId: "copilotAddOrganizationsToEnterpriseCodingAgentPolicy",
-        errors: { "400": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -178,7 +178,7 @@ export function copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy(
         method: "DELETE",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/copilot/policies/coding_agent/organizations`,
         operationId: "copilotRemoveOrganizationsFromEnterpriseCodingAgentPolicy",
-        errors: { "400": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

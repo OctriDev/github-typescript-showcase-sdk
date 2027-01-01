@@ -61,12 +61,10 @@ export interface ReposCompareCommitsParams {
  *   `USERNAME:BASE...USERNAME:HEAD`.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposCompareCommits(
   config: ClientConfig,
@@ -93,17 +91,17 @@ export function reposCompareCommits(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCommitComparison),
+              checkResponse(response.data, checkCommitComparison),
               "CommitComparison",
             ) as CommitComparison,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -73,8 +73,7 @@ export interface CodeScanningUploadSarifParams {
  *   [`gzip`](http://www.gnu.org/software/gzip/manual/gzip.html) and then translate
  *   the contents of the file into a Base64 encoding string. For more information,
  *   see "[SARIF support for code
- *   scanning](https://docs.github.com/code-security/secure-coding/sarif-support-fo
- *   r-code-scanning)."
+ *   scanning](https://docs.github.com/code-security/secure-coding/sarif-support-for-code-scanning)."
  * @param checkoutUri - The base directory used in the analysis, as it appears in
  *   the SARIF file. This property is used to convert file paths from absolute to
  *   relative, so that alerts can be mapped to their correct location in the
@@ -113,11 +112,11 @@ export function codeScanningUploadSarif(
 
       validatePattern("ref", ref, "^refs/(heads|tags|pull)/.*$");
 
-      if (checkoutUri != null) {
+      if (checkoutUri !== undefined) {
         validateUri("checkout_uri", checkoutUri);
       }
 
-      if (startedAt != null) {
+      if (startedAt !== undefined) {
         validateDateTime("started_at", startedAt);
       }
 
@@ -140,7 +139,7 @@ export function codeScanningUploadSarif(
         config,
       });
     },
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -181,13 +180,13 @@ export function codeScanningGetSarif(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "CodeScanningSarifsStatus") as CodeScanningSarifsStatus,
+          response,
+          () => fromWire(response.data, "CodeScanningSarifsStatus") as CodeScanningSarifsStatus,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

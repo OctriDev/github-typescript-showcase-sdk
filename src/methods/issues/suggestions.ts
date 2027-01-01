@@ -55,12 +55,10 @@ export interface IssuesListSuggestionsParams {
  * @param action - Filter suggestions by the change they propose.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListSuggestions(
   config: ClientConfig,
@@ -84,19 +82,19 @@ export function issuesListSuggestions(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkIssueSuggestion);
               }),
               "IssueSuggestion",
             ) as IssueSuggestion[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -145,17 +143,17 @@ export function issuesApproveSuggestion(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkIssueSuggestion),
+              checkResponse(response.data, checkIssueSuggestion),
               "IssueSuggestion",
             ) as IssueSuggestion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -200,17 +198,17 @@ export function issuesDismissSuggestion(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkIssueSuggestion),
+              checkResponse(response.data, checkIssueSuggestion),
               "IssueSuggestion",
             ) as IssueSuggestion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -40,12 +40,10 @@ export interface ReposGetOrgRulesetsParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param targets - A comma-separated list of rule targets to filter by. If
  *   provided, only rulesets that apply to the specified targets will be returned.
  *   For example, `branch,tag,push`.
@@ -61,7 +59,7 @@ export function reposGetOrgRulesets(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/rulesets`,
         operationId: "reposGetOrgRulesets",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -71,19 +69,19 @@ export function reposGetOrgRulesets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRepositoryRuleset);
               }),
               "RepositoryRuleset",
             ) as RepositoryRuleset[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -158,17 +156,17 @@ export function reposCreateOrgRuleset(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryRuleset),
+              checkResponse(response.data, checkRepositoryRuleset),
               "RepositoryRuleset",
             ) as RepositoryRuleset,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -213,12 +211,10 @@ export interface ReposGetOrgRuleSuitesParams {
  *   be returned.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposGetOrgRuleSuites(
   config: ClientConfig,
@@ -241,7 +237,7 @@ export function reposGetOrgRuleSuites(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/rulesets/rule-suites`,
         operationId: "reposGetOrgRuleSuites",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -256,7 +252,7 @@ export function reposGetOrgRuleSuites(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => fromWire(_resp.data, "RuleSuites") as RuleSuites),
+    (response) => sdkDecode(response, () => fromWire(response.data, "RuleSuites") as RuleSuites),
   );
 }
 
@@ -276,10 +272,10 @@ export interface ReposGetOrgRuleSuiteParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param ruleSuiteId - The unique identifier of the rule suite result. To get
  *   this ID, you can use [GET
- *   /repos/{owner}/{repo}/rulesets/rule-suites](https://docs.github.com/rest/repos
- *   /rule-suites#list-repository-rule-suites) for repositories and [GET
- *   /orgs/{org}/rulesets/rule-suites](https://docs.github.com/rest/orgs/rule-suite
- *   s#list-organization-rule-suites) for organizations.
+ *   /repos/{owner}/{repo}/rulesets/rule-suites](https://docs.github.com/rest/repos/rule-suites#list-repository-rule-suites)
+ *   for repositories and [GET
+ *   /orgs/{org}/rulesets/rule-suites](https://docs.github.com/rest/orgs/rule-suites#list-organization-rule-suites)
+ *   for organizations.
  * @param includeMetadata - When set to `true`, the response will include
  *   additional metadata for pull request and required status check rule
  *   evaluation. Results are capped at 50 entries.
@@ -295,7 +291,7 @@ export function reposGetOrgRuleSuite(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/rulesets/rule-suites/${encodePathSegment(ruleSuiteId, "rule_suite_id")}`,
         operationId: "reposGetOrgRuleSuite",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -303,13 +299,13 @@ export function reposGetOrgRuleSuite(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkRuleSuite), "RuleSuite") as RuleSuite,
+          response,
+          () => fromWire(checkResponse(response.data, checkRuleSuite), "RuleSuite") as RuleSuite,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -340,22 +336,22 @@ export function reposGetOrgRuleset(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/rulesets/${encodePathSegment(rulesetId, "ruleset_id")}`,
         operationId: "reposGetOrgRuleset",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryRuleset),
+              checkResponse(response.data, checkRepositoryRuleset),
               "RepositoryRuleset",
             ) as RepositoryRuleset,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -433,17 +429,17 @@ export function reposUpdateOrgRuleset(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryRuleset),
+              checkResponse(response.data, checkRepositoryRuleset),
               "RepositoryRuleset",
             ) as RepositoryRuleset,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -476,7 +472,7 @@ export function reposDeleteOrgRuleset(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/rulesets/${encodePathSegment(rulesetId, "ruleset_id")}`,
         operationId: "reposDeleteOrgRuleset",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

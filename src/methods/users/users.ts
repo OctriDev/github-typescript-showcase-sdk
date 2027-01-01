@@ -31,8 +31,7 @@ export interface UsersListParams {
  * @param since - A user ID. Only return users with an ID greater than this ID.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersList(
   config: ClientConfig,
@@ -53,19 +52,19 @@ export function usersList(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -114,17 +113,17 @@ export function usersGetByUsername(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}`,
         operationId: "usersGetByUsername",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               if (!hasUnknownTag(value, "user_view_type", ["public", "private"])) {
                 if (typeof value === "object") {
                   checkFirstFit(value, path, [checkPrivateUser, checkPublicUser]);

@@ -47,24 +47,24 @@ export function oidcListOidcCustomPropertyInclusionsForEnterprise(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/actions/oidc/customization/properties/repo`,
         operationId: "oidcListOidcCustomPropertyInclusionsForEnterprise",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOidcCustomPropertyInclusion);
               }),
               "OidcCustomPropertyInclusion",
             ) as OidcCustomPropertyInclusion[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -102,7 +102,7 @@ export function oidcCreateOidcCustomPropertyInclusionForEnterprise(
         method: "POST",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/actions/oidc/customization/properties/repo`,
         operationId: "oidcCreateOidcCustomPropertyInclusionForEnterprise",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -111,17 +111,17 @@ export function oidcCreateOidcCustomPropertyInclusionForEnterprise(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOidcCustomPropertyInclusion),
+              checkResponse(response.data, checkOidcCustomPropertyInclusion),
               "OidcCustomPropertyInclusion",
             ) as OidcCustomPropertyInclusion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -157,7 +157,7 @@ export function oidcDeleteOidcCustomPropertyInclusionForEnterprise(
           `/enterprises/${encodePathSegment(enterprise, "enterprise")}` +
           `/actions/oidc/customization/properties/repo/${encodePathSegment(customPropertyName, "custom_property_name")}`,
         operationId: "oidcDeleteOidcCustomPropertyInclusionForEnterprise",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -190,24 +190,24 @@ export function oidcListOidcCustomPropertyInclusionsForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/oidc/customization/properties/repo`,
         operationId: "oidcListOidcCustomPropertyInclusionsForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOidcCustomPropertyInclusion);
               }),
               "OidcCustomPropertyInclusion",
             ) as OidcCustomPropertyInclusion[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -238,7 +238,7 @@ export function oidcCreateOidcCustomPropertyInclusionForOrg(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/oidc/customization/properties/repo`,
         operationId: "oidcCreateOidcCustomPropertyInclusionForOrg",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -247,17 +247,17 @@ export function oidcCreateOidcCustomPropertyInclusionForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOidcCustomPropertyInclusion),
+              checkResponse(response.data, checkOidcCustomPropertyInclusion),
               "OidcCustomPropertyInclusion",
             ) as OidcCustomPropertyInclusion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -289,7 +289,7 @@ export function oidcDeleteOidcCustomPropertyInclusionForOrg(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/oidc/customization/properties/repo/${encodePathSegment(customPropertyName, "custom_property_name")}`,
         operationId: "oidcDeleteOidcCustomPropertyInclusionForOrg",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -322,17 +322,17 @@ export function oidcGetOidcCustomSubTemplateForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOidcCustomSub),
+              checkResponse(response.data, checkOidcCustomSub),
               "OidcCustomSub",
             ) as OidcCustomSub,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -373,7 +373,7 @@ export function oidcUpdateOidcCustomSubTemplateForOrg(
         method: "PUT",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/oidc/customization/sub`,
         operationId: "oidcUpdateOidcCustomSubTemplateForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -383,7 +383,7 @@ export function oidcUpdateOidcCustomSubTemplateForOrg(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

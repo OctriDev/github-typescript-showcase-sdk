@@ -3,11 +3,11 @@
 
 import type { AuthorAssociation, DiffEntry, EmptyObject } from "./shared-app-permissions";
 
+import type { ReactionRollup, Verification } from "./shared-minimal-repository";
+
+import type { NullableSimpleUser } from "./shared-nullable-repository";
+
 import type { NullableGitUser } from "./shared-nullable-shared";
-
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
-
-import type { ReactionRollup, Verification } from "./shared-public-user";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -23,9 +23,9 @@ import {
 
 import { checkDiffEntry } from "./shared-app-permissions";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
-import { checkReactionRollup, checkVerification } from "./shared-public-user";
+import { checkReactionRollup, checkVerification } from "./shared-minimal-repository";
 
 import { checkSimpleUser } from "./shared-simple";
 
@@ -34,42 +34,27 @@ import { checkSimpleUser } from "./shared-simple";
  */
 export interface Commit {
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/commits/6dcb09b5b57875f334f61aebed695e2e4193db5e"
    */
   url: string;
   /**
-   * Required `string` value serialized in the `sha` wire field.
-   *
    * @example "6dcb09b5b57875f334f61aebed695e2e4193db5e"
    */
   sha: string;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDY6Q29tbWl0NmRjYjA5YjViNTc4NzVmMzM0ZjYxYWViZWQ2OTVlMmU0MTkzZGI1ZQ=="
    */
   nodeId: string;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/commit/6dcb09b5b57875f334f61aebed695e2e4193db5e"
    */
   htmlUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `comments_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/commits/6dcb09b5b57875f334f61aebed695e2e4193db5e/comments"
    */
   commentsUrl: string;
-  /**
-   * Required object value serialized in the `commit` wire field.
-   */
   commit: {
     /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     *
      * @example "https://api.github.com/repos/octocat/Hello-World/commits/6dcb09b5b57875f334f61aebed695e2e4193db5e"
      */
     url: string;
@@ -82,92 +67,50 @@ export interface Commit {
      */
     committer: NullableGitUser | null;
     /**
-     * Required `string` value serialized in the `message` wire field.
-     *
      * @example "Fix all the bugs"
      */
     message: string;
-    /**
-     * Required `integer` value serialized in the `comment_count` wire field.
-     */
     commentCount: number;
-    /**
-     * Required object value serialized in the `tree` wire field.
-     */
     tree: {
       /**
-       * Required `string` value serialized in the `sha` wire field.
-       *
        * @example "827efc6d56897b048c772eb4087f854f46256132"
        */
       sha: string;
       /**
-       * Required `uri`-formatted value serialized in the `url` wire field.
-       *
        * @example "https://api.github.com/repos/octocat/Hello-World/tree/827efc6d56897b048c772eb4087f854f46256132"
        */
       url: string;
       [key: string]: any;
     };
     /**
-     * Optional object value serialized in the `verification` wire field.
+     * Verification
      */
     verification?: Verification;
     [key: string]: any;
   };
-  /**
-   * Required API value serialized in the `author` wire field.
-   */
   author: CommitAuthor | null;
-  /**
-   * Required API value serialized in the `committer` wire field.
-   */
   committer: CommitCommitter | null;
-  /**
-   * Required array value serialized in the `parents` wire field.
-   */
   parents: {
     /**
-     * Required `string` value serialized in the `sha` wire field.
-     *
      * @example "7638417db6d59f3c431d3e1f261cc637155684cd"
      */
     sha: string;
     /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     *
      * @example "https://api.github.com/repos/octocat/Hello-World/commits/7638417db6d59f3c431d3e1f261cc637155684cd"
      */
     url: string;
     /**
-     * Optional `uri`-formatted value serialized in the `html_url` wire field.
-     *
      * @example "https://github.com/octocat/Hello-World/commit/7638417db6d59f3c431d3e1f261cc637155684cd"
      */
     htmlUrl?: string;
     [key: string]: any;
   }[];
-  /**
-   * Optional object value serialized in the `stats` wire field.
-   */
   stats?: {
-    /**
-     * Optional `integer` value serialized in the `additions` wire field.
-     */
     additions?: number;
-    /**
-     * Optional `integer` value serialized in the `deletions` wire field.
-     */
     deletions?: number;
-    /**
-     * Optional `integer` value serialized in the `total` wire field.
-     */
     total?: number;
     [key: string]: any;
   };
-  /**
-   * Optional array value serialized in the `files` wire field.
-   */
   files?: DiffEntry[];
   [key: string]: any;
 }
@@ -213,53 +156,20 @@ export const checkCommitAuthor: ResponseCheck = (value, path) => {
  * Commit Comment
  */
 export interface CommitComment {
-  /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl: string;
-  /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   */
   url: string;
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `body` wire field.
-   */
   body: string;
-  /**
-   * Required `string` value serialized in the `path` wire field.
-   */
   path: string | null;
-  /**
-   * Required `integer` value serialized in the `position` wire field.
-   */
   position: number | null;
-  /**
-   * Required `integer` value serialized in the `line` wire field.
-   */
   line: number | null;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string;
   /**
    * A GitHub user.
    */
   user: NullableSimpleUser | null;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   /**
    * How the author is associated with the repository.
@@ -268,7 +178,7 @@ export interface CommitComment {
    */
   authorAssociation: AuthorAssociation;
   /**
-   * Optional object value serialized in the `reactions` wire field.
+   * Reaction Rollup
    */
   reactions?: ReactionRollup;
   [key: string]: any;

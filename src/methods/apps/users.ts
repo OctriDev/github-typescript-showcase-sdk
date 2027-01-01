@@ -39,14 +39,17 @@ export function appsGetUserInstallation(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkInstallation), "Installation") as Installation,
+            fromWire(
+              checkResponse(response.data, checkInstallation),
+              "Installation",
+            ) as Installation,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

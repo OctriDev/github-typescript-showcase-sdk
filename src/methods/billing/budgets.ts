@@ -70,7 +70,7 @@ export function billingGetAllBudgetsOrg(
         method: "GET",
         path: `/organizations/${encodePathSegment(org, "org")}/settings/billing/budgets`,
         operationId: "billingGetAllBudgetsOrg",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -81,17 +81,17 @@ export function billingGetAllBudgetsOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkGetAllBudgets),
+              checkResponse(response.data, checkGetAllBudgets),
               "GetAllBudgets",
             ) as GetAllBudgets,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -183,7 +183,7 @@ export function billingCreateOrganizationBudget(
 ): SdkPromise<SdkResource<CreateBudget>> {
   return sdkPromise(
     async () => {
-      if (expiresAt != null) {
+      if (expiresAt !== undefined) {
         validateDate("expires_at", expiresAt);
       }
 
@@ -219,14 +219,17 @@ export function billingCreateOrganizationBudget(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkCreateBudget), "CreateBudget") as CreateBudget,
+            fromWire(
+              checkResponse(response.data, checkCreateBudget),
+              "CreateBudget",
+            ) as CreateBudget,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -266,13 +269,13 @@ export function billingGetBudgetOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGetBudget), "GetBudget") as GetBudget,
+          response,
+          () => fromWire(checkResponse(response.data, checkGetBudget), "GetBudget") as GetBudget,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -357,14 +360,17 @@ export function billingUpdateBudgetOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkUpdateBudget), "UpdateBudget") as UpdateBudget,
+            fromWire(
+              checkResponse(response.data, checkUpdateBudget),
+              "UpdateBudget",
+            ) as UpdateBudget,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -404,10 +410,10 @@ export function billingDeleteBudgetOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkDeleteBudget)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkDeleteBudget)),
+        response.data,
       ),
   );
 }

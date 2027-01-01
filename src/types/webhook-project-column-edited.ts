@@ -12,24 +12,12 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksProjectColumn } from "./webhooks-project";
 
 /**
- * Typed representation of the `WebhookProjectColumnEdited` API schema.
+ * project_column edited event
  */
 export interface WebhookProjectColumnEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Optional object value serialized in the `name` wire field.
-     */
     name?: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string;
       [key: string]: any;
     };
@@ -53,7 +41,7 @@ export interface WebhookProjectColumnEdited {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Required object value serialized in the `project_column` wire field.
+   * Project Column
    */
   projectColumn: WebhooksProjectColumn;
   /**

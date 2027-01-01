@@ -44,12 +44,12 @@ export function interactionsGetRestrictionsForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               if (typeof value === "object") {
                 checkFirstFit(value, path, [checkInteractionLimitResponse, acceptAny]);
               }
@@ -89,7 +89,7 @@ export function interactionsSetRestrictionsForOrg(
         method: "PUT",
         path: `/orgs/${encodePathSegment(org, "org")}/interaction-limits`,
         operationId: "interactionsSetRestrictionsForOrg",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -99,17 +99,17 @@ export function interactionsSetRestrictionsForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkInteractionLimitResponse),
+              checkResponse(response.data, checkInteractionLimitResponse),
               "InteractionLimitResponse",
             ) as InteractionLimitResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -194,17 +194,17 @@ export function interactionsGetPullRequestCreationCapForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/interaction-limits/pulls/creation-cap`,
         operationId: "interactionsGetPullRequestCreationCapForOrg",
-        errors: { "403": "BasicError", "404": "BasicError", "405": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["enabled", "max_open_pull_requests"]);
             }),
             "interactionsGetPullRequestCreationCapForOrg response",
@@ -276,7 +276,7 @@ export function interactionsUpdatePullRequestCreationCapForOrg(
 }> {
   return sdkPromise(
     async () => {
-      if (maxOpenPullRequests != null) {
+      if (maxOpenPullRequests !== undefined) {
         validateRange("max_open_pull_requests", maxOpenPullRequests, { min: 1, max: 1000 });
       }
 
@@ -315,12 +315,12 @@ export function interactionsUpdatePullRequestCreationCapForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["enabled", "max_open_pull_requests"]);
             }),
             "interactionsUpdatePullRequestCreationCapForOrg response",

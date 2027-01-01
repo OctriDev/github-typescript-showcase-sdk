@@ -56,12 +56,10 @@ export interface IssuesListCommentsForRepoParams {
  *   format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListCommentsForRepo(
   config: ClientConfig,
@@ -70,7 +68,7 @@ export function issuesListCommentsForRepo(
 ): SdkPromise<SdkResource<IssueComment>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -91,19 +89,19 @@ export function issuesListCommentsForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkIssueComment);
               }),
               "IssueComment",
             ) as IssueComment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -146,19 +144,22 @@ export function issuesGetComment(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/comments/${encodePathSegment(commentId, "comment_id")}`,
         operationId: "issuesGetComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkIssueComment), "IssueComment") as IssueComment,
+            fromWire(
+              checkResponse(response.data, checkIssueComment),
+              "IssueComment",
+            ) as IssueComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -204,7 +205,7 @@ export function issuesUpdateComment(
         method: "PATCH",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/comments/${encodePathSegment(commentId, "comment_id")}`,
         operationId: "issuesUpdateComment",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -213,14 +214,17 @@ export function issuesUpdateComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkIssueComment), "IssueComment") as IssueComment,
+            fromWire(
+              checkResponse(response.data, checkIssueComment),
+              "IssueComment",
+            ) as IssueComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -311,14 +315,17 @@ export function issuesPinComment(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkIssueComment), "IssueComment") as IssueComment,
+            fromWire(
+              checkResponse(response.data, checkIssueComment),
+              "IssueComment",
+            ) as IssueComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -406,12 +413,10 @@ export interface IssuesListCommentsParams {
  *   format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListComments(
   config: ClientConfig,
@@ -420,7 +425,7 @@ export function issuesListComments(
 ): SdkPromise<SdkResource<IssueComment>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -428,7 +433,7 @@ export function issuesListComments(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/${encodePathSegment(issueNumber, "issue_number")}/comments`,
         operationId: "issuesListComments",
-        errors: { "404": "BasicError", "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -439,19 +444,19 @@ export function issuesListComments(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkIssueComment);
               }),
               "IssueComment",
             ) as IssueComment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -522,14 +527,17 @@ export function issuesCreateComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkIssueComment), "IssueComment") as IssueComment,
+            fromWire(
+              checkResponse(response.data, checkIssueComment),
+              "IssueComment",
+            ) as IssueComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDependabotAlertAutoDismissed` API schema.
+ * Dependabot alert auto-dismissed event
  */
 export interface WebhookDependabotAlertAutoDismissed {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "auto_dismissed" | (string & {});
   /**
    * A Dependabot alert.

@@ -53,18 +53,18 @@ export function usersGetGpgKeyForAuthenticatedUser(
         method: "GET",
         path: `/user/gpg_keys/${encodePathSegment(gpgKeyId, "gpg_key_id")}`,
         operationId: "usersGetGpgKeyForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGpgKey), "GpgKey") as GpgKey,
+          response,
+          () => fromWire(checkResponse(response.data, checkGpgKey), "GpgKey") as GpgKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -118,12 +118,10 @@ export interface UsersListPublicSshKeysForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListPublicSshKeysForAuthenticatedUser(
   config: ClientConfig,
@@ -136,7 +134,7 @@ export function usersListPublicSshKeysForAuthenticatedUser(
         method: "GET",
         path: `/user/keys`,
         operationId: "usersListPublicSshKeysForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -145,19 +143,19 @@ export function usersListPublicSshKeysForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkKey);
               }),
               "Key",
             ) as Key[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -205,10 +203,10 @@ export function usersCreatePublicSshKeyForAuthenticatedUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkKey), "Key") as Key),
-        _resp.data,
+        sdkDecode(response, () => fromWire(checkResponse(response.data, checkKey), "Key") as Key),
+        response.data,
       ),
   );
 }
@@ -235,15 +233,15 @@ export function usersGetPublicSshKeyForAuthenticatedUser(
         method: "GET",
         path: `/user/keys/${encodePathSegment(keyId, "key_id")}`,
         operationId: "usersGetPublicSshKeyForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkKey), "Key") as Key),
-        _resp.data,
+        sdkDecode(response, () => fromWire(checkResponse(response.data, checkKey), "Key") as Key),
+        response.data,
       ),
   );
 }
@@ -271,7 +269,7 @@ export function usersDeletePublicSshKeyForAuthenticatedUser(
         method: "DELETE",
         path: `/user/keys/${encodePathSegment(keyId, "key_id")}`,
         operationId: "usersDeletePublicSshKeyForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -296,12 +294,10 @@ export interface UsersListPublicEmailsForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListPublicEmailsForAuthenticatedUser(
   config: ClientConfig,
@@ -314,7 +310,7 @@ export function usersListPublicEmailsForAuthenticatedUser(
         method: "GET",
         path: `/user/public_emails`,
         operationId: "usersListPublicEmailsForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -323,14 +319,14 @@ export function usersListPublicEmailsForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkEmail);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -349,12 +345,10 @@ export interface UsersListSocialAccountsForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListSocialAccountsForAuthenticatedUser(
   config: ClientConfig,
@@ -367,7 +361,7 @@ export function usersListSocialAccountsForAuthenticatedUser(
         method: "GET",
         path: `/user/social_accounts`,
         operationId: "usersListSocialAccountsForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -376,14 +370,14 @@ export function usersListSocialAccountsForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkSocialAccount);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -425,14 +419,14 @@ export function usersAddSocialAccountForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkSocialAccount);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -491,12 +485,10 @@ export interface UsersListSshSigningKeysForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListSshSigningKeysForAuthenticatedUser(
   config: ClientConfig,
@@ -509,7 +501,7 @@ export function usersListSshSigningKeysForAuthenticatedUser(
         method: "GET",
         path: `/user/ssh_signing_keys`,
         operationId: "usersListSshSigningKeysForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -518,19 +510,19 @@ export function usersListSshSigningKeysForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSshSigningKey);
               }),
               "SshSigningKey",
             ) as SshSigningKey[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -549,8 +541,7 @@ export interface UsersCreateSshSigningKeyForAuthenticatedUserParams {
  *
  * @param key - The public SSH key to add to your GitHub account. For more
  *   information, see "[Checking for existing SSH
- *   keys](https://docs.github.com/authentication/connecting-to-github-with-ssh/che
- *   cking-for-existing-ssh-keys)."
+ *   keys](https://docs.github.com/authentication/connecting-to-github-with-ssh/checking-for-existing-ssh-keys)."
  * @param title - A descriptive name for the new key.
  */
 export function usersCreateSshSigningKeyForAuthenticatedUser(
@@ -586,17 +577,17 @@ export function usersCreateSshSigningKeyForAuthenticatedUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSshSigningKey),
+              checkResponse(response.data, checkSshSigningKey),
               "SshSigningKey",
             ) as SshSigningKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -623,22 +614,22 @@ export function usersGetSshSigningKeyForAuthenticatedUser(
         method: "GET",
         path: `/user/ssh_signing_keys/${encodePathSegment(sshSigningKeyId, "ssh_signing_key_id")}`,
         operationId: "usersGetSshSigningKeyForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSshSigningKey),
+              checkResponse(response.data, checkSshSigningKey),
               "SshSigningKey",
             ) as SshSigningKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -666,7 +657,7 @@ export function usersDeleteSshSigningKeyForAuthenticatedUser(
         method: "DELETE",
         path: `/user/ssh_signing_keys/${encodePathSegment(sshSigningKeyId, "ssh_signing_key_id")}`,
         operationId: "usersDeleteSshSigningKeyForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -713,17 +704,17 @@ export function usersGetById(
         method: "GET",
         path: `/user/${encodePathSegment(accountId, "account_id")}`,
         operationId: "usersGetById",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               if (!hasUnknownTag(value, "user_view_type", ["public", "private"])) {
                 if (typeof value === "object") {
                   checkFirstFit(value, path, [checkPrivateUser, checkPublicUser]);

@@ -34,19 +34,19 @@ export function codesOfConductGetAllCodesOfConduct(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCodeOfConduct);
               }),
               "CodeOfConduct",
             ) as CodeOfConduct[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -73,22 +73,22 @@ export function codesOfConductGetConductCode(
         method: "GET",
         path: `/codes_of_conduct/${encodePathSegment(key, "key")}`,
         operationId: "codesOfConductGetConductCode",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeOfConduct),
+              checkResponse(response.data, checkCodeOfConduct),
               "CodeOfConduct",
             ) as CodeOfConduct,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

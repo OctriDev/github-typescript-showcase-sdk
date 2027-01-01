@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksProjectCard } from "./webhooks-project";
 
 /**
- * Typed representation of the `WebhookProjectCardCreated` API schema.
+ * project_card created event
  */
 export interface WebhookProjectCardCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -37,7 +34,7 @@ export interface WebhookProjectCardCreated {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Required object value serialized in the `project_card` wire field.
+   * Project Card
    */
   projectCard: WebhooksProjectCard;
   /**

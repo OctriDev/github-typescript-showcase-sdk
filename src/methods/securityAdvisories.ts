@@ -86,18 +86,15 @@ export interface SecurityAdvisoriesListGlobalAdvisoriesParams {
  * @param published - If specified, only return advisories that were published on
  *   a date or date range. For more information on the syntax of the date range,
  *   see "[Understanding the search
- *   syntax](https://docs.github.com/search-github/getting-started-with-searching-o
- *   n-github/understanding-the-search-syntax#query-for-dates)."
+ *   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
  * @param updated - If specified, only return advisories that were updated on a
  *   date or date range. For more information on the syntax of the date range, see
  *   "[Understanding the search
- *   syntax](https://docs.github.com/search-github/getting-started-with-searching-o
- *   n-github/understanding-the-search-syntax#query-for-dates)."
+ *   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
  * @param modified - If specified, only show advisories that were updated or
  *   published on a date or date range. For more information on the syntax of the
  *   date range, see "[Understanding the search
- *   syntax](https://docs.github.com/search-github/getting-started-with-searching-o
- *   n-github/understanding-the-search-syntax#query-for-dates)."
+ *   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
  * @param epssPercentage - If specified, only return advisories that have an EPSS
  *   percentage score that matches the provided value. The EPSS percentage
  *   represents the likelihood of a CVE being exploited.
@@ -106,22 +103,19 @@ export interface SecurityAdvisoriesListGlobalAdvisoriesParams {
  *   represents the relative rank of the CVE's likelihood of being exploited
  *   compared to other CVEs.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param direction - The direction to sort the results by.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param sort - The property to sort the results by.
  */
 export function securityAdvisoriesListGlobalAdvisories(
@@ -150,7 +144,7 @@ export function securityAdvisoriesListGlobalAdvisories(
 ): SdkPromise<SdkResource<GlobalAdvisory>[]> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -184,19 +178,19 @@ export function securityAdvisoriesListGlobalAdvisories(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkGlobalAdvisory);
               }),
               "GlobalAdvisory",
             ) as GlobalAdvisory[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -224,22 +218,22 @@ export function securityAdvisoriesGetGlobalAdvisory(
         method: "GET",
         path: `/advisories/${encodePathSegment(ghsaId, "ghsa_id")}`,
         operationId: "securityAdvisoriesGetGlobalAdvisory",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkGlobalAdvisory),
+              checkResponse(response.data, checkGlobalAdvisory),
               "GlobalAdvisory",
             ) as GlobalAdvisory,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -266,21 +260,18 @@ export interface SecurityAdvisoriesListOrgRepositoryAdvisoriesParams {
  * @param direction - The direction to sort the results by.
  * @param sort - The property to sort the results by.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of advisories to return per page. For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param state - Filter by the state of the repository advisories. Only
  *   advisories of this state will be returned.
  */
@@ -299,7 +290,7 @@ export function securityAdvisoriesListOrgRepositoryAdvisories(
 ): SdkPromise<SdkResource<RepositoryAdvisory>[]> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -307,7 +298,7 @@ export function securityAdvisoriesListOrgRepositoryAdvisories(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/security-advisories`,
         operationId: "securityAdvisoriesListOrgRepositoryAdvisories",
-        errors: { "400": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -321,19 +312,19 @@ export function securityAdvisoriesListOrgRepositoryAdvisories(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRepositoryAdvisory);
               }),
               "RepositoryAdvisory",
             ) as RepositoryAdvisory[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -366,21 +357,18 @@ export interface SecurityAdvisoriesListRepositoryAdvisoriesParams {
  * @param direction - The direction to sort the results by.
  * @param sort - The property to sort the results by.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of advisories to return per page. For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param state - Filter by state of the repository advisories. Only advisories
  *   of this state will be returned.
  */
@@ -400,7 +388,7 @@ export function securityAdvisoriesListRepositoryAdvisories(
 ): SdkPromise<SdkResource<RepositoryAdvisory>[]> {
   return sdkPromise(
     async () => {
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -408,7 +396,7 @@ export function securityAdvisoriesListRepositoryAdvisories(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/security-advisories`,
         operationId: "securityAdvisoriesListRepositoryAdvisories",
-        errors: { "400": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -422,19 +410,19 @@ export function securityAdvisoriesListRepositoryAdvisories(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRepositoryAdvisory);
               }),
               "RepositoryAdvisory",
             ) as RepositoryAdvisory[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -524,17 +512,17 @@ export function securityAdvisoriesCreateRepositoryAdvisory(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryAdvisory),
+              checkResponse(response.data, checkRepositoryAdvisory),
               "RepositoryAdvisory",
             ) as RepositoryAdvisory,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -620,17 +608,17 @@ export function securityAdvisoriesCreatePrivateVulnerabilityReport(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryAdvisory),
+              checkResponse(response.data, checkRepositoryAdvisory),
               "RepositoryAdvisory",
             ) as RepositoryAdvisory,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -670,22 +658,22 @@ export function securityAdvisoriesGetRepositoryAdvisory(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/security-advisories/${encodePathSegment(ghsaId, "ghsa_id")}`,
         operationId: "securityAdvisoriesGetRepositoryAdvisory",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryAdvisory),
+              checkResponse(response.data, checkRepositoryAdvisory),
               "RepositoryAdvisory",
             ) as RepositoryAdvisory,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -751,11 +739,11 @@ export function securityAdvisoriesUpdateRepositoryAdvisory(
 ): SdkPromise<SdkResource<RepositoryAdvisory>> {
   return sdkPromise(
     async () => {
-      if (summary != null) {
+      if (summary !== undefined) {
         validateLength("summary", summary, { max: 1024 });
       }
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 65535 });
       }
 
@@ -785,17 +773,17 @@ export function securityAdvisoriesUpdateRepositoryAdvisory(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryAdvisory),
+              checkResponse(response.data, checkRepositoryAdvisory),
               "RepositoryAdvisory",
             ) as RepositoryAdvisory,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -849,7 +837,7 @@ export function securityAdvisoriesCreateRepositoryAdvisoryCveRequest(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -897,17 +885,17 @@ export function securityAdvisoriesCreateFork(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFullRepository),
+              checkResponse(response.data, checkFullRepository),
               "FullRepository",
             ) as FullRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

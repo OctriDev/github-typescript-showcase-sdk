@@ -3,6 +3,10 @@
 
 import type { AuthorAssociation } from "./shared-app-permissions";
 
+import type { ReactionRollup, SubIssuesSummary } from "./shared-minimal-repository";
+
+import type { NullableSimpleUser } from "./shared-nullable-repository";
+
 import type {
   NullableIntegration,
   NullableIssueComment,
@@ -11,11 +15,7 @@ import type {
   NullablePinnedIssueComment,
 } from "./shared-nullable-shared";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
-
-import type { ReactionRollup, SubIssuesSummary } from "./shared-public-user";
-
-import type { Repository } from "./shared-repository-shared";
+import type { Repository } from "./shared-repository";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -35,11 +35,11 @@ import {
   checkNullablePinnedIssueComment,
 } from "./shared-nullable-shared";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
-import { checkReactionRollup, checkSubIssuesSummary } from "./shared-public-user";
+import { checkReactionRollup, checkSubIssuesSummary } from "./shared-minimal-repository";
 
-import { checkRepository } from "./shared-repository-shared";
+import { checkRepository } from "./shared-repository";
 
 import { checkSimpleUser } from "./shared-simple";
 
@@ -47,13 +47,7 @@ import { checkSimpleUser } from "./shared-simple";
  * Issues are a great way to keep track of tasks, enhancements, and bugs for your projects.
  */
 export interface Issue {
-  /**
-   * Required `int64`-formatted value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   /**
    * URL for the issue
@@ -61,25 +55,10 @@ export interface Issue {
    * @example "https://api.github.com/repositories/42/issues/1"
    */
   url: string;
-  /**
-   * Required `uri`-formatted value serialized in the `repository_url` wire field.
-   */
   repositoryUrl: string;
-  /**
-   * Required `string` value serialized in the `labels_url` wire field.
-   */
   labelsUrl: string;
-  /**
-   * Required `uri`-formatted value serialized in the `comments_url` wire field.
-   */
   commentsUrl: string;
-  /**
-   * Required `uri`-formatted value serialized in the `events_url` wire field.
-   */
   eventsUrl: string;
-  /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl: string;
   /**
    * Number uniquely identifying the issue within its repository
@@ -128,83 +107,32 @@ export interface Issue {
    * A GitHub user.
    */
   assignee: NullableSimpleUser | null;
-  /**
-   * Optional array value serialized in the `assignees` wire field.
-   */
   assignees?: SimpleUser[];
   /**
    * A collection of related issues and pull requests.
    */
   milestone: NullableMilestone | null;
-  /**
-   * Required `boolean` value serialized in the `locked` wire field.
-   */
   locked: boolean;
-  /**
-   * Optional `string` value serialized in the `active_lock_reason` wire field.
-   */
   activeLockReason?: string | null;
-  /**
-   * Required `integer` value serialized in the `comments` wire field.
-   */
   comments: number;
-  /**
-   * Optional object value serialized in the `pull_request` wire field.
-   */
   pullRequest?: {
-    /**
-     * Optional `date-time`-formatted value serialized in the `merged_at` wire field.
-     */
     mergedAt?: string | null;
-    /**
-     * Required `uri`-formatted value serialized in the `diff_url` wire field.
-     */
     diffUrl: string | null;
-    /**
-     * Required `uri`-formatted value serialized in the `html_url` wire field.
-     */
     htmlUrl: string | null;
-    /**
-     * Required `uri`-formatted value serialized in the `patch_url` wire field.
-     */
     patchUrl: string | null;
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string | null;
     [key: string]: any;
   };
-  /**
-   * Required `date-time`-formatted value serialized in the `closed_at` wire field.
-   */
   closedAt: string | null;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
-  /**
-   * Optional `boolean` value serialized in the `draft` wire field.
-   */
   draft?: boolean;
   /**
    * A GitHub user.
    */
   closedBy?: NullableSimpleUser | null;
-  /**
-   * Optional `string` value serialized in the `body_html` wire field.
-   */
   bodyHtml?: string;
-  /**
-   * Optional `string` value serialized in the `body_text` wire field.
-   */
   bodyText?: string;
-  /**
-   * Optional `uri`-formatted value serialized in the `timeline_url` wire field.
-   */
   timelineUrl?: string;
   /**
    * The type assigned to the issue. This is only present for issues in repositories where issue types are supported.
@@ -227,11 +155,11 @@ export interface Issue {
    */
   authorAssociation?: AuthorAssociation;
   /**
-   * Optional object value serialized in the `reactions` wire field.
+   * Reaction Rollup
    */
   reactions?: ReactionRollup;
   /**
-   * Optional object value serialized in the `sub_issues_summary` wire field.
+   * Sub-issues Summary
    */
   subIssuesSummary?: SubIssuesSummary;
   /**
@@ -243,12 +171,9 @@ export interface Issue {
    */
   pinnedComment?: NullableIssueComment | null;
   /**
-   * Optional object value serialized in the `issue_dependencies_summary` wire field.
+   * Issue Dependencies Summary
    */
   issueDependenciesSummary?: IssueDependenciesSummary;
-  /**
-   * Optional array value serialized in the `issue_field_values` wire field.
-   */
   issueFieldValues?: IssueFieldValue[];
   [key: string]: any;
 }
@@ -303,9 +228,6 @@ export interface IssueComment {
    * @example 42
    */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   /**
    * URL for the issue comment
@@ -319,37 +241,21 @@ export interface IssueComment {
    * @example "What version of Safari were you using when you observed this bug?"
    */
   body?: string;
-  /**
-   * Optional `string` value serialized in the `body_text` wire field.
-   */
   bodyText?: string;
-  /**
-   * Optional `string` value serialized in the `body_html` wire field.
-   */
   bodyHtml?: string;
-  /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl: string;
   /**
    * A GitHub user.
    */
   user: NullableSimpleUser | null;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-04-14T16:00:49Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2011-04-14T16:00:49Z"
    */
   updatedAt: string;
-  /**
-   * Required `uri`-formatted value serialized in the `issue_url` wire field.
-   */
   issueUrl: string;
   /**
    * How the author is associated with the repository.
@@ -364,7 +270,7 @@ export interface IssueComment {
    */
   performedViaGithubApp?: NullableIntegration | null;
   /**
-   * Optional object value serialized in the `reactions` wire field.
+   * Reaction Rollup
    */
   reactions?: ReactionRollup;
   /**
@@ -398,24 +304,12 @@ export const checkIssueComment: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `IssueDependenciesSummary` API schema.
+ * Issue Dependencies Summary
  */
 export interface IssueDependenciesSummary {
-  /**
-   * Required `integer` value serialized in the `blocked_by` wire field.
-   */
   blockedBy: number;
-  /**
-   * Required `integer` value serialized in the `blocking` wire field.
-   */
   blocking: number;
-  /**
-   * Required `integer` value serialized in the `total_blocked_by` wire field.
-   */
   totalBlockedBy: number;
-  /**
-   * Required `integer` value serialized in the `total_blocking` wire field.
-   */
   totalBlocking: number;
   [key: string]: any;
 }
@@ -442,8 +336,6 @@ export interface IssueFieldValue {
    */
   issueFieldName?: string;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "IFT_GDKND"
    */
   nodeId: string;
@@ -525,33 +417,12 @@ export const checkIssueFieldValue: ResponseCheck = (value, path) => {
 export type IssueLabelsItem =
   | string
   | {
-      /**
-       * Optional `int64`-formatted value serialized in the `id` wire field.
-       */
       id?: number;
-      /**
-       * Optional `string` value serialized in the `node_id` wire field.
-       */
       nodeId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `url` wire field.
-       */
       url?: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `description` wire field.
-       */
       description?: string | null;
-      /**
-       * Optional `string` value serialized in the `color` wire field.
-       */
       color?: string | null;
-      /**
-       * Optional `boolean` value serialized in the `default` wire field.
-       */
       default?: boolean;
       /**
        * The user who archived the label, or `null` if it has not been archived.

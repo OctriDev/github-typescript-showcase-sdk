@@ -5,9 +5,9 @@ import type { ReferencedWorkflow } from "./actions";
 
 import type { NullableSimpleCommit } from "./actions-nullable";
 
-import type { MinimalRepository } from "./shared-label";
+import type { MinimalRepository } from "./shared-minimal-repository";
 
-import type { PullRequestMinimal } from "./shared-pull-shared";
+import type { PullRequestMinimal } from "./shared-pull";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -19,11 +19,11 @@ import {
   requireFields,
 } from "../response-checks";
 
-import { checkMinimalRepository } from "./shared-label";
+import { checkMinimalRepository } from "./shared-minimal-repository";
 
 import { checkNullableSimpleCommit } from "./actions-nullable";
 
-import { checkPullRequestMinimal } from "./shared-pull-shared";
+import { checkPullRequestMinimal } from "./shared-pull";
 
 import { checkReferencedWorkflow } from "./actions";
 
@@ -34,32 +34,22 @@ import { checkSimpleUser } from "./shared-simple";
  */
 export interface Workflow {
   /**
-   * Required `integer` value serialized in the `id` wire field.
-   *
    * @example 5
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDg6V29ya2Zsb3cxMg=="
    */
   nodeId: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "CI"
    */
   name: string;
   /**
-   * Required `string` value serialized in the `path` wire field.
-   *
    * @example "ruby.yaml"
    */
   path: string;
   /**
-   * Required enumerated value serialized in the `state` wire field.
-   *
    * @example "active"
    */
   state:
@@ -70,38 +60,26 @@ export interface Workflow {
     | "disabled_manually"
     | (string & {});
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2019-12-06T14:20:20.000Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2019-12-06T14:20:20.000Z"
    */
   updatedAt: string;
   /**
-   * Required `string` value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/actions/setup-ruby/workflows/5"
    */
   url: string;
   /**
-   * Required `string` value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/actions/setup-ruby/blob/master/.github/workflows/ruby.yaml"
    */
   htmlUrl: string;
   /**
-   * Required `string` value serialized in the `badge_url` wire field.
-   *
    * @example "https://github.com/actions/setup-ruby/workflows/CI/badge.svg"
    */
   badgeUrl: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `deleted_at` wire field.
-   *
    * @example "2019-12-06T14:20:20.000Z"
    */
   deletedAt?: string;
@@ -136,9 +114,6 @@ export interface WorkflowDispatchResponse {
    * The URL to the workflow run.
    */
   runUrl: string;
-  /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl: string;
   [key: string]: any;
 }
@@ -165,8 +140,6 @@ export interface WorkflowRun {
    */
   name?: string | null;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDEwOkNoZWNrU3VpdGU1"
    */
   nodeId: string;
@@ -183,8 +156,6 @@ export interface WorkflowRun {
    */
   checkSuiteNodeId?: string;
   /**
-   * Required `string` value serialized in the `head_branch` wire field.
-   *
    * @example "master"
    */
   headBranch: string | null;
@@ -212,25 +183,16 @@ export interface WorkflowRun {
    * @example 1
    */
   runAttempt?: number;
-  /**
-   * Optional array value serialized in the `referenced_workflows` wire field.
-   */
   referencedWorkflows?: ReferencedWorkflow[] | null;
   /**
-   * Required `string` value serialized in the `event` wire field.
-   *
    * @example "push"
    */
   event: string;
   /**
-   * Required `string` value serialized in the `status` wire field.
-   *
    * @example "completed"
    */
   status: string | null;
   /**
-   * Required `string` value serialized in the `conclusion` wire field.
-   *
    * @example "neutral"
    */
   conclusion: string | null;
@@ -247,8 +209,6 @@ export interface WorkflowRun {
    */
   url: string;
   /**
-   * Required `string` value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/github/hello-world/suites/4"
    */
   htmlUrl: string;
@@ -257,13 +217,7 @@ export interface WorkflowRun {
    * The returned pull requests do not necessarily indicate pull requests that triggered the run.
    */
   pullRequests: PullRequestMinimal[] | null;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   /**
    * A GitHub user.
@@ -338,8 +292,6 @@ export interface WorkflowRun {
    */
   headRepository: MinimalRepository;
   /**
-   * Optional `integer` value serialized in the `head_repository_id` wire field.
-   *
    * @example 5
    */
   headRepositoryId?: number;
@@ -393,89 +345,32 @@ export type WorkflowRunId = number;
  * Workflow Run Usage
  */
 export interface WorkflowRunUsage {
-  /**
-   * Required object value serialized in the `billable` wire field.
-   */
   billable: {
-    /**
-     * Optional object value serialized in the `UBUNTU` wire field.
-     */
     ubuntu?: {
-      /**
-       * Required `integer` value serialized in the `total_ms` wire field.
-       */
       totalMs: number;
-      /**
-       * Required `integer` value serialized in the `jobs` wire field.
-       */
       jobs: number;
-      /**
-       * Optional array value serialized in the `job_runs` wire field.
-       */
       jobRuns?: {
-        /**
-         * Required `integer` value serialized in the `job_id` wire field.
-         */
         jobId: number;
-        /**
-         * Required `integer` value serialized in the `duration_ms` wire field.
-         */
         durationMs: number;
         [key: string]: any;
       }[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `MACOS` wire field.
-     */
     macos?: {
-      /**
-       * Required `integer` value serialized in the `total_ms` wire field.
-       */
       totalMs: number;
-      /**
-       * Required `integer` value serialized in the `jobs` wire field.
-       */
       jobs: number;
-      /**
-       * Optional array value serialized in the `job_runs` wire field.
-       */
       jobRuns?: {
-        /**
-         * Required `integer` value serialized in the `job_id` wire field.
-         */
         jobId: number;
-        /**
-         * Required `integer` value serialized in the `duration_ms` wire field.
-         */
         durationMs: number;
         [key: string]: any;
       }[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `WINDOWS` wire field.
-     */
     windows?: {
-      /**
-       * Required `integer` value serialized in the `total_ms` wire field.
-       */
       totalMs: number;
-      /**
-       * Required `integer` value serialized in the `jobs` wire field.
-       */
       jobs: number;
-      /**
-       * Optional array value serialized in the `job_runs` wire field.
-       */
       jobRuns?: {
-        /**
-         * Required `integer` value serialized in the `job_id` wire field.
-         */
         jobId: number;
-        /**
-         * Required `integer` value serialized in the `duration_ms` wire field.
-         */
         durationMs: number;
         [key: string]: any;
       }[];
@@ -483,9 +378,6 @@ export interface WorkflowRunUsage {
     };
     [key: string]: any;
   };
-  /**
-   * Optional `integer` value serialized in the `run_duration_ms` wire field.
-   */
   runDurationMs?: number;
   [key: string]: any;
 }
@@ -519,37 +411,16 @@ export const checkWorkflowRunUsage: ResponseCheck = (value, path) => {
  * Workflow Usage
  */
 export interface WorkflowUsage {
-  /**
-   * Required object value serialized in the `billable` wire field.
-   */
   billable: {
-    /**
-     * Optional object value serialized in the `UBUNTU` wire field.
-     */
     ubuntu?: {
-      /**
-       * Optional `integer` value serialized in the `total_ms` wire field.
-       */
       totalMs?: number;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `MACOS` wire field.
-     */
     macos?: {
-      /**
-       * Optional `integer` value serialized in the `total_ms` wire field.
-       */
       totalMs?: number;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `WINDOWS` wire field.
-     */
     windows?: {
-      /**
-       * Optional `integer` value serialized in the `total_ms` wire field.
-       */
       totalMs?: number;
       [key: string]: any;
     };

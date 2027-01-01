@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookPersonalAccessTokenRequestApproved` API schema.
+ * personal_access_token_request approved event
  */
 export interface WebhookPersonalAccessTokenRequestApproved {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "approved" | (string & {});
   /**
    * Details of a Personal Access Token Request.

@@ -12,24 +12,12 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksProjectCard } from "./webhooks-project";
 
 /**
- * Typed representation of the `WebhookProjectCardEdited` API schema.
+ * project_card edited event
  */
 export interface WebhookProjectCardEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Required object value serialized in the `note` wire field.
-     */
     note: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string | null;
       [key: string]: any;
     };
@@ -53,7 +41,7 @@ export interface WebhookProjectCardEdited {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Required object value serialized in the `project_card` wire field.
+   * Project Card
    */
   projectCard: WebhooksProjectCard;
   /**

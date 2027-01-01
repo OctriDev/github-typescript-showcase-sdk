@@ -4,7 +4,7 @@
 export * from "./orgs/organizations";
 export * from "./orgs/orgs";
 export * from "./orgs/artifacts";
-export * from "./orgs/createArtifactStorageRecord";
+export * from "./orgs/listArtifactDeploymentRecords";
 export * from "./orgs/attestations";
 export * from "./orgs/blocks";
 export * from "./orgs/failedInvitations";
@@ -53,26 +53,26 @@ import {
 } from "./orgs/orgs";
 import type {
   OrgsCreateArtifactDeploymentRecordParams,
+  OrgsCreateArtifactStorageRecordParams,
   OrgsCreateClusterDeploymentRecordsJobParams,
   OrgsGetClusterDeploymentRecordsJobParams,
   OrgsSetClusterDeploymentRecordsParams,
 } from "./orgs/artifacts";
 import {
   orgsCreateArtifactDeploymentRecord,
+  orgsCreateArtifactStorageRecord,
   orgsCreateClusterDeploymentRecordsJob,
   orgsGetClusterDeploymentRecordsJob,
   orgsSetClusterDeploymentRecords,
 } from "./orgs/artifacts";
 import type {
-  OrgsCreateArtifactStorageRecordParams,
   OrgsListArtifactDeploymentRecordsParams,
   OrgsListArtifactStorageRecordsParams,
-} from "./orgs/createArtifactStorageRecord";
+} from "./orgs/listArtifactDeploymentRecords";
 import {
-  orgsCreateArtifactStorageRecord,
   orgsListArtifactDeploymentRecords,
   orgsListArtifactStorageRecords,
-} from "./orgs/createArtifactStorageRecord";
+} from "./orgs/listArtifactDeploymentRecords";
 import type {
   OrgsDeleteAttestationsBulkParams,
   OrgsDeleteAttestationsByIdParams,

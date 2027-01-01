@@ -66,17 +66,17 @@ export function actionsGetGithubActionsPermissionsOrganization(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsOrganizationPermissions),
+              checkResponse(response.data, checkActionsOrganizationPermissions),
               "ActionsOrganizationPermissions",
             ) as ActionsOrganizationPermissions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -159,22 +159,22 @@ export function actionsGetArtifactAndLogRetentionSettingsOrganization(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/permissions/artifact-and-log-retention`,
         operationId: "actionsGetArtifactAndLogRetentionSettingsOrganization",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsArtifactAndLogRetentionResponse),
+              checkResponse(response.data, checkActionsArtifactAndLogRetentionResponse),
               "ActionsArtifactAndLogRetentionResponse",
             ) as ActionsArtifactAndLogRetentionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -252,22 +252,22 @@ export function actionsGetForkPrContributorApprovalPermissionsOrganization(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/permissions/fork-pr-contributor-approval`,
         operationId: "actionsGetForkPrContributorApprovalPermissionsOrganization",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsForkPrContributorApproval),
+              checkResponse(response.data, checkActionsForkPrContributorApproval),
               "ActionsForkPrContributorApproval",
             ) as ActionsForkPrContributorApproval,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -338,22 +338,22 @@ export function actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/permissions/fork-pr-workflows-private-repos`,
         operationId: "actionsGetPrivateRepoForkPrWorkflowsSettingsOrganization",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsForkPrWorkflowsPrivateRepos),
+              checkResponse(response.data, checkActionsForkPrWorkflowsPrivateRepos),
               "ActionsForkPrWorkflowsPrivateRepos",
             ) as ActionsForkPrWorkflowsPrivateRepos,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -431,12 +431,10 @@ export interface ActionsListSelectedRepositoriesEnabledGithubActionsOrganization
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
   config: ClientConfig,
@@ -465,12 +463,12 @@ export function actionsListSelectedRepositoriesEnabledGithubActionsOrganization(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", checkRepository);
             }),
@@ -623,10 +621,10 @@ export function actionsGetAllowedActionsOrganization(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "SelectedActions") as SelectedActions),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "SelectedActions") as SelectedActions),
+        response.data,
       ),
   );
 }
@@ -708,22 +706,22 @@ export function actionsGetSelfHostedRunnersPermissionsOrganization(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/permissions/self-hosted-runners`,
         operationId: "actionsGetSelfHostedRunnersPermissionsOrganization",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSelfHostedRunnersSettings),
+              checkResponse(response.data, checkSelfHostedRunnersSettings),
               "SelfHostedRunnersSettings",
             ) as SelfHostedRunnersSettings,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -794,12 +792,10 @@ export interface ActionsListSelectedRepositoriesSelfHostedRunnersOrganizationPar
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
   config: ClientConfig,
@@ -820,7 +816,7 @@ export function actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/permissions/self-hosted-runners/repositories`,
         operationId: "actionsListSelectedRepositoriesSelfHostedRunnersOrganization",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -829,12 +825,12 @@ export function actionsListSelectedRepositoriesSelfHostedRunnersOrganization(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkItems(value, path, "repositories", checkRepository);
             }),
             "actionsListSelectedRepositoriesSelfHostedRunnersOrganization response",

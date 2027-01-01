@@ -10,28 +10,13 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookProjectsV2ItemReordered` API schema.
+ * Projects v2 Item Reordered Event
  */
 export interface WebhookProjectsV2ItemReordered {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "reordered" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Optional object value serialized in the `previous_projects_v2_item_node_id` wire field.
-     */
     previousProjectsV2ItemNodeId?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string | null;
-      /**
-       * Optional `string` value serialized in the `to` wire field.
-       */
       to?: string | null;
       [key: string]: any;
     };

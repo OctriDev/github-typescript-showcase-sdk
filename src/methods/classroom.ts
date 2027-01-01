@@ -41,15 +41,15 @@ export function classroomGetAnAssignment(
         method: "GET",
         path: `/assignments/${encodePathSegment(assignmentId, "assignment_id")}`,
         operationId: "classroomGetAnAssignment",
-        errors: { "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "auto",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "BasicError") as BasicError),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "BasicError") as BasicError),
+        response.data,
       ),
   );
 }
@@ -83,15 +83,15 @@ export function classroomListAcceptedAssignmentsForAnAssignment(
         method: "GET",
         path: `/assignments/${encodePathSegment(assignmentId, "assignment_id")}/accepted_assignments`,
         operationId: "classroomListAcceptedAssignmentsForAnAssignment",
-        errors: { "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "auto",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "BasicError") as BasicError),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "BasicError") as BasicError),
+        response.data,
       ),
   );
 }
@@ -124,15 +124,15 @@ export function classroomGetAssignmentGrades(
         method: "GET",
         path: `/assignments/${encodePathSegment(assignmentId, "assignment_id")}/grades`,
         operationId: "classroomGetAssignmentGrades",
-        errors: { "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "auto",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "BasicError") as BasicError),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "BasicError") as BasicError),
+        response.data,
       ),
   );
 }
@@ -158,15 +158,15 @@ export function classroomListClassrooms(
         method: "GET",
         path: `/classrooms`,
         operationId: "classroomListClassrooms",
-        errors: { "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "auto",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "BasicError") as BasicError),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "BasicError") as BasicError),
+        response.data,
       ),
   );
 }
@@ -199,15 +199,15 @@ export function classroomGetAClassroom(
         method: "GET",
         path: `/classrooms/${encodePathSegment(classroomId, "classroom_id")}`,
         operationId: "classroomGetAClassroom",
-        errors: { "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "auto",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "BasicError") as BasicError),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "BasicError") as BasicError),
+        response.data,
       ),
   );
 }
@@ -240,15 +240,15 @@ export function classroomListAssignmentsForAClassroom(
         method: "GET",
         path: `/classrooms/${encodePathSegment(classroomId, "classroom_id")}/assignments`,
         operationId: "classroomListAssignmentsForAClassroom",
-        errors: { "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "auto",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "BasicError") as BasicError),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "BasicError") as BasicError),
+        response.data,
       ),
   );
 }

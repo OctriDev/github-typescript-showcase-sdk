@@ -66,13 +66,13 @@ export function checksCreateSuite(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCheckSuite), "CheckSuite") as CheckSuite,
+          response,
+          () => fromWire(checkResponse(response.data, checkCheckSuite), "CheckSuite") as CheckSuite,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -130,17 +130,17 @@ export function checksSetSuitesPreferences(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCheckSuitePreference),
+              checkResponse(response.data, checkCheckSuitePreference),
               "CheckSuitePreference",
             ) as CheckSuitePreference,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -179,13 +179,13 @@ export function checksGetSuite(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCheckSuite), "CheckSuite") as CheckSuite,
+          response,
+          () => fromWire(checkResponse(response.data, checkCheckSuite), "CheckSuite") as CheckSuite,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -219,12 +219,10 @@ export interface ChecksListForSuiteParams {
  *   returns the most recent check runs.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function checksListForSuite(
   config: ClientConfig,
@@ -256,12 +254,12 @@ export function checksListForSuite(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "check_runs"]);
               checkItems(value, path, "check_runs", checkCheckRun);
             }),
@@ -309,7 +307,7 @@ export function checksRerequestSuite(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -359,12 +357,10 @@ export interface ChecksListForRefParams {
  *   returns the most recent check runs.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function checksListForRef(
   config: ClientConfig,
@@ -397,12 +393,12 @@ export function checksListForRef(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "check_runs"]);
               checkItems(value, path, "check_runs", checkCheckRun);
             }),
@@ -447,12 +443,10 @@ export interface ChecksListSuitesForRefParams {
  * @param checkName - Returns check runs with the specified `name`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function checksListSuitesForRef(
   config: ClientConfig,
@@ -483,12 +477,12 @@ export function checksListSuitesForRef(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "check_suites"]);
               checkItems(value, path, "check_suites", checkCheckSuite);
             }),

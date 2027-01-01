@@ -47,8 +47,6 @@ export interface RuleSuite {
    */
   repositoryName?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `pushed_at` wire field.
-   *
    * @example "2011-01-26T19:06:43Z"
    */
   pushedAt?: string;
@@ -66,9 +64,6 @@ export interface RuleSuite {
    * Details on the evaluated rules.
    */
   ruleEvaluations?: {
-    /**
-     * Optional object value serialized in the `rule_source` wire field.
-     */
     ruleSource?: {
       /**
        * The type of rule source.
@@ -236,9 +231,6 @@ export interface RuleSuitePullRequest {
     } | null;
     [key: string]: any;
   };
-  /**
-   * Optional enumerated value serialized in the `rule_type` wire field.
-   */
   ruleType?: "pull_request";
   [key: string]: any;
 }
@@ -292,9 +284,6 @@ export interface RuleSuiteRequiredStatusChecks {
     } | null;
     [key: string]: any;
   }[];
-  /**
-   * Optional enumerated value serialized in the `rule_type` wire field.
-   */
   ruleType?: "required_status_checks";
   [key: string]: any;
 }
@@ -361,7 +350,6 @@ export type RuleSuites = {
    */
   repositoryName?: string;
   /**
-   *
    * @example "2011-01-26T19:06:43Z"
    */
   pushedAt?: string;

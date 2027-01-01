@@ -45,11 +45,11 @@ export function dependabotRepositoryAccessForEnterprise(
 ): SdkPromise<SdkResource<DependabotRepositoryAccessDetails>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -57,7 +57,7 @@ export function dependabotRepositoryAccessForEnterprise(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/dependabot/repository-access`,
         operationId: "dependabotRepositoryAccessForEnterprise",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -67,17 +67,17 @@ export function dependabotRepositoryAccessForEnterprise(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDependabotRepositoryAccessDetails),
+              checkResponse(response.data, checkDependabotRepositoryAccessDetails),
               "DependabotRepositoryAccessDetails",
             ) as DependabotRepositoryAccessDetails,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -119,7 +119,7 @@ export function dependabotUpdateRepositoryAccessForEnterprise(
         method: "PATCH",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/dependabot/repository-access`,
         operationId: "dependabotUpdateRepositoryAccessForEnterprise",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -170,7 +170,7 @@ export function dependabotSetRepositoryAccessDefaultLevelForEnterprise(
         method: "PUT",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/dependabot/repository-access/default-level`,
         operationId: "dependabotSetRepositoryAccessDefaultLevelForEnterprise",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -207,11 +207,11 @@ export function dependabotRepositoryAccessForOrg(
 ): SdkPromise<SdkResource<DependabotRepositoryAccessDetails>> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -219,7 +219,7 @@ export function dependabotRepositoryAccessForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/dependabot/repository-access`,
         operationId: "dependabotRepositoryAccessForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -229,17 +229,17 @@ export function dependabotRepositoryAccessForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDependabotRepositoryAccessDetails),
+              checkResponse(response.data, checkDependabotRepositoryAccessDetails),
               "DependabotRepositoryAccessDetails",
             ) as DependabotRepositoryAccessDetails,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -281,7 +281,7 @@ export function dependabotUpdateRepositoryAccessForOrg(
         method: "PATCH",
         path: `/orgs/${encodePathSegment(org, "org")}/dependabot/repository-access`,
         operationId: "dependabotUpdateRepositoryAccessForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -327,7 +327,7 @@ export function dependabotSetRepositoryAccessDefaultLevel(
         method: "PUT",
         path: `/orgs/${encodePathSegment(org, "org")}/dependabot/repository-access/default-level`,
         operationId: "dependabotSetRepositoryAccessDefaultLevel",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {

@@ -49,12 +49,10 @@ export interface ReposListForOrgParams {
  *   `full_name`, otherwise `desc`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListForOrg(
   config: ClientConfig,
@@ -78,19 +76,19 @@ export function reposListForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMinimalRepository);
               }),
               "MinimalRepository",
             ) as MinimalRepository[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -158,9 +156,8 @@ export interface ReposCreateInOrgParams {
  * @param licenseTemplate - Choose an [open source license
  *   template](https://choosealicense.com/) that best suits your needs, and then
  *   use the [license
- *   keyword](https://docs.github.com/articles/licensing-a-repository/#searching-gi
- *   thub-by-license-type) as the `license_template` string. For example, "mit" or
- *   "mpl-2.0".
+ *   keyword](https://docs.github.com/articles/licensing-a-repository/#searching-github-by-license-type)
+ *   as the `license_template` string. For example, "mit" or "mpl-2.0".
  * @param allowSquashMerge - Either `true` to allow squash-merging pull requests,
  *   or `false` to prevent squash-merging.
  * @param allowMergeCommit - Either `true` to allow merging pull requests with a
@@ -268,17 +265,17 @@ export function reposCreateInOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFullRepository),
+              checkResponse(response.data, checkFullRepository),
               "FullRepository",
             ) as FullRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -316,22 +313,22 @@ export function reposGet(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}`,
         operationId: "reposGet",
-        errors: { "301": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFullRepository),
+              checkResponse(response.data, checkFullRepository),
               "FullRepository",
             ) as FullRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -499,19 +496,17 @@ export interface ReposUpdateParams {
  * @param private_ - Either `true` to make the repository private or `false` to
  *   make it public. Default: `false`. **Note**: You will get a `422` error if the
  *   organization restricts [changing repository
- *   visibility](https://docs.github.com/articles/repository-permission-levels-for-
- *   an-organization#changing-the-visibility-of-repositories) to organization
- *   owners and a non-owner tries to change the value of private.
+ *   visibility](https://docs.github.com/articles/repository-permission-levels-for-an-organization#changing-the-visibility-of-repositories)
+ *   to organization owners and a non-owner tries to change the value of private.
  * @param visibility - The visibility of the repository.
  * @param securityAndAnalysis - Specify which security and analysis features to
  *   enable or disable for the repository. To use this parameter, you must have
  *   admin permissions for the repository or be an owner or security manager for
  *   the organization that owns the repository. For more information, see
  *   "[Managing security managers in your
- *   organization](https://docs.github.com/organizations/managing-peoples-access-to
- *   -your-organization-with-roles/managing-security-managers-in-your-organization)
- *   ." For example, to enable GitHub Advanced Security, use this data in the body
- *   of the `PATCH` request: `{ "security_and_analysis": {"advanced_security": {
+ *   organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+ *   For example, to enable GitHub Advanced Security, use this data in the body of
+ *   the `PATCH` request: `{ "security_and_analysis": {"advanced_security": {
  *   "status": "enabled" } } }`. You can check which security and analysis features
  *   are currently enabled by using a `GET /repos/{owner}/{repo}` request.
  * @param hasIssues - Either `true` to enable issues for this repository or
@@ -652,17 +647,17 @@ export function reposUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFullRepository),
+              checkResponse(response.data, checkFullRepository),
               "FullRepository",
             ) as FullRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -746,12 +741,10 @@ export interface ReposListForAuthenticatedUserParams {
  *   `full_name`, otherwise `desc`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param since - Only show repositories updated after the given time. This is a
  *   timestamp in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format:
  *   `YYYY-MM-DDTHH:MM:SSZ`.
@@ -776,11 +769,11 @@ export function reposListForAuthenticatedUser(
 ): SdkPromise<SdkResource<Repository>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
-      if (before != null) {
+      if (before !== undefined) {
         validateDateTime("before", before);
       }
 
@@ -805,19 +798,19 @@ export function reposListForAuthenticatedUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRepository);
               }),
               "Repository",
             ) as Repository[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -50,13 +50,13 @@ export function codespacesExportForAuthenticatedUser(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "CodespaceExportDetails") as CodespaceExportDetails,
+          response,
+          () => fromWire(response.data, "CodespaceExportDetails") as CodespaceExportDetails,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -86,18 +86,18 @@ export function codespacesGetExportDetailsForAuthenticatedUser(
         method: "GET",
         path: `/user/codespaces/${encodePathSegment(codespaceName, "codespace_name")}/exports/${encodePathSegment(exportId, "export_id")}`,
         operationId: "codespacesGetExportDetailsForAuthenticatedUser",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "CodespaceExportDetails") as CodespaceExportDetails,
+          response,
+          () => fromWire(response.data, "CodespaceExportDetails") as CodespaceExportDetails,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

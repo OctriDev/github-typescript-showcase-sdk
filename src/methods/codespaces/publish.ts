@@ -69,17 +69,17 @@ export function codespacesPublishForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodespaceWithFullRepository),
+              checkResponse(response.data, checkCodespaceWithFullRepository),
               "CodespaceWithFullRepository",
             ) as CodespaceWithFullRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

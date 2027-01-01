@@ -60,13 +60,13 @@ export function gitCreateRef(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGitRef), "GitRef") as GitRef,
+          response,
+          () => fromWire(checkResponse(response.data, checkGitRef), "GitRef") as GitRef,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -120,13 +120,13 @@ export function gitUpdateRef(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGitRef), "GitRef") as GitRef,
+          response,
+          () => fromWire(checkResponse(response.data, checkGitRef), "GitRef") as GitRef,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -163,7 +163,7 @@ export function gitDeleteRef(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/git/refs/${encodePathSegment(ref, "ref")}`,
         operationId: "gitDeleteRef",
-        errors: { "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

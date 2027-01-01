@@ -41,24 +41,24 @@ export function reposCustomPropertiesForReposGetRepositoryValues(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/properties/values`,
         operationId: "reposCustomPropertiesForReposGetRepositoryValues",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCustomPropertyValue);
               }),
               "CustomPropertyValue",
             ) as CustomPropertyValue[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

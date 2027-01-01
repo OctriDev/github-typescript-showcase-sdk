@@ -83,25 +83,21 @@ export interface CodeScanningListAlertsForOrgParams {
  *   their analysis data. You can specify the tool by using either `tool_guid` or
  *   `tool_name`, but not both.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param direction - The direction to sort the results by.
  * @param state - If specified, only code scanning alerts with this state will be
  *   returned.
@@ -154,19 +150,19 @@ export function codeScanningListAlertsForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCodeScanningOrganizationAlertItems);
               }),
               "CodeScanningOrganizationAlertItems",
             ) as CodeScanningOrganizationAlertItems[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -211,29 +207,25 @@ export interface CodeScanningListAlertsForRepoParams {
  *   `tool_name`, but not both.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param ref - The Git reference for the results you want to list. The `ref` for
  *   a branch can be formatted either as `refs/heads/<branch name>` or simply
  *   `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
  * @param pr - The number of the pull request for the results you want to list.
  * @param direction - The direction to sort the results by.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param sort - The property by which to sort the results.
  * @param state - If specified, only code scanning alerts with this state will be
  *   returned.
@@ -290,19 +282,19 @@ export function codeScanningListAlertsForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCodeScanningAlertItems);
               }),
               "CodeScanningAlertItems",
             ) as CodeScanningAlertItems[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -345,17 +337,17 @@ export function codeScanningGetAlert(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAlert),
+              checkResponse(response.data, checkCodeScanningAlert),
               "CodeScanningAlert",
             ) as CodeScanningAlert,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -415,7 +407,7 @@ export function codeScanningUpdateAlert(
 ): SdkPromise<SdkResource<CodeScanningAlert>> {
   return sdkPromise(
     async () => {
-      if (dismissedComment != null) {
+      if (dismissedComment !== undefined && dismissedComment !== null) {
         validateLength("dismissed_comment", dismissedComment, { max: 280 });
       }
 
@@ -442,17 +434,17 @@ export function codeScanningUpdateAlert(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAlert),
+              checkResponse(response.data, checkCodeScanningAlert),
               "CodeScanningAlert",
             ) as CodeScanningAlert,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -491,27 +483,22 @@ export function codeScanningGetAutofix(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/code-scanning/alerts/${encodePathSegment(alertNumber, "alert_number")}/autofix`,
         operationId: "codeScanningGetAutofix",
-        errors: {
-          "400": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAutofix),
+              checkResponse(response.data, checkCodeScanningAutofix),
               "CodeScanningAutofix",
             ) as CodeScanningAutofix,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -558,27 +545,22 @@ export function codeScanningCreateAutofix(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/code-scanning/alerts/${encodePathSegment(alertNumber, "alert_number")}/autofix`,
         operationId: "codeScanningCreateAutofix",
-        errors: {
-          "400": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAutofix),
+              checkResponse(response.data, checkCodeScanningAutofix),
               "CodeScanningAutofix",
             ) as CodeScanningAutofix,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -641,17 +623,17 @@ export function codeScanningCommitAutofix(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "CodeScanningAutofixCommitsResponse",
             ) as CodeScanningAutofixCommitsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -683,12 +665,10 @@ export interface CodeScanningListAlertInstancesParams {
  *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param ref - The Git reference for the results you want to list. The `ref` for
  *   a branch can be formatted either as `refs/heads/<branch name>` or simply
  *   `<branch name>`. To reference a pull request use `refs/pull/<number>/merge`.
@@ -716,17 +696,17 @@ export function codeScanningListAlertInstances(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "CodeScanningAlertInstanceList",
             ) as CodeScanningAlertInstanceList[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

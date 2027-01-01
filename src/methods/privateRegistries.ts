@@ -38,12 +38,10 @@ export interface PrivateRegistriesListOrgPrivateRegistriesParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function privateRegistriesListOrgPrivateRegistries(
   config: ClientConfig,
@@ -64,7 +62,7 @@ export function privateRegistriesListOrgPrivateRegistries(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/private-registries`,
         operationId: "privateRegistriesListOrgPrivateRegistries",
-        errors: { "400": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -73,12 +71,12 @@ export function privateRegistriesListOrgPrivateRegistries(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "configurations"]);
               checkItems(value, path, "configurations", checkOrgPrivateRegistryConfiguration);
             }),
@@ -177,10 +175,9 @@ export interface PrivateRegistriesCreateOrgPrivateRegistryParams {
  *   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
  *   using the public key retrieved from the [Get private registries public key for
  *   an
- *   organization](https://docs.github.com/rest/private-registries/organization-con
- *   figurations#get-private-registries-public-key-for-an-organization) endpoint.
- *   Required when `auth_type` is `token` or `username_password`. Should be omitted
- *   for OIDC auth types.
+ *   organization](https://docs.github.com/rest/private-registries/organization-configurations#get-private-registries-public-key-for-an-organization)
+ *   endpoint. Required when `auth_type` is `token` or `username_password`. Should
+ *   be omitted for OIDC auth types.
  * @param keyId - The ID of the key you used to encrypt the secret. Required when
  *   `auth_type` is `token` or `username_password`. Should be omitted for OIDC auth
  *   types.
@@ -188,9 +185,9 @@ export interface PrivateRegistriesCreateOrgPrivateRegistryParams {
  *   organization private registry. You can only provide a list of repository IDs
  *   when `visibility` is set to `selected`. You can manage the list of selected
  *   repositories using the [Update a private registry for an
- *   organization](https://docs.github.com/rest/private-registries/organization-con
- *   figurations#update-a-private-registry-for-an-organization) endpoint. This
- *   field should be omitted if `visibility` is set to `all` or `private`.
+ *   organization](https://docs.github.com/rest/private-registries/organization-configurations#update-a-private-registry-for-an-organization)
+ *   endpoint. This field should be omitted if `visibility` is set to `all` or
+ *   `private`.
  * @param authType - The authentication type for the private registry. Defaults
  *   to `token` if not specified. Use `oidc_azure`, `oidc_aws`, `oidc_jfrog`,
  *   `oidc_cloudsmith`, or `oidc_gcp` for OIDC authentication. Use `anonymous` for
@@ -223,8 +220,8 @@ export interface PrivateRegistriesCreateOrgPrivateRegistryParams {
  *   type. If omitted, `api.cloudsmith.io` is used by default.
  * @param workloadIdentityProvider - The full resource name of the GCP Workload
  *   Identity Provider (e.g.
- *   `projects/<NUM>/locations/global/workloadIdentityPools/<POOL>/providers/<PROVI
- *   DER>`). Required when `auth_type` is `oidc_gcp`.
+ *   `projects/<NUM>/locations/global/workloadIdentityPools/<POOL>/providers/<PROVIDER>`).
+ *   Required when `auth_type` is `oidc_gcp`.
  * @param serviceAccount - The GCP service account email to impersonate. Optional
  *   for `oidc_gcp` auth type. If omitted, the federated token is used directly
  *   (direct WIF).
@@ -265,7 +262,7 @@ export function privateRegistriesCreateOrgPrivateRegistry(
     async () => {
       validateUri("url", url);
 
-      if (encryptedValue != null) {
+      if (encryptedValue !== undefined) {
         validatePattern(
           "encrypted_value",
           encryptedValue,
@@ -310,20 +307,20 @@ export function privateRegistriesCreateOrgPrivateRegistry(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
               checkResponse(
-                _resp.data,
+                response.data,
                 checkOrgPrivateRegistryConfigurationWithSelectedRepositories,
               ),
               "OrgPrivateRegistryConfigurationWithSelectedRepositories",
             ) as OrgPrivateRegistryConfigurationWithSelectedRepositories,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -380,17 +377,17 @@ export function privateRegistriesGetOrgPublicKey(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/private-registries/public-key`,
         operationId: "privateRegistriesGetOrgPublicKey",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["key_id", "key"]);
             }),
             "privateRegistriesGetOrgPublicKey response",
@@ -439,22 +436,22 @@ export function privateRegistriesGetOrgPrivateRegistry(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/private-registries/${encodePathSegment(secretName, "secret_name")}`,
         operationId: "privateRegistriesGetOrgPrivateRegistry",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrgPrivateRegistryConfiguration),
+              checkResponse(response.data, checkOrgPrivateRegistryConfiguration),
               "OrgPrivateRegistryConfiguration",
             ) as OrgPrivateRegistryConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -544,8 +541,8 @@ export interface PrivateRegistriesUpdateOrgPrivateRegistryParams {
  *   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
  *   using the public key retrieved from the [Get private registries public key for
  *   an
- *   organization](https://docs.github.com/rest/private-registries/organization-con
- *   figurations#get-private-registries-public-key-for-an-organization) endpoint.
+ *   organization](https://docs.github.com/rest/private-registries/organization-configurations#get-private-registries-public-key-for-an-organization)
+ *   endpoint.
  * @param keyId - The ID of the key you used to encrypt the secret.
  * @param visibility - Which type of organization repositories have access to the
  *   private registry. `selected` means only the repositories specified by
@@ -585,8 +582,8 @@ export interface PrivateRegistriesUpdateOrgPrivateRegistryParams {
  *   type. If omitted, `api.cloudsmith.io` is used by default.
  * @param workloadIdentityProvider - The full resource name of the GCP Workload
  *   Identity Provider (e.g.
- *   `projects/<NUM>/locations/global/workloadIdentityPools/<POOL>/providers/<PROVI
- *   DER>`). Required when `auth_type` is `oidc_gcp`.
+ *   `projects/<NUM>/locations/global/workloadIdentityPools/<POOL>/providers/<PROVIDER>`).
+ *   Required when `auth_type` is `oidc_gcp`.
  * @param serviceAccount - The GCP service account email to impersonate. Optional
  *   for `oidc_gcp` auth type. If omitted, the federated token is used directly
  *   (direct WIF).
@@ -626,11 +623,11 @@ export function privateRegistriesUpdateOrgPrivateRegistry(
 ): SdkPromise<void> {
   return sdkPromise(
     async () => {
-      if (url != null) {
+      if (url !== undefined) {
         validateUri("url", url);
       }
 
-      if (encryptedValue != null) {
+      if (encryptedValue !== undefined) {
         validatePattern(
           "encrypted_value",
           encryptedValue,
@@ -703,7 +700,7 @@ export function privateRegistriesDeleteOrgPrivateRegistry(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/private-registries/${encodePathSegment(secretName, "secret_name")}`,
         operationId: "privateRegistriesDeleteOrgPrivateRegistry",
-        errors: { "400": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

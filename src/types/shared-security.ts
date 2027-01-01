@@ -7,20 +7,11 @@ import { type ResponseCheck, checkField, checkItems, requireFields } from "../re
  * The EPSS scores as calculated by the [Exploit Prediction Scoring System](https://www.first.org/epss).
  */
 export type SecurityAdvisoryEpss = {
-  /**
-   * Optional `number` value serialized in the `percentage` wire field.
-   */
   percentage?: number;
-  /**
-   * Optional `number` value serialized in the `percentile` wire field.
-   */
   percentile?: number;
   [key: string]: any;
 } | null;
 
-/**
- * Typed representation of the `SecurityAndAnalysis` API schema.
- */
 export type SecurityAndAnalysis = {
   /**
    * Enable or disable GitHub Advanced Security for the repository.
@@ -28,19 +19,10 @@ export type SecurityAndAnalysis = {
    * For standalone Code Scanning or Secret Protection products, this parameter cannot be used.
    */
   advancedSecurity?: {
-    /**
-     * Optional enumerated value serialized in the `status` wire field.
-     */
     status?: "enabled" | "disabled" | (string & {});
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `code_security` wire field.
-   */
   codeSecurity?: {
-    /**
-     * Optional enumerated value serialized in the `status` wire field.
-     */
     status?: "enabled" | "disabled" | (string & {});
     [key: string]: any;
   };
@@ -54,69 +36,30 @@ export type SecurityAndAnalysis = {
     status?: "enabled" | "disabled" | (string & {});
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `secret_scanning` wire field.
-   */
   secretScanning?: {
-    /**
-     * Optional enumerated value serialized in the `status` wire field.
-     */
     status?: "enabled" | "disabled" | (string & {});
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `secret_scanning_push_protection` wire field.
-   */
   secretScanningPushProtection?: {
-    /**
-     * Optional enumerated value serialized in the `status` wire field.
-     */
     status?: "enabled" | "disabled" | (string & {});
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `secret_scanning_non_provider_patterns` wire field.
-   */
   secretScanningNonProviderPatterns?: {
-    /**
-     * Optional enumerated value serialized in the `status` wire field.
-     */
     status?: "enabled" | "disabled" | (string & {});
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `secret_scanning_ai_detection` wire field.
-   */
   secretScanningAiDetection?: {
-    /**
-     * Optional enumerated value serialized in the `status` wire field.
-     */
     status?: "enabled" | "disabled" | (string & {});
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `secret_scanning_delegated_alert_dismissal` wire field.
-   */
   secretScanningDelegatedAlertDismissal?: {
-    /**
-     * Optional enumerated value serialized in the `status` wire field.
-     */
     status?: "enabled" | "disabled" | (string & {});
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `secret_scanning_delegated_bypass` wire field.
-   */
   secretScanningDelegatedBypass?: {
-    /**
-     * Optional enumerated value serialized in the `status` wire field.
-     */
     status?: "enabled" | "disabled" | (string & {});
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `secret_scanning_delegated_bypass_options` wire field.
-   */
   secretScanningDelegatedBypassOptions?: {
     /**
      * The bypass reviewers for secret scanning delegated bypass

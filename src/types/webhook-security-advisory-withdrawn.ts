@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookSecurityAdvisoryWithdrawn` API schema.
+ * security_advisory withdrawn event
  */
 export interface WebhookSecurityAdvisoryWithdrawn {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "withdrawn" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -45,127 +42,46 @@ export interface WebhookSecurityAdvisoryWithdrawn {
    * The details of the security advisory, including summary, description, and severity.
    */
   securityAdvisory: {
-    /**
-     * Required object value serialized in the `cvss` wire field.
-     */
     cvss: {
-      /**
-       * Required `number` value serialized in the `score` wire field.
-       */
       score: number;
-      /**
-       * Required `string` value serialized in the `vector_string` wire field.
-       */
       vectorString: string | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `cvss_severities` wire field.
-     */
     cvssSeverities?: CvssSeverities | null;
-    /**
-     * Required array value serialized in the `cwes` wire field.
-     */
     cwes: {
-      /**
-       * Required `string` value serialized in the `cwe_id` wire field.
-       */
       cweId: string;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
       [key: string]: any;
     }[];
-    /**
-     * Required `string` value serialized in the `description` wire field.
-     */
     description: string;
-    /**
-     * Required `string` value serialized in the `ghsa_id` wire field.
-     */
     ghsaId: string;
-    /**
-     * Required array value serialized in the `identifiers` wire field.
-     */
     identifiers: {
-      /**
-       * Required `string` value serialized in the `type` wire field.
-       */
       type: string;
-      /**
-       * Required `string` value serialized in the `value` wire field.
-       */
       value: string;
       [key: string]: any;
     }[];
-    /**
-     * Required `string` value serialized in the `published_at` wire field.
-     */
     publishedAt: string;
-    /**
-     * Required array value serialized in the `references` wire field.
-     */
     references: {
-      /**
-       * Required `uri`-formatted value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }[];
-    /**
-     * Required `string` value serialized in the `severity` wire field.
-     */
     severity: string;
-    /**
-     * Required `string` value serialized in the `summary` wire field.
-     */
     summary: string;
-    /**
-     * Required `string` value serialized in the `updated_at` wire field.
-     */
     updatedAt: string;
-    /**
-     * Required array value serialized in the `vulnerabilities` wire field.
-     */
     vulnerabilities: {
-      /**
-       * Required object value serialized in the `first_patched_version` wire field.
-       */
       firstPatchedVersion: {
-        /**
-         * Required `string` value serialized in the `identifier` wire field.
-         */
         identifier: string;
         [key: string]: any;
       } | null;
-      /**
-       * Required object value serialized in the `package` wire field.
-       */
       package: {
-        /**
-         * Required `string` value serialized in the `ecosystem` wire field.
-         */
         ecosystem: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `severity` wire field.
-       */
       severity: string;
-      /**
-       * Required `string` value serialized in the `vulnerable_version_range` wire field.
-       */
       vulnerableVersionRange: string;
       [key: string]: any;
     }[];
-    /**
-     * Required `string` value serialized in the `withdrawn_at` wire field.
-     */
     withdrawnAt: string;
     [key: string]: any;
   };

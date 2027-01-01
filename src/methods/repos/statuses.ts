@@ -78,13 +78,13 @@ export function reposCreateCommitStatus(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkStatus), "Status") as Status,
+          response,
+          () => fromWire(checkResponse(response.data, checkStatus), "Status") as Status,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

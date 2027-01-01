@@ -7,41 +7,14 @@ import { type ResponseCheck, checkItems, requireFields } from "../response-check
  * Validation Error
  */
 export interface ValidationError {
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
-  /**
-   * Required `string` value serialized in the `documentation_url` wire field.
-   */
   documentationUrl: string;
-  /**
-   * Optional array value serialized in the `errors` wire field.
-   */
   errors?: {
-    /**
-     * Optional `string` value serialized in the `resource` wire field.
-     */
     resource?: string;
-    /**
-     * Optional `string` value serialized in the `field` wire field.
-     */
     field?: string;
-    /**
-     * Optional `string` value serialized in the `message` wire field.
-     */
     message?: string;
-    /**
-     * Required `string` value serialized in the `code` wire field.
-     */
     code: string;
-    /**
-     * Optional `integer` value serialized in the `index` wire field.
-     */
     index?: number;
-    /**
-     * Optional API value serialized in the `value` wire field.
-     */
     value?: string | number | string[] | null;
     [key: string]: any;
   }[];
@@ -60,17 +33,8 @@ export const checkValidationError: ResponseCheck = (value, path) => {
  * Validation Error Simple
  */
 export interface ValidationErrorSimple {
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
-  /**
-   * Required `string` value serialized in the `documentation_url` wire field.
-   */
   documentationUrl: string;
-  /**
-   * Optional array value serialized in the `errors` wire field.
-   */
   errors?: string[];
   [key: string]: any;
 }

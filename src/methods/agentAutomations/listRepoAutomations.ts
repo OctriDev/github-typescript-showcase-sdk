@@ -485,11 +485,11 @@ export function agentAutomationsListRepoAutomations(
 }> {
   return sdkPromise(
     async () => {
-      if (page != null) {
+      if (page !== undefined) {
         validateRange("page", page, { min: 1 });
       }
 
-      if (perPage != null) {
+      if (perPage !== undefined) {
         validateRange("per_page", perPage, { min: 1, max: 100 });
       }
 
@@ -934,12 +934,12 @@ export function agentAutomationsListRepoAutomations(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["automations", "total_count"]);
               checkItems(value, path, "automations", (value, path) => {
                 requireFields(value, path, [

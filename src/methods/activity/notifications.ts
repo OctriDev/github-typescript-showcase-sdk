@@ -48,12 +48,10 @@ export interface ActivityListNotificationsForAuthenticatedUserParams {
  *   `YYYY-MM-DDTHH:MM:SSZ`.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 50). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function activityListNotificationsForAuthenticatedUser(
   config: ClientConfig,
@@ -69,11 +67,11 @@ export function activityListNotificationsForAuthenticatedUser(
 ): SdkPromise<SdkResource<Thread>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
-      if (before != null) {
+      if (before !== undefined) {
         validateDateTime("before", before);
       }
 
@@ -95,19 +93,19 @@ export function activityListNotificationsForAuthenticatedUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkThread);
               }),
               "Thread",
             ) as Thread[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -145,7 +143,7 @@ export function activityMarkNotificationsAsRead(
 }> {
   return sdkPromise(
     async () => {
-      if (lastReadAt != null) {
+      if (lastReadAt !== undefined) {
         validateDateTime("last_read_at", lastReadAt);
       }
 
@@ -156,7 +154,7 @@ export function activityMarkNotificationsAsRead(
         method: "PUT",
         path: `/notifications`,
         operationId: "activityMarkNotificationsAsRead",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -167,7 +165,7 @@ export function activityMarkNotificationsAsRead(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -187,8 +185,7 @@ export interface ActivityGetThreadParams {
  * @param threadId - The unique identifier of the notification thread. This
  *   corresponds to the value returned in the `id` field when you retrieve
  *   notifications (for example with the [`GET /notifications`
- *   operation](https://docs.github.com/rest/activity/notifications#list-notificati
- *   ons-for-the-authenticated-user)).
+ *   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
  */
 export function activityGetThread(
   config: ClientConfig,
@@ -201,18 +198,18 @@ export function activityGetThread(
         method: "GET",
         path: `/notifications/threads/${encodePathSegment(threadId, "thread_id")}`,
         operationId: "activityGetThread",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkThread), "Thread") as Thread,
+          response,
+          () => fromWire(checkResponse(response.data, checkThread), "Thread") as Thread,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -229,8 +226,7 @@ export interface ActivityMarkThreadAsReadParams {
  * @param threadId - The unique identifier of the notification thread. This
  *   corresponds to the value returned in the `id` field when you retrieve
  *   notifications (for example with the [`GET /notifications`
- *   operation](https://docs.github.com/rest/activity/notifications#list-notificati
- *   ons-for-the-authenticated-user)).
+ *   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
  */
 export function activityMarkThreadAsRead(
   config: ClientConfig,
@@ -243,7 +239,7 @@ export function activityMarkThreadAsRead(
         method: "PATCH",
         path: `/notifications/threads/${encodePathSegment(threadId, "thread_id")}`,
         operationId: "activityMarkThreadAsRead",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -262,8 +258,7 @@ export interface ActivityMarkThreadAsDoneParams {
  * @param threadId - The unique identifier of the notification thread. This
  *   corresponds to the value returned in the `id` field when you retrieve
  *   notifications (for example with the [`GET /notifications`
- *   operation](https://docs.github.com/rest/activity/notifications#list-notificati
- *   ons-for-the-authenticated-user)).
+ *   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
  */
 export function activityMarkThreadAsDone(
   config: ClientConfig,
@@ -299,8 +294,7 @@ export interface ActivityGetThreadSubscriptionForAuthenticatedUserParams {
  * @param threadId - The unique identifier of the notification thread. This
  *   corresponds to the value returned in the `id` field when you retrieve
  *   notifications (for example with the [`GET /notifications`
- *   operation](https://docs.github.com/rest/activity/notifications#list-notificati
- *   ons-for-the-authenticated-user)).
+ *   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
  */
 export function activityGetThreadSubscriptionForAuthenticatedUser(
   config: ClientConfig,
@@ -313,22 +307,22 @@ export function activityGetThreadSubscriptionForAuthenticatedUser(
         method: "GET",
         path: `/notifications/threads/${encodePathSegment(threadId, "thread_id")}/subscription`,
         operationId: "activityGetThreadSubscriptionForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkThreadSubscription),
+              checkResponse(response.data, checkThreadSubscription),
               "ThreadSubscription",
             ) as ThreadSubscription,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -354,8 +348,7 @@ export interface ActivitySetThreadSubscriptionParams {
  * @param threadId - The unique identifier of the notification thread. This
  *   corresponds to the value returned in the `id` field when you retrieve
  *   notifications (for example with the [`GET /notifications`
- *   operation](https://docs.github.com/rest/activity/notifications#list-notificati
- *   ons-for-the-authenticated-user)).
+ *   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
  * @param ignored - Whether to block all notifications from a thread.
  */
 export function activitySetThreadSubscription(
@@ -369,7 +362,7 @@ export function activitySetThreadSubscription(
         method: "PUT",
         path: `/notifications/threads/${encodePathSegment(threadId, "thread_id")}/subscription`,
         operationId: "activitySetThreadSubscription",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -378,17 +371,17 @@ export function activitySetThreadSubscription(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkThreadSubscription),
+              checkResponse(response.data, checkThreadSubscription),
               "ThreadSubscription",
             ) as ThreadSubscription,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -410,8 +403,7 @@ export interface ActivityDeleteThreadSubscriptionParams {
  * @param threadId - The unique identifier of the notification thread. This
  *   corresponds to the value returned in the `id` field when you retrieve
  *   notifications (for example with the [`GET /notifications`
- *   operation](https://docs.github.com/rest/activity/notifications#list-notificati
- *   ons-for-the-authenticated-user)).
+ *   operation](https://docs.github.com/rest/activity/notifications#list-notifications-for-the-authenticated-user)).
  */
 export function activityDeleteThreadSubscription(
   config: ClientConfig,
@@ -424,7 +416,7 @@ export function activityDeleteThreadSubscription(
         method: "DELETE",
         path: `/notifications/threads/${encodePathSegment(threadId, "thread_id")}/subscription`,
         operationId: "activityDeleteThreadSubscription",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

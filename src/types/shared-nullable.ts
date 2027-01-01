@@ -3,4 +3,4 @@
 
 export * from "./shared-nullable-shared";
 export * from "./shared-nullable-repository";
-export * from "./shared-nullable-simple-user";
+export * from "./shared-nullable-team-simple";

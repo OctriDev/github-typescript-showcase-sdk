@@ -4,24 +4,12 @@
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `RateLimit` API schema.
+ * Rate Limit
  */
 export interface RateLimit {
-  /**
-   * Required `integer` value serialized in the `limit` wire field.
-   */
   limit: number;
-  /**
-   * Required `integer` value serialized in the `remaining` wire field.
-   */
   remaining: number;
-  /**
-   * Required `integer` value serialized in the `reset` wire field.
-   */
   reset: number;
-  /**
-   * Required `integer` value serialized in the `used` wire field.
-   */
   used: number;
   [key: string]: any;
 }
@@ -38,62 +26,59 @@ export const checkRateLimit: ResponseCheck = (value, path) => {
  * either an API hostname or a web hostname can count against the same applicable limit.
  */
 export interface RateLimitOverview {
-  /**
-   * Required object value serialized in the `resources` wire field.
-   */
   resources: {
     /**
-     * Required object value serialized in the `core` wire field.
+     * Rate Limit
      */
     core: RateLimit;
     /**
-     * Optional object value serialized in the `graphql` wire field.
+     * Rate Limit
      */
     graphql?: RateLimit;
     /**
-     * Required object value serialized in the `search` wire field.
+     * Rate Limit
      */
     search: RateLimit;
     /**
-     * Optional object value serialized in the `code_search` wire field.
+     * Rate Limit
      */
     codeSearch?: RateLimit;
     /**
-     * Optional object value serialized in the `source_import` wire field.
+     * Rate Limit
      */
     sourceImport?: RateLimit;
     /**
-     * Optional object value serialized in the `integration_manifest` wire field.
+     * Rate Limit
      */
     integrationManifest?: RateLimit;
     /**
-     * Optional object value serialized in the `actions_runner_registration` wire field.
+     * Rate Limit
      */
     actionsRunnerRegistration?: RateLimit;
     /**
-     * Optional object value serialized in the `scim` wire field.
+     * Rate Limit
      */
     scim?: RateLimit;
     /**
-     * Optional object value serialized in the `dependency_snapshots` wire field.
+     * Rate Limit
      */
     dependencySnapshots?: RateLimit;
     /**
-     * Optional object value serialized in the `dependency_sbom` wire field.
+     * Rate Limit
      */
     dependencySbom?: RateLimit;
     /**
-     * Optional object value serialized in the `code_scanning_autofix` wire field.
+     * Rate Limit
      */
     codeScanningAutofix?: RateLimit;
     /**
-     * Optional object value serialized in the `copilot_usage_records` wire field.
+     * Rate Limit
      */
     copilotUsageRecords?: RateLimit;
     [key: string]: any;
   };
   /**
-   * Required object value serialized in the `rate` wire field.
+   * Rate Limit
    */
   rate: RateLimit;
   [key: string]: any;

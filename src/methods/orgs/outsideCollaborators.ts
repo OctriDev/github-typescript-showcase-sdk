@@ -32,18 +32,14 @@ export interface OrgsListOutsideCollaboratorsParams {
  *   authentication](https://github.com/blog/1614-two-factor-authentication)
  *   enabled will be returned. `2fa_insecure` means that only outside collaborators
  *   with [insecure 2FA
- *   methods](https://docs.github.com/organizations/keeping-your-organization-secur
- *   e/managing-two-factor-authentication-for-your-organization/requiring-two-facto
- *   r-authentication-in-your-organization#requiring-secure-methods-of-two-factor-a
- *   uthentication-in-your-organization) will be returned.
+ *   methods](https://docs.github.com/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization#requiring-secure-methods-of-two-factor-authentication-in-your-organization)
+ *   will be returned.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function orgsListOutsideCollaborators(
   config: ClientConfig,
@@ -65,19 +61,19 @@ export function orgsListOutsideCollaborators(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -116,7 +112,7 @@ export function orgsConvertMemberToOutsideCollaborator(
         method: "PUT",
         path: `/orgs/${encodePathSegment(org, "org")}/outside_collaborators/${encodePathSegment(username, "username")}`,
         operationId: "orgsConvertMemberToOutsideCollaborator",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -125,7 +121,7 @@ export function orgsConvertMemberToOutsideCollaborator(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -154,7 +150,7 @@ export function orgsRemoveOutsideCollaborator(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/outside_collaborators/${encodePathSegment(username, "username")}`,
         operationId: "orgsRemoveOutsideCollaborator",
-        errors: { "422": "OrgsRemoveOutsideCollaboratorUnprocessableEntityError" },
+        errors: "OrgsRemoveOutsideCollaboratorUnprocessableEntityError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

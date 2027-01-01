@@ -34,12 +34,10 @@ export interface ActionsListOrgVariablesParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 30). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListOrgVariables(
   config: ClientConfig,
@@ -68,12 +66,12 @@ export function actionsListOrgVariables(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "variables"]);
               checkItems(value, path, "variables", checkOrganizationActionsVariable);
             }),
@@ -142,7 +140,7 @@ export function actionsCreateOrgVariable(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -175,17 +173,17 @@ export function actionsGetOrgVariable(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrganizationActionsVariable),
+              checkResponse(response.data, checkOrganizationActionsVariable),
               "OrganizationActionsVariable",
             ) as OrganizationActionsVariable,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -303,12 +301,10 @@ export interface ActionsListSelectedReposForOrgVariableParams {
  * @param name - The name of the variable.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListSelectedReposForOrgVariable(
   config: ClientConfig,
@@ -337,12 +333,12 @@ export function actionsListSelectedReposForOrgVariable(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", checkMinimalRepository);
             }),
@@ -499,12 +495,10 @@ export interface ActionsListRepoVariablesParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 30). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListRepoVariables(
   config: ClientConfig,
@@ -533,12 +527,12 @@ export function actionsListRepoVariables(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "variables"]);
               checkItems(value, path, "variables", checkActionsVariable);
             }),
@@ -592,7 +586,7 @@ export function actionsCreateRepoVariable(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -628,17 +622,17 @@ export function actionsGetRepoVariable(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsVariable),
+              checkResponse(response.data, checkActionsVariable),
               "ActionsVariable",
             ) as ActionsVariable,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -44,12 +44,10 @@ export interface ReposListReleasesParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListReleases(
   config: ClientConfig,
@@ -62,7 +60,7 @@ export function reposListReleases(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases`,
         operationId: "reposListReleases",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -71,19 +69,19 @@ export function reposListReleases(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRelease);
               }),
               "Release",
             ) as Release[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -143,8 +141,7 @@ export interface ReposCreateReleaseParams {
  *   category is created and linked to the release. The value must be a category
  *   that already exists in the repository. For more information, see "[Managing
  *   categories for discussions in your
- *   repository](https://docs.github.com/discussions/managing-discussions-for-your-
- *   community/managing-categories-for-discussions-in-your-repository)."
+ *   repository](https://docs.github.com/discussions/managing-discussions-for-your-community/managing-categories-for-discussions-in-your-repository)."
  * @param generateReleaseNotes - Whether to automatically generate the name and
  *   body for this release. If `name` is specified, the specified name will be
  *   used; otherwise, a name will be automatically generated. If `body` is
@@ -196,13 +193,13 @@ export function reposCreateRelease(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkRelease), "Release") as Release,
+          response,
+          () => fromWire(checkResponse(response.data, checkRelease), "Release") as Release,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -240,19 +237,22 @@ export function reposGetReleaseAsset(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases/assets/${encodePathSegment(assetId, "asset_id")}`,
         operationId: "reposGetReleaseAsset",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkReleaseAsset), "ReleaseAsset") as ReleaseAsset,
+            fromWire(
+              checkResponse(response.data, checkReleaseAsset),
+              "ReleaseAsset",
+            ) as ReleaseAsset,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -304,14 +304,17 @@ export function reposUpdateReleaseAsset(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkReleaseAsset), "ReleaseAsset") as ReleaseAsset,
+            fromWire(
+              checkResponse(response.data, checkReleaseAsset),
+              "ReleaseAsset",
+            ) as ReleaseAsset,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -346,7 +349,7 @@ export function reposDeleteReleaseAsset(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases/assets/${encodePathSegment(assetId, "asset_id")}`,
         operationId: "reposDeleteReleaseAsset",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -411,7 +414,7 @@ export function reposGenerateReleaseNotes(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases/generate-notes`,
         operationId: "reposGenerateReleaseNotes",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -423,10 +426,10 @@ export function reposGenerateReleaseNotes(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkReleaseNotesContent)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkReleaseNotesContent)),
+        response.data,
       ),
   );
 }
@@ -460,18 +463,18 @@ export function reposGetLatestRelease(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases/latest`,
         operationId: "reposGetLatestRelease",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkRelease), "Release") as Release,
+          response,
+          () => fromWire(checkResponse(response.data, checkRelease), "Release") as Release,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -506,18 +509,18 @@ export function reposGetReleaseByTag(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases/tags/${encodePathSegment(tag, "tag")}`,
         operationId: "reposGetReleaseByTag",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkRelease), "Release") as Release,
+          response,
+          () => fromWire(checkResponse(response.data, checkRelease), "Release") as Release,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -555,13 +558,13 @@ export function reposGetRelease(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkRelease), "Release") as Release,
+          response,
+          () => fromWire(checkResponse(response.data, checkRelease), "Release") as Release,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -621,8 +624,7 @@ export interface ReposUpdateReleaseParams {
  *   that already exists in the repository. If there is already a discussion linked
  *   to the release, this parameter is ignored. For more information, see
  *   "[Managing categories for discussions in your
- *   repository](https://docs.github.com/discussions/managing-discussions-for-your-
- *   community/managing-categories-for-discussions-in-your-repository)."
+ *   repository](https://docs.github.com/discussions/managing-discussions-for-your-community/managing-categories-for-discussions-in-your-repository)."
  */
 export function reposUpdateRelease(
   config: ClientConfig,
@@ -648,7 +650,7 @@ export function reposUpdateRelease(
         method: "PATCH",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases/${encodePathSegment(releaseId, "release_id")}`,
         operationId: "reposUpdateRelease",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -664,13 +666,13 @@ export function reposUpdateRelease(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkRelease), "Release") as Release,
+          response,
+          () => fromWire(checkResponse(response.data, checkRelease), "Release") as Release,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -703,7 +705,7 @@ export function reposDeleteRelease(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases/${encodePathSegment(releaseId, "release_id")}`,
         operationId: "reposDeleteRelease",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -730,12 +732,10 @@ export interface ReposListReleaseAssetsParams {
  * @param releaseId - The unique identifier of the release.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListReleaseAssets(
   config: ClientConfig,
@@ -756,19 +756,19 @@ export function reposListReleaseAssets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkReleaseAsset);
               }),
               "ReleaseAsset",
             ) as ReleaseAsset[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

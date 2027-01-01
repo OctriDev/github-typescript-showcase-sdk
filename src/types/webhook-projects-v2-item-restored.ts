@@ -12,16 +12,10 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksProjectChanges } from "./webhooks-project";
 
 /**
- * Typed representation of the `WebhookProjectsV2ItemRestored` API schema.
+ * Projects v2 Item Restored Event
  */
 export interface WebhookProjectsV2ItemRestored {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "restored" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: WebhooksProjectChanges;
   /**
    * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured

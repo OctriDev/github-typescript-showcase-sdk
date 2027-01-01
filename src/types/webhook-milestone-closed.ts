@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksMilestone } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookMilestoneClosed` API schema.
+ * milestone closed event
  */
 export interface WebhookMilestoneClosed {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "closed" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

@@ -25,9 +25,6 @@ export interface WebhookConfig {
    * @example "\"********\""
    */
   secret?: WebhookConfigSecret;
-  /**
-   * Optional API value serialized in the `insecure_ssl` wire field.
-   */
   insecureSsl?: WebhookConfigInsecureSsl;
   [key: string]: any;
 }

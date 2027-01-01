@@ -10,7 +10,7 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookPublic` API schema.
+ * public event
  */
 export interface WebhookPublic {
   /**

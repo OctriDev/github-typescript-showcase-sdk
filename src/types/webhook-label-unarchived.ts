@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksLabelUnarchived } from "./webhooks-label";
 
 /**
- * Typed representation of the `WebhookLabelUnarchived` API schema.
+ * label unarchived event
  */
 export interface WebhookLabelUnarchived {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "unarchived" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -32,7 +29,7 @@ export interface WebhookLabelUnarchived {
    */
   installation?: SimpleInstallation;
   /**
-   * Required API value serialized in the `label` wire field.
+   * Unarchived label
    */
   label: WebhooksLabelUnarchived;
   /**

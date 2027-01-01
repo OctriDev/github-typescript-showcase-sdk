@@ -143,13 +143,13 @@ export function gitCreateCommit(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGitCommit), "GitCommit") as GitCommit,
+          response,
+          () => fromWire(checkResponse(response.data, checkGitCommit), "GitCommit") as GitCommit,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -202,18 +202,18 @@ export function gitGetCommit(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/git/commits/${encodePathSegment(commitSha, "commit_sha")}`,
         operationId: "gitGetCommit",
-        errors: { "404": "BasicError", "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGitCommit), "GitCommit") as GitCommit,
+          response,
+          () => fromWire(checkResponse(response.data, checkGitCommit), "GitCommit") as GitCommit,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

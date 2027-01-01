@@ -104,12 +104,12 @@ export function actionsGetRunnerVersionDeprecationForRepo(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["runner_version"]);
             }),
             "actionsGetRunnerVersionDeprecationForRepo response",
@@ -168,19 +168,19 @@ export function actionsListRunnerApplicationsForRepo(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRunnerApplication);
               }),
               "RunnerApplication",
             ) as RunnerApplication[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -247,17 +247,17 @@ export function actionsGenerateRunnerJitconfigForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerJitconfig),
+              checkResponse(response.data, checkActionsRunnerJitconfig),
               "ActionsRunnerJitconfig",
             ) as ActionsRunnerJitconfig,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -295,17 +295,17 @@ export function actionsCreateRegistrationTokenForRepo(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAuthenticationToken),
+              checkResponse(response.data, checkAuthenticationToken),
               "AuthenticationToken",
             ) as AuthenticationToken,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -343,17 +343,17 @@ export function actionsCreateRemoveTokenForRepo(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAuthenticationToken),
+              checkResponse(response.data, checkAuthenticationToken),
               "AuthenticationToken",
             ) as AuthenticationToken,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -390,13 +390,13 @@ export function actionsGetSelfHostedRunnerForRepo(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkRunner), "Runner") as Runner,
+          response,
+          () => fromWire(checkResponse(response.data, checkRunner), "Runner") as Runner,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -432,7 +432,7 @@ export function actionsDeleteSelfHostedRunnerFromRepo(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/runners/${encodePathSegment(runnerId, "runner_id")}`,
         operationId: "actionsDeleteSelfHostedRunnerFromRepo",
-        errors: { "422": "ValidationErrorSimple" },
+        errors: "ValidationErrorSimple",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -471,22 +471,22 @@ export function actionsListLabelsForSelfHostedRunnerForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/runners/${encodePathSegment(runnerId, "runner_id")}/labels`,
         operationId: "actionsListLabelsForSelfHostedRunnerForRepo",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabels),
+              checkResponse(response.data, checkActionsRunnerLabels),
               "ActionsRunnerLabels",
             ) as ActionsRunnerLabels,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -544,17 +544,17 @@ export function actionsAddCustomLabelsToSelfHostedRunnerForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabels),
+              checkResponse(response.data, checkActionsRunnerLabels),
               "ActionsRunnerLabels",
             ) as ActionsRunnerLabels,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -614,17 +614,17 @@ export function actionsSetCustomLabelsForSelfHostedRunnerForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabels),
+              checkResponse(response.data, checkActionsRunnerLabels),
               "ActionsRunnerLabels",
             ) as ActionsRunnerLabels,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -660,22 +660,22 @@ export function actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/runners/${encodePathSegment(runnerId, "runner_id")}/labels`,
         operationId: "actionsRemoveAllCustomLabelsFromSelfHostedRunnerForRepo",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabelsReadonly),
+              checkResponse(response.data, checkActionsRunnerLabelsReadonly),
               "ActionsRunnerLabelsReadonly",
             ) as ActionsRunnerLabelsReadonly,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -724,17 +724,17 @@ export function actionsRemoveCustomLabelFromSelfHostedRunnerForRepo(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabels),
+              checkResponse(response.data, checkActionsRunnerLabels),
               "ActionsRunnerLabels",
             ) as ActionsRunnerLabels,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -3,9 +3,9 @@
 
 import type { AuthorAssociation, Enterprise } from "./shared-app-permissions";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { ReactionRollup } from "./shared-minimal-repository";
 
-import type { ReactionRollup } from "./shared-public-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -19,9 +19,9 @@ import {
 
 import { checkEnterprise } from "./shared-app-permissions";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
-import { checkReactionRollup } from "./shared-public-user";
+import { checkReactionRollup } from "./shared-minimal-repository";
 
 import { checkSimpleUser } from "./shared-simple";
 
@@ -30,20 +30,14 @@ import { checkSimpleUser } from "./shared-simple";
  */
 export type NullableGitUser = {
   /**
-   * Optional `string` value serialized in the `name` wire field.
-   *
    * @example "\"Chris Wanstrath\""
    */
   name?: string;
   /**
-   * Optional `string` value serialized in the `email` wire field.
-   *
    * @example "\"chris@ozmm.org\""
    */
   email?: string;
   /**
-   * Optional `date-time`-formatted value serialized in the `date` wire field.
-   *
    * @example "\"2007-10-29T02:42:39.000-07:00\""
    */
   date?: string;
@@ -69,20 +63,13 @@ export type NullableIntegration = {
    */
   slug?: string;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDExOkludGVncmF0aW9uMQ=="
    */
   nodeId: string;
   /**
-   * Optional `string` value serialized in the `client_id` wire field.
-   *
    * @example "\"Iv1.25b5d1e65ffc4022\""
    */
   clientId?: string;
-  /**
-   * Required API value serialized in the `owner` wire field.
-   */
   owner: NullableIntegrationOwner;
   /**
    * The name of the GitHub app
@@ -91,32 +78,22 @@ export type NullableIntegration = {
    */
   name: string;
   /**
-   * Required `string` value serialized in the `description` wire field.
-   *
    * @example "The description of the app."
    */
   description: string | null;
   /**
-   * Required `uri`-formatted value serialized in the `external_url` wire field.
-   *
    * @example "https://example.com"
    */
   externalUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/apps/super-ci"
    */
   htmlUrl: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2017-07-08T16:18:44-04:00"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2017-07-08T16:18:44-04:00"
    */
   updatedAt: string;
@@ -126,25 +103,10 @@ export type NullableIntegration = {
    * @example {"issues":"read","deployments":"write"}
    */
   permissions: {
-    /**
-     * Optional `string` value serialized in the `issues` wire field.
-     */
     issues?: string;
-    /**
-     * Optional `string` value serialized in the `checks` wire field.
-     */
     checks?: string;
-    /**
-     * Optional `string` value serialized in the `metadata` wire field.
-     */
     metadata?: string;
-    /**
-     * Optional `string` value serialized in the `contents` wire field.
-     */
     contents?: string;
-    /**
-     * Optional `string` value serialized in the `deployments` wire field.
-     */
     deployments?: string;
     [key: string]: any;
   };
@@ -202,9 +164,6 @@ export type NullableIssueComment = {
    * @example 42
    */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   /**
    * URL for the issue comment
@@ -218,37 +177,21 @@ export type NullableIssueComment = {
    * @example "What version of Safari were you using when you observed this bug?"
    */
   body?: string;
-  /**
-   * Optional `string` value serialized in the `body_text` wire field.
-   */
   bodyText?: string;
-  /**
-   * Optional `string` value serialized in the `body_html` wire field.
-   */
   bodyHtml?: string;
-  /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl: string;
   /**
    * A GitHub user.
    */
   user: NullableSimpleUser | null;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-04-14T16:00:49Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2011-04-14T16:00:49Z"
    */
   updatedAt: string;
-  /**
-   * Required `uri`-formatted value serialized in the `issue_url` wire field.
-   */
   issueUrl: string;
   /**
    * How the author is associated with the repository.
@@ -263,7 +206,7 @@ export type NullableIssueComment = {
    */
   performedViaGithubApp?: NullableIntegration | null;
   /**
-   * Optional object value serialized in the `reactions` wire field.
+   * Reaction Rollup
    */
   reactions?: ReactionRollup;
   /**
@@ -319,38 +262,25 @@ export const checkNullableIssueCommentMinimized: ResponseCheck = (value) => {
  */
 export type NullableLicenseSimple = {
   /**
-   * Required `string` value serialized in the `key` wire field.
-   *
    * @example "mit"
    */
   key: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "MIT License"
    */
   name: string;
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/licenses/mit"
    */
   url: string | null;
   /**
-   * Required `string` value serialized in the `spdx_id` wire field.
-   *
    * @example "MIT"
    */
   spdxId: string | null;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDc6TGljZW5zZW1pdA=="
    */
   nodeId: string;
-  /**
-   * Optional `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl?: string;
   [key: string]: any;
 } | null;
@@ -366,32 +296,22 @@ export const checkNullableLicenseSimple: ResponseCheck = (value, path) => {
  */
 export type NullableMilestone = {
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/milestones/1"
    */
   url: string;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/milestones/v1.0"
    */
   htmlUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `labels_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/milestones/1/labels"
    */
   labelsUrl: string;
   /**
-   * Required `integer` value serialized in the `id` wire field.
-   *
    * @example 1002604
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDk6TWlsZXN0b25lMTAwMjYwNA=="
    */
   nodeId: string;
@@ -414,8 +334,6 @@ export type NullableMilestone = {
    */
   title: string;
   /**
-   * Required `string` value serialized in the `description` wire field.
-   *
    * @example "Tracking milestone for version 1.0"
    */
   description: string | null;
@@ -424,38 +342,26 @@ export type NullableMilestone = {
    */
   creator: NullableSimpleUser | null;
   /**
-   * Required `integer` value serialized in the `open_issues` wire field.
-   *
    * @example 4
    */
   openIssues: number;
   /**
-   * Required `integer` value serialized in the `closed_issues` wire field.
-   *
    * @example 8
    */
   closedIssues: number;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-04-10T20:09:31Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2014-03-03T18:58:10Z"
    */
   updatedAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `closed_at` wire field.
-   *
    * @example "2013-02-12T13:22:01Z"
    */
   closedAt: string | null;
   /**
-   * Required `date-time`-formatted value serialized in the `due_on` wire field.
-   *
    * @example "2012-10-09T23:39:01Z"
    */
   dueOn: string | null;
@@ -487,8 +393,6 @@ export const checkNullableMilestone: ResponseCheck = (value, path) => {
  */
 export type NullablePinnedIssueComment = {
   /**
-   * Required `date-time`-formatted value serialized in the `pinned_at` wire field.
-   *
    * @example "2011-04-14T16:00:49Z"
    */
   pinnedAt: string;

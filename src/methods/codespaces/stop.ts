@@ -40,23 +40,18 @@ export function codespacesStopInOrganization(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/members/${encodePathSegment(username, "username")}/codespaces/${encodePathSegment(codespaceName, "codespace_name")}/stop`,
         operationId: "codespacesStopInOrganization",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCodespace), "Codespace") as Codespace,
+          response,
+          () => fromWire(checkResponse(response.data, checkCodespace), "Codespace") as Codespace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -83,23 +78,18 @@ export function codespacesStopForAuthenticatedUser(
         method: "POST",
         path: `/user/codespaces/${encodePathSegment(codespaceName, "codespace_name")}/stop`,
         operationId: "codespacesStopForAuthenticatedUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCodespace), "Codespace") as Codespace,
+          response,
+          () => fromWire(checkResponse(response.data, checkCodespace), "Codespace") as Codespace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

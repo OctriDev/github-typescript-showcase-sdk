@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookSecretScanningScanCompleted` API schema.
+ * secret_scanning_scan completed event
  */
 export interface WebhookSecretScanningScanCompleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "completed" | (string & {});
   /**
    * What type of scan was completed

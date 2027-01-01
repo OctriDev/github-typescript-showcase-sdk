@@ -40,22 +40,22 @@ export function secretScanningListOrgPatternConfigs(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/secret-scanning/pattern-configurations`,
         operationId: "secretScanningListOrgPatternConfigs",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "SecretScanningPatternConfiguration",
             ) as SecretScanningPatternConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -156,11 +156,11 @@ export function secretScanningUpdateOrgPatternConfigs(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
-          fromWire(_resp.data, "secretScanningUpdateOrgPatternConfigs response") as {
+          fromWire(response.data, "secretScanningUpdateOrgPatternConfigs response") as {
             /**
              * The updated pattern configuration version.
              */

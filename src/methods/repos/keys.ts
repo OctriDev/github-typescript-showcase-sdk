@@ -33,12 +33,10 @@ export interface ReposListDeployKeysParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListDeployKeys(
   config: ClientConfig,
@@ -59,19 +57,19 @@ export function reposListDeployKeys(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkDeployKey);
               }),
               "DeployKey",
             ) as DeployKey[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -105,10 +103,9 @@ export interface ReposCreateDeployKeyParams {
  *   write access can perform the same actions as an organization member with admin
  *   access, or a collaborator on a personal repository. For more information, see
  *   "[Repository permission levels for an
- *   organization](https://docs.github.com/articles/repository-permission-levels-fo
- *   r-an-organization/)" and "[Permission levels for a user account
- *   repository](https://docs.github.com/articles/permission-levels-for-a-user-acco
- *   unt-repository/)."
+ *   organization](https://docs.github.com/articles/repository-permission-levels-for-an-organization/)"
+ *   and "[Permission levels for a user account
+ *   repository](https://docs.github.com/articles/permission-levels-for-a-user-account-repository/)."
  */
 export function reposCreateDeployKey(
   config: ClientConfig,
@@ -121,7 +118,7 @@ export function reposCreateDeployKey(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/keys`,
         operationId: "reposCreateDeployKey",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -132,13 +129,13 @@ export function reposCreateDeployKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkDeployKey), "DeployKey") as DeployKey,
+          response,
+          () => fromWire(checkResponse(response.data, checkDeployKey), "DeployKey") as DeployKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -171,18 +168,18 @@ export function reposGetDeployKey(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/keys/${encodePathSegment(keyId, "key_id")}`,
         operationId: "reposGetDeployKey",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkDeployKey), "DeployKey") as DeployKey,
+          response,
+          () => fromWire(checkResponse(response.data, checkDeployKey), "DeployKey") as DeployKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

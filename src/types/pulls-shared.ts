@@ -3,15 +3,15 @@
 
 import type { AuthorAssociation, AutoMerge } from "./shared-app-permissions";
 
-import type { Link } from "./shared-label";
+import type { Link } from "./shared-full-repository";
+
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import type { NullableMilestone } from "./shared-nullable-shared";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { PullRequestMinimal, PullRequestStack } from "./shared-pull";
 
-import type { PullRequestStack } from "./shared-pull-request-simple";
-
-import type { Repository } from "./shared-repository-shared";
+import type { Repository } from "./shared-repository";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -28,15 +28,15 @@ import {
 
 import { checkAutoMerge } from "./shared-app-permissions";
 
-import { checkLink } from "./shared-label";
+import { checkLink } from "./shared-full-repository";
 
 import { checkNullableMilestone } from "./shared-nullable-shared";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
-import { checkPullRequestStack } from "./shared-pull-request-simple";
+import { checkPullRequestMinimal, checkPullRequestStack } from "./shared-pull";
 
-import { checkRepository } from "./shared-repository-shared";
+import { checkRepository } from "./shared-repository";
 
 import { checkSimpleUser } from "./shared-simple";
 
@@ -49,74 +49,50 @@ import { checkTeamSimple } from "./shared-team";
  */
 export interface PullRequest {
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/pulls/1347"
    */
   url: string;
   /**
-   * Required `int64`-formatted value serialized in the `id` wire field.
-   *
    * @example 1
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDExOlB1bGxSZXF1ZXN0MQ=="
    */
   nodeId: string;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/pull/1347"
    */
   htmlUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `diff_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/pull/1347.diff"
    */
   diffUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `patch_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/pull/1347.patch"
    */
   patchUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `issue_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/issues/1347"
    */
   issueUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `commits_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/pulls/1347/commits"
    */
   commitsUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `review_comments_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/pulls/1347/comments"
    */
   reviewCommentsUrl: string;
   /**
-   * Required `string` value serialized in the `review_comment_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/pulls/comments{/number}"
    */
   reviewCommentUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `comments_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/issues/1347/comments"
    */
   commentsUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `statuses_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/statuses/6dcb09b5b57875f334f61aebed695e2e4193db5e"
    */
   statusesUrl: string;
@@ -133,8 +109,6 @@ export interface PullRequest {
    */
   state: "open" | "closed" | (string & {});
   /**
-   * Required `boolean` value serialized in the `locked` wire field.
-   *
    * @example true
    */
   locked: boolean;
@@ -149,42 +123,16 @@ export interface PullRequest {
    */
   user: SimpleUser;
   /**
-   * Required `string` value serialized in the `body` wire field.
-   *
    * @example "Please pull these awesome changes"
    */
   body: string | null;
-  /**
-   * Required array value serialized in the `labels` wire field.
-   */
   labels: {
-    /**
-     * Required `int64`-formatted value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `string` value serialized in the `node_id` wire field.
-     */
     nodeId: string;
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     url: string;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `description` wire field.
-     */
     description: string | null;
-    /**
-     * Required `string` value serialized in the `color` wire field.
-     */
     color: string;
-    /**
-     * Required `boolean` value serialized in the `default` wire field.
-     */
     default: boolean;
     /**
      * The user who archived the label, or `null` if it has not been archived.
@@ -197,38 +145,26 @@ export interface PullRequest {
    */
   milestone: NullableMilestone | null;
   /**
-   * Optional `string` value serialized in the `active_lock_reason` wire field.
-   *
    * @example "too heated"
    */
   activeLockReason?: string | null;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-01-26T19:01:12Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2011-01-26T19:01:12Z"
    */
   updatedAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `closed_at` wire field.
-   *
    * @example "2011-01-26T19:01:12Z"
    */
   closedAt: string | null;
   /**
-   * Required `date-time`-formatted value serialized in the `merged_at` wire field.
-   *
    * @example "2011-01-26T19:01:12Z"
    */
   mergedAt: string | null;
   /**
-   * Required `string` value serialized in the `merge_commit_sha` wire field.
-   *
    * @example "e5bd3914e2e596debea16f433f57875b5b90bcd6"
    */
   mergeCommitSha: string | null;
@@ -236,37 +172,16 @@ export interface PullRequest {
    * A GitHub user.
    */
   assignee: NullableSimpleUser | null;
-  /**
-   * Optional array value serialized in the `assignees` wire field.
-   */
   assignees?: SimpleUser[];
-  /**
-   * Optional array value serialized in the `requested_reviewers` wire field.
-   */
   requestedReviewers?: SimpleUser[];
-  /**
-   * Optional array value serialized in the `requested_teams` wire field.
-   */
   requestedTeams?: TeamSimple[];
-  /**
-   * Required object value serialized in the `head` wire field.
-   */
   head: {
-    /**
-     * Required `string` value serialized in the `label` wire field.
-     */
     label: string;
-    /**
-     * Required `string` value serialized in the `ref` wire field.
-     */
     ref: string;
     /**
      * A repository on GitHub.
      */
     repo: Repository;
-    /**
-     * Required `string` value serialized in the `sha` wire field.
-     */
     sha: string;
     /**
      * A GitHub user.
@@ -274,25 +189,13 @@ export interface PullRequest {
     user: SimpleUser;
     [key: string]: any;
   };
-  /**
-   * Required object value serialized in the `base` wire field.
-   */
   base: {
-    /**
-     * Required `string` value serialized in the `label` wire field.
-     */
     label: string;
-    /**
-     * Required `string` value serialized in the `ref` wire field.
-     */
     ref: string;
     /**
      * A repository on GitHub.
      */
     repo: Repository;
-    /**
-     * Required `string` value serialized in the `sha` wire field.
-     */
     sha: string;
     /**
      * A GitHub user.
@@ -300,9 +203,6 @@ export interface PullRequest {
     user: SimpleUser;
     [key: string]: any;
   };
-  /**
-   * Required object value serialized in the `_links` wire field.
-   */
   links: {
     /**
      * Hypermedia Link
@@ -356,25 +256,16 @@ export interface PullRequest {
    * Indicates whether or not the pull request is a draft.
    */
   draft?: boolean;
-  /**
-   * Required `boolean` value serialized in the `merged` wire field.
-   */
   merged: boolean;
   /**
-   * Required `boolean` value serialized in the `mergeable` wire field.
-   *
    * @example true
    */
   mergeable: boolean | null;
   /**
-   * Optional `boolean` value serialized in the `rebaseable` wire field.
-   *
    * @example true
    */
   rebaseable?: boolean | null;
   /**
-   * Required `string` value serialized in the `mergeable_state` wire field.
-   *
    * @example "clean"
    */
   mergeableState: string;
@@ -383,14 +274,9 @@ export interface PullRequest {
    */
   mergedBy: NullableSimpleUser | null;
   /**
-   * Required `integer` value serialized in the `comments` wire field.
-   *
    * @example 10
    */
   comments: number;
-  /**
-   * Required `integer` value serialized in the `review_comments` wire field.
-   */
   reviewComments: number;
   /**
    * Indicates whether maintainers can modify the pull request.
@@ -399,26 +285,18 @@ export interface PullRequest {
    */
   maintainerCanModify: boolean;
   /**
-   * Required `integer` value serialized in the `commits` wire field.
-   *
    * @example 3
    */
   commits: number;
   /**
-   * Required `integer` value serialized in the `additions` wire field.
-   *
    * @example 100
    */
   additions: number;
   /**
-   * Required `integer` value serialized in the `deletions` wire field.
-   *
    * @example 3
    */
   deletions: number;
   /**
-   * Required `integer` value serialized in the `changed_files` wire field.
-   *
    * @example 5
    */
   changedFiles: number;
@@ -523,13 +401,7 @@ export const checkPullRequest: ResponseCheck = (value, path) => {
  * Pull Request Merge Async Result
  */
 export interface PullRequestMergeAsyncResult {
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: "pending" | "merged" | "enqueued" | "failed" | (string & {});
-  /**
-   * Required API value serialized in the `details` wire field.
-   */
   details: PullRequestMergeAsyncResultDetails;
 }
 
@@ -541,21 +413,9 @@ export const checkPullRequestMergeAsyncResult: ResponseCheck = (value, path) => 
 
 export type PullRequestMergeAsyncResultDetails =
   | {
-      /**
-       * Required `string` value serialized in the `message` wire field.
-       */
       message: string;
-      /**
-       * Required `string` value serialized in the `uuid` wire field.
-       */
       uuid: string;
-      /**
-       * Required enumerated value serialized in the `merge_method` wire field.
-       */
       mergeMethod: "default" | "merge" | "squash" | "rebase" | (string & {});
-      /**
-       * Required enumerated value serialized in the `merge_action` wire field.
-       */
       mergeAction: "default" | "merge_queue" | "direct_merge" | (string & {});
       /**
        * SHA that the pull request head must match for the enqueued merge to proceed.
@@ -567,19 +427,10 @@ export type PullRequestMergeAsyncResultDetails =
       bypassRules?: boolean;
     }
   | {
-      /**
-       * Required `string` value serialized in the `message` wire field.
-       */
       message: string;
     }
   | {
-      /**
-       * Required `string` value serialized in the `message` wire field.
-       */
       message: string;
-      /**
-       * Required `string` value serialized in the `sha` wire field.
-       */
       sha: string;
     };
 
@@ -604,4 +455,116 @@ export const checkPullRequestMergeAsyncResultDetails: ResponseCheck = (value, pa
       },
     ]);
   }
+};
+
+/**
+ * Pull Request Reviews are reviews on pull requests.
+ */
+export interface PullRequestReview {
+  /**
+   * Unique identifier of the review
+   *
+   * @example 42
+   */
+  id: number;
+  /**
+   * @example "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3ODA="
+   */
+  nodeId: string;
+  /**
+   * A GitHub user.
+   */
+  user: NullableSimpleUser | null;
+  /**
+   * The text of the review.
+   *
+   * @example "This looks great."
+   */
+  body: string;
+  /**
+   * @example "CHANGES_REQUESTED"
+   */
+  state: string;
+  /**
+   * @example "https://github.com/octocat/Hello-World/pull/12#pullrequestreview-80"
+   */
+  htmlUrl: string;
+  /**
+   * @example "https://api.github.com/repos/octocat/Hello-World/pulls/12"
+   */
+  pullRequestUrl: string;
+  links: {
+    html: {
+      href: string;
+      [key: string]: any;
+    };
+    pullRequest: {
+      href: string;
+      [key: string]: any;
+    };
+    [key: string]: any;
+  };
+  submittedAt?: string;
+  /**
+   * A commit SHA for the review. If the commit object was garbage collected or forcibly deleted, then it no longer exists in Git and this value will be `null`.
+   *
+   * @example "54bb654c9e6025347f57900a4a5c2313a96b8035"
+   */
+  commitId: string | null;
+  bodyHtml?: string;
+  bodyText?: string;
+  /**
+   * How the author is associated with the repository.
+   *
+   * @example "OWNER"
+   */
+  authorAssociation: AuthorAssociation;
+  [key: string]: any;
+}
+
+/** Checks a {@link PullRequestReview} as the API sent it. */
+export const checkPullRequestReview: ResponseCheck = (value, path) => {
+  requireFields(value, path, [
+    "id",
+    "node_id",
+    "body",
+    "state",
+    "html_url",
+    "pull_request_url",
+    "_links",
+    "author_association",
+  ]);
+  nullWhenMissing(value, ["user", "commit_id"]);
+  checkField(value, path, "user", checkNullableSimpleUser);
+  checkField(value, path, "_links", (value, path) => {
+    requireFields(value, path, ["html", "pull_request"]);
+    checkField(value, path, "html", (value, path) => {
+      requireFields(value, path, ["href"]);
+    });
+    checkField(value, path, "pull_request", (value, path) => {
+      requireFields(value, path, ["href"]);
+    });
+  });
+};
+
+export type PullRequestStackPullRequest = PullRequestMinimal & {
+  nodeId: string;
+  title: string;
+  state: "open" | "closed" | (string & {});
+  mergedAt: string | null;
+  draft: boolean;
+  htmlUrl: string;
+  /**
+   * A GitHub user.
+   */
+  user: NullableSimpleUser | null;
+  [key: string]: any;
+};
+
+/** Checks a {@link PullRequestStackPullRequest} as the API sent it. */
+export const checkPullRequestStackPullRequest: ResponseCheck = (value, path) => {
+  checkPullRequestMinimal(value, path);
+  requireFields(value, path, ["node_id", "title", "state", "draft", "html_url"]);
+  nullWhenMissing(value, ["merged_at", "user"]);
+  checkField(value, path, "user", checkNullableSimpleUser);
 };

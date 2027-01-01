@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksRule } from "./webhooks-release1";
+import type { WebhooksRule } from "./webhooks-rule";
 
 /**
- * Typed representation of the `WebhookBranchProtectionRuleCreated` API schema.
+ * branch protection rule created event
  */
 export interface WebhookBranchProtectionRuleCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

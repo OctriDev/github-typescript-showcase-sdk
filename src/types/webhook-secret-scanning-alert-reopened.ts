@@ -12,16 +12,10 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookSecretScanningAlertReopened` API schema.
+ * secret_scanning_alert reopened event
  */
 export interface WebhookSecretScanningAlertReopened {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "reopened" | (string & {});
-  /**
-   * Required object value serialized in the `alert` wire field.
-   */
   alert: SecretScanningAlertWebhook;
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

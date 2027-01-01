@@ -5,17 +5,8 @@
  * Results of a successful merge upstream request
  */
 export interface MergedUpstream {
-  /**
-   * Optional `string` value serialized in the `message` wire field.
-   */
   message?: string;
-  /**
-   * Optional enumerated value serialized in the `merge_type` wire field.
-   */
   mergeType?: "merge" | "fast-forward" | "none" | (string & {});
-  /**
-   * Optional `string` value serialized in the `base_branch` wire field.
-   */
   baseBranch?: string;
   [key: string]: any;
 }

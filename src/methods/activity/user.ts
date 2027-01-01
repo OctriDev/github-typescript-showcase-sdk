@@ -36,12 +36,10 @@ export interface ActivityListReposStarredByAuthenticatedUserParams {
  * @param direction - The direction to sort the results by.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function activityListReposStarredByAuthenticatedUser(
   config: ClientConfig,
@@ -54,7 +52,7 @@ export function activityListReposStarredByAuthenticatedUser(
         method: "GET",
         path: `/user/starred`,
         operationId: "activityListReposStarredByAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -65,19 +63,19 @@ export function activityListReposStarredByAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRepository);
               }),
               "Repository",
             ) as Repository[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -108,7 +106,7 @@ export function activityCheckRepoIsStarredByAuthenticatedUser(
         method: "GET",
         path: `/user/starred/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}`,
         operationId: "activityCheckRepoIsStarredByAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -145,7 +143,7 @@ export function activityStarRepoForAuthenticatedUser(
         method: "PUT",
         path: `/user/starred/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}`,
         operationId: "activityStarRepoForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -180,7 +178,7 @@ export function activityUnstarRepoForAuthenticatedUser(
         method: "DELETE",
         path: `/user/starred/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}`,
         operationId: "activityUnstarRepoForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -201,12 +199,10 @@ export interface ActivityListWatchedReposForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function activityListWatchedReposForAuthenticatedUser(
   config: ClientConfig,
@@ -219,7 +215,7 @@ export function activityListWatchedReposForAuthenticatedUser(
         method: "GET",
         path: `/user/subscriptions`,
         operationId: "activityListWatchedReposForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -228,19 +224,19 @@ export function activityListWatchedReposForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMinimalRepository);
               }),
               "MinimalRepository",
             ) as MinimalRepository[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

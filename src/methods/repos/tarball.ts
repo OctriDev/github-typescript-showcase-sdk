@@ -42,6 +42,6 @@ export function reposDownloadTarballArchive(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

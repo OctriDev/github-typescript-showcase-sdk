@@ -292,21 +292,9 @@ export const checkAutoMerge: ResponseCheck = (value, path) => {
  * Basic Error
  */
 export interface BasicError {
-  /**
-   * Optional `string` value serialized in the `message` wire field.
-   */
   message?: string;
-  /**
-   * Optional `string` value serialized in the `documentation_url` wire field.
-   */
   documentationUrl?: string;
-  /**
-   * Optional `string` value serialized in the `url` wire field.
-   */
   url?: string;
-  /**
-   * Optional `string` value serialized in the `status` wire field.
-   */
   status?: string;
   [key: string]: any;
 }
@@ -332,13 +320,7 @@ export const checkCustomPropertyValue: ResponseCheck = (value, path) => {
   nullWhenMissing(value, ["value"]);
 };
 
-/**
- * Typed representation of the `CvssSeverities` API schema.
- */
 export type CvssSeverities = {
-  /**
-   * Optional object value serialized in the `cvss_v3` wire field.
-   */
   cvssV3?: {
     /**
      * The CVSS 3 vector string.
@@ -350,9 +332,6 @@ export type CvssSeverities = {
     score: number | null;
     [key: string]: any;
   } | null;
-  /**
-   * Optional object value serialized in the `cvss_v4` wire field.
-   */
   cvssV4?: {
     /**
      * The CVSS 4 vector string.
@@ -382,20 +361,14 @@ export const checkCvssSeverities: ResponseCheck = (value, path) => {
  */
 export interface DiffEntry {
   /**
-   * Required `string` value serialized in the `sha` wire field.
-   *
    * @example "bbcd538c8e72b8c175046e27cc8f907076331401"
    */
   sha: string | null;
   /**
-   * Required `string` value serialized in the `filename` wire field.
-   *
    * @example "file1.txt"
    */
   filename: string;
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "added"
    */
   status:
@@ -408,50 +381,34 @@ export interface DiffEntry {
     | "unchanged"
     | (string & {});
   /**
-   * Required `integer` value serialized in the `additions` wire field.
-   *
    * @example 103
    */
   additions: number;
   /**
-   * Required `integer` value serialized in the `deletions` wire field.
-   *
    * @example 21
    */
   deletions: number;
   /**
-   * Required `integer` value serialized in the `changes` wire field.
-   *
    * @example 124
    */
   changes: number;
   /**
-   * Required `uri`-formatted value serialized in the `blob_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/blob/6dcb09b5b57875f334f61aebed695e2e4193db5e/file1.txt"
    */
   blobUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `raw_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/raw/6dcb09b5b57875f334f61aebed695e2e4193db5e/file1.txt"
    */
   rawUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `contents_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/contents/file1.txt?ref=6dcb09b5b57875f334f61aebed695e2e4193db5e"
    */
   contentsUrl: string;
   /**
-   * Optional `string` value serialized in the `patch` wire field.
-   *
    * @example "@@ -132,7 +132,7 @@ module Test @@ -1000,7 +1000,7 @@ module Test"
    */
   patch?: string;
   /**
-   * Optional `string` value serialized in the `previous_filename` wire field.
-   *
    * @example "file.txt"
    */
   previousFilename?: string;
@@ -487,8 +444,6 @@ export interface Enterprise {
    */
   description?: string | null;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/enterprises/octo-business"
    */
   htmlUrl: string;
@@ -503,8 +458,6 @@ export interface Enterprise {
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
    */
   nodeId: string;
@@ -521,20 +474,13 @@ export interface Enterprise {
    */
   slug: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2019-01-26T19:01:12Z"
    */
   createdAt: string | null;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2019-01-26T19:14:43Z"
    */
   updatedAt: string | null;
-  /**
-   * Required `uri`-formatted value serialized in the `avatar_url` wire field.
-   */
   avatarUrl: string;
   [key: string]: any;
 }

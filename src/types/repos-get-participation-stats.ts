@@ -4,16 +4,10 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `ParticipationStats` API schema.
+ * Participation Stats
  */
 export interface ParticipationStats {
-  /**
-   * Required array value serialized in the `all` wire field.
-   */
   all: number[];
-  /**
-   * Required array value serialized in the `owner` wire field.
-   */
   owner: number[];
   [key: string]: any;
 }

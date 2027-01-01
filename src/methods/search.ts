@@ -58,10 +58,10 @@ export interface SearchCodeParams {
  *   Qualifiers allow you to limit your search to specific areas of GitHub. The
  *   REST API supports the same qualifiers as the web interface for GitHub. To
  *   learn more about the format of the query, see [Constructing a search
- *   query](https://docs.github.com/rest/search/search#constructing-a-search-query)
- *   . See "[Searching
- *   code](https://docs.github.com/search-github/searching-on-github/searching-code
- *   )" for a detailed list of qualifiers.
+ *   query](https://docs.github.com/rest/search/search#constructing-a-search-query).
+ *   See "[Searching
+ *   code](https://docs.github.com/search-github/searching-on-github/searching-code)"
+ *   for a detailed list of qualifiers.
  * @param sort - **This field is closing down.** Sorts the results of your query.
  *   Can only be `indexed`, which indicates how recently a file has been indexed by
  *   the GitHub search infrastructure. Default: [best
@@ -72,12 +72,10 @@ export interface SearchCodeParams {
  *   `sort`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function searchCode(
   config: ClientConfig,
@@ -112,12 +110,12 @@ export function searchCode(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "incomplete_results", "items"]);
               checkItems(value, path, "items", checkCodeSearchResultItem);
             }),
@@ -155,10 +153,10 @@ export interface SearchCommitsParams {
  *   Qualifiers allow you to limit your search to specific areas of GitHub. The
  *   REST API supports the same qualifiers as the web interface for GitHub. To
  *   learn more about the format of the query, see [Constructing a search
- *   query](https://docs.github.com/rest/search/search#constructing-a-search-query)
- *   . See "[Searching
- *   commits](https://docs.github.com/search-github/searching-on-github/searching-c
- *   ommits)" for a detailed list of qualifiers.
+ *   query](https://docs.github.com/rest/search/search#constructing-a-search-query).
+ *   See "[Searching
+ *   commits](https://docs.github.com/search-github/searching-on-github/searching-commits)"
+ *   for a detailed list of qualifiers.
  * @param sort - Sorts the results of your query by `author-date` or
  *   `committer-date`. Default: [best
  *   match](https://docs.github.com/rest/search/search#ranking-search-results)
@@ -167,12 +165,10 @@ export interface SearchCommitsParams {
  *   parameter is ignored unless you provide `sort`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function searchCommits(
   config: ClientConfig,
@@ -206,12 +202,12 @@ export function searchCommits(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "incomplete_results", "items"]);
               checkItems(value, path, "items", checkCommitSearchResultItem);
             }),
@@ -273,10 +269,10 @@ export interface SearchIssuesAndPullRequestsParams {
  *   Qualifiers allow you to limit your search to specific areas of GitHub. The
  *   REST API supports the same qualifiers as the web interface for GitHub. To
  *   learn more about the format of the query, see [Constructing a search
- *   query](https://docs.github.com/rest/search/search#constructing-a-search-query)
- *   . See "[Searching issues and pull
- *   requests](https://docs.github.com/search-github/searching-on-github/searching-
- *   issues-and-pull-requests)" for a detailed list of qualifiers.
+ *   query](https://docs.github.com/rest/search/search#constructing-a-search-query).
+ *   See "[Searching issues and pull
+ *   requests](https://docs.github.com/search-github/searching-on-github/searching-issues-and-pull-requests)"
+ *   for a detailed list of qualifiers.
  * @param sort - Sorts the results of your query by the number of `comments`,
  *   `reactions`, `reactions-+1`, `reactions--1`, `reactions-smile`,
  *   `reactions-thinking_face`, `reactions-heart`, `reactions-tada`, or
@@ -288,12 +284,10 @@ export interface SearchIssuesAndPullRequestsParams {
  *   parameter is ignored unless you provide `sort`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param advancedSearch - Set to `true` to use advanced search. Example:
  *   `http://api.github.com/search/issues?q={query}&advanced_search=true`
  * @param searchType - The type of search to perform on issues. When not
@@ -379,12 +373,12 @@ export function searchIssuesAndPullRequests(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "total_count",
                 "incomplete_results",
@@ -448,8 +442,7 @@ export interface SearchLabelsParams {
  * @param q - The search keywords. This endpoint does not accept qualifiers in
  *   the query. To learn more about the format of the query, see [Constructing a
  *   search
- *   query](https://docs.github.com/rest/search/search#constructing-a-search-query)
- *   .
+ *   query](https://docs.github.com/rest/search/search#constructing-a-search-query).
  * @param sort - Sorts the results of your query by when the label was `created`
  *   or `updated`. Default: [best
  *   match](https://docs.github.com/rest/search/search#ranking-search-results)
@@ -458,12 +451,10 @@ export interface SearchLabelsParams {
  *   parameter is ignored unless you provide `sort`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function searchLabels(
   config: ClientConfig,
@@ -499,12 +490,12 @@ export function searchLabels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "incomplete_results", "items"]);
               checkItems(value, path, "items", checkLabelSearchResultItem);
             }),
@@ -546,8 +537,8 @@ export interface SearchReposParams {
  *   Qualifiers allow you to limit your search to specific areas of GitHub. The
  *   REST API supports the same qualifiers as the web interface for GitHub. To
  *   learn more about the format of the query, see [Constructing a search
- *   query](https://docs.github.com/rest/search/search#constructing-a-search-query)
- *   . See "[Searching for
+ *   query](https://docs.github.com/rest/search/search#constructing-a-search-query).
+ *   See "[Searching for
  *   repositories](https://docs.github.com/articles/searching-for-repositories/)"
  *   for a detailed list of qualifiers.
  * @param sort - Sorts the results of your query by number of `stars`, `forks`,
@@ -559,12 +550,10 @@ export interface SearchReposParams {
  *   parameter is ignored unless you provide `sort`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function searchRepos(
   config: ClientConfig,
@@ -599,12 +588,12 @@ export function searchRepos(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "incomplete_results", "items"]);
               checkItems(value, path, "items", checkRepoSearchResultItem);
             }),
@@ -642,16 +631,13 @@ export interface SearchTopicsParams {
  *   Qualifiers allow you to limit your search to specific areas of GitHub. The
  *   REST API supports the same qualifiers as the web interface for GitHub. To
  *   learn more about the format of the query, see [Constructing a search
- *   query](https://docs.github.com/rest/search/search#constructing-a-search-query)
- *   .
+ *   query](https://docs.github.com/rest/search/search#constructing-a-search-query).
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function searchTopics(
   config: ClientConfig,
@@ -683,12 +669,12 @@ export function searchTopics(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "incomplete_results", "items"]);
               checkItems(value, path, "items", checkTopicSearchResultItem);
             }),
@@ -735,10 +721,10 @@ export interface SearchUsersParams {
  *   Qualifiers allow you to limit your search to specific areas of GitHub. The
  *   REST API supports the same qualifiers as the web interface for GitHub. To
  *   learn more about the format of the query, see [Constructing a search
- *   query](https://docs.github.com/rest/search/search#constructing-a-search-query)
- *   . See "[Searching
- *   users](https://docs.github.com/search-github/searching-on-github/searching-use
- *   rs)" for a detailed list of qualifiers.
+ *   query](https://docs.github.com/rest/search/search#constructing-a-search-query).
+ *   See "[Searching
+ *   users](https://docs.github.com/search-github/searching-on-github/searching-users)"
+ *   for a detailed list of qualifiers.
  * @param sort - Sorts the results of your query by number of `followers` or
  *   `repositories`, or when the person `joined` GitHub. Default: [best
  *   match](https://docs.github.com/rest/search/search#ranking-search-results)
@@ -747,12 +733,10 @@ export interface SearchUsersParams {
  *   parameter is ignored unless you provide `sort`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function searchUsers(
   config: ClientConfig,
@@ -787,12 +771,12 @@ export function searchUsers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "incomplete_results", "items"]);
               checkItems(value, path, "items", checkUserSearchResultItem);
             }),

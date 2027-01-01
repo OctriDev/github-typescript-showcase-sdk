@@ -70,10 +70,10 @@ export function gitCreateBlob(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkShortBlob)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkShortBlob)),
+        response.data,
       ),
   );
 }
@@ -125,10 +125,13 @@ export function gitGetBlob(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkBlob), "Blob") as Blob),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkBlob), "Blob") as Blob,
+        ),
+        response.data,
       ),
   );
 }

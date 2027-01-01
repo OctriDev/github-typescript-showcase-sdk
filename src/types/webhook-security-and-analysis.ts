@@ -12,20 +12,11 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookSecurityAndAnalysis` API schema.
+ * security_and_analysis event
  */
 export interface WebhookSecurityAndAnalysis {
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Optional object value serialized in the `from` wire field.
-     */
     from?: {
-      /**
-       * Optional object value serialized in the `security_and_analysis` wire field.
-       */
       securityAndAnalysis?: SecurityAndAnalysis | null;
       [key: string]: any;
     };

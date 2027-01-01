@@ -52,7 +52,7 @@ export function migrationsUnlockRepoForOrg(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/migrations/${encodePathSegment(migrationId, "migration_id")}/repos/${encodePathSegment(repoName, "repo_name")}/lock`,
         operationId: "migrationsUnlockRepoForOrg",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -110,18 +110,18 @@ export function migrationsGetImportStatus(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/import`,
         operationId: "migrationsGetImportStatus",
-        errors: { "404": "BasicError", "503": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkImport), "Import") as Import,
+          response,
+          () => fromWire(checkResponse(response.data, checkImport), "Import") as Import,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -197,13 +197,13 @@ export function migrationsStartImport(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkImport), "Import") as Import,
+          response,
+          () => fromWire(checkResponse(response.data, checkImport), "Import") as Import,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -262,7 +262,7 @@ export function migrationsUpdateImport(
         method: "PATCH",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/import`,
         operationId: "migrationsUpdateImport",
-        errors: { "503": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -274,13 +274,13 @@ export function migrationsUpdateImport(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkImport), "Import") as Import,
+          response,
+          () => fromWire(checkResponse(response.data, checkImport), "Import") as Import,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -316,7 +316,7 @@ export function migrationsCancelImport(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/import`,
         operationId: "migrationsCancelImport",
-        errors: { "503": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -364,7 +364,7 @@ export function migrationsGetCommitAuthors(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/import/authors`,
         operationId: "migrationsGetCommitAuthors",
-        errors: { "404": "BasicError", "503": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -372,19 +372,19 @@ export function migrationsGetCommitAuthors(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPorterAuthor);
               }),
               "PorterAuthor",
             ) as PorterAuthor[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -439,14 +439,17 @@ export function migrationsMapCommitAuthor(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkPorterAuthor), "PorterAuthor") as PorterAuthor,
+            fromWire(
+              checkResponse(response.data, checkPorterAuthor),
+              "PorterAuthor",
+            ) as PorterAuthor,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -482,24 +485,24 @@ export function migrationsGetLargeFiles(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/import/large_files`,
         operationId: "migrationsGetLargeFiles",
-        errors: { "503": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPorterLargeFile);
               }),
               "PorterLargeFile",
             ) as PorterLargeFile[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -553,13 +556,13 @@ export function migrationsSetLfsPreference(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkImport), "Import") as Import,
+          response,
+          () => fromWire(checkResponse(response.data, checkImport), "Import") as Import,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -592,7 +595,7 @@ export function migrationsUnlockRepoForAuthenticatedUser(
         method: "DELETE",
         path: `/user/migrations/${encodePathSegment(migrationId, "migration_id")}/repos/${encodePathSegment(repoName, "repo_name")}/lock`,
         operationId: "migrationsUnlockRepoForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

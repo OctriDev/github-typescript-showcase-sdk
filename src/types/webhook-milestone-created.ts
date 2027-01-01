@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksMilestone3 } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookMilestoneCreated` API schema.
+ * milestone created event
  */
 export interface WebhookMilestoneCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

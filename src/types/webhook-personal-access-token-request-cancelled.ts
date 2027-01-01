@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookPersonalAccessTokenRequestCancelled` API schema.
+ * personal_access_token_request cancelled event
  */
 export interface WebhookPersonalAccessTokenRequestCancelled {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "cancelled" | (string & {});
   /**
    * Details of a Personal Access Token Request.

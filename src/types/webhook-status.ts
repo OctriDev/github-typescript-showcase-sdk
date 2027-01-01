@@ -10,225 +10,78 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookStatus` API schema.
+ * status event
  */
 export interface WebhookStatus {
-  /**
-   * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-   */
   avatarUrl?: string | null;
   /**
    * An array of branch objects containing the status' SHA. Each branch contains the given SHA, but
    * the SHA may or may not be the head of the branch. The array includes a maximum of 10 branches.
    */
   branches: {
-    /**
-     * Required object value serialized in the `commit` wire field.
-     */
     commit: {
-      /**
-       * Required `string` value serialized in the `sha` wire field.
-       */
       sha: string | null;
-      /**
-       * Required `uri`-formatted value serialized in the `url` wire field.
-       */
       url: string | null;
       [key: string]: any;
     };
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `boolean` value serialized in the `protected` wire field.
-     */
     protected: boolean;
     [key: string]: any;
   }[];
-  /**
-   * Required object value serialized in the `commit` wire field.
-   */
   commit: {
     /**
-     * Required object value serialized in the `author` wire field.
+     * User
      */
     author: {
-      /**
-       * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-       */
       avatarUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `deleted` wire field.
-       */
       deleted?: boolean;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string | null;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-       */
       eventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `followers_url` wire field.
-       */
       followersUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-       */
       followingUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-       */
       gistsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `gravatar_id` wire field.
-       */
       gravatarId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `html_url` wire field.
-       */
       htmlUrl?: string;
-      /**
-       * Optional `integer` value serialized in the `id` wire field.
-       */
       id?: number;
-      /**
-       * Optional `string` value serialized in the `login` wire field.
-       */
       login?: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `node_id` wire field.
-       */
       nodeId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-       */
       organizationsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-       */
       receivedEventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `repos_url` wire field.
-       */
       reposUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `site_admin` wire field.
-       */
       siteAdmin?: boolean;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-       */
       starredUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-       */
       subscriptionsUrl?: string;
-      /**
-       * Optional enumerated value serialized in the `type` wire field.
-       */
       type?: "Bot" | "User" | "Organization" | (string & {});
-      /**
-       * Optional `uri`-formatted value serialized in the `url` wire field.
-       */
       url?: string;
       [key: string]: any;
     } | null;
-    /**
-     * Required `uri`-formatted value serialized in the `comments_url` wire field.
-     */
     commentsUrl: string;
-    /**
-     * Required object value serialized in the `commit` wire field.
-     */
     commit: {
-      /**
-       * Required object value serialized in the `author` wire field.
-       */
       author: {
-        /**
-         * Required `string` value serialized in the `date` wire field.
-         */
         date: string;
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
-      /**
-       * Required `integer` value serialized in the `comment_count` wire field.
-       */
       commentCount: number;
-      /**
-       * Required object value serialized in the `committer` wire field.
-       */
       committer: {
-        /**
-         * Required `string` value serialized in the `date` wire field.
-         */
         date: string;
-        /**
-         * Required `string` value serialized in the `email` wire field.
-         */
         email: string;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `message` wire field.
-       */
       message: string;
-      /**
-       * Required object value serialized in the `tree` wire field.
-       */
       tree: {
-        /**
-         * Required `string` value serialized in the `sha` wire field.
-         */
         sha: string;
-        /**
-         * Required `uri`-formatted value serialized in the `url` wire field.
-         */
         url: string;
         [key: string]: any;
       };
-      /**
-       * Required `uri`-formatted value serialized in the `url` wire field.
-       */
       url: string;
-      /**
-       * Required object value serialized in the `verification` wire field.
-       */
       verification: {
-        /**
-         * Required `string` value serialized in the `payload` wire field.
-         */
         payload: string | null;
-        /**
-         * Required enumerated value serialized in the `reason` wire field.
-         */
         reason:
           | "expired_key"
           | "not_signing_key"
@@ -246,155 +99,53 @@ export interface WebhookStatus {
           | "bad_cert"
           | "ocsp_pending"
           | (string & {});
-        /**
-         * Required `string` value serialized in the `signature` wire field.
-         */
         signature: string | null;
-        /**
-         * Required `boolean` value serialized in the `verified` wire field.
-         */
         verified: boolean;
-        /**
-         * Required `string` value serialized in the `verified_at` wire field.
-         */
         verifiedAt: string | null;
         [key: string]: any;
       };
       [key: string]: any;
     };
     /**
-     * Required object value serialized in the `committer` wire field.
+     * User
      */
     committer: {
-      /**
-       * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-       */
       avatarUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `deleted` wire field.
-       */
       deleted?: boolean;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string | null;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-       */
       eventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `followers_url` wire field.
-       */
       followersUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-       */
       followingUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-       */
       gistsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `gravatar_id` wire field.
-       */
       gravatarId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `html_url` wire field.
-       */
       htmlUrl?: string;
-      /**
-       * Optional `integer` value serialized in the `id` wire field.
-       */
       id?: number;
-      /**
-       * Optional `string` value serialized in the `login` wire field.
-       */
       login?: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `node_id` wire field.
-       */
       nodeId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-       */
       organizationsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-       */
       receivedEventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `repos_url` wire field.
-       */
       reposUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `site_admin` wire field.
-       */
       siteAdmin?: boolean;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-       */
       starredUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-       */
       subscriptionsUrl?: string;
-      /**
-       * Optional enumerated value serialized in the `type` wire field.
-       */
       type?: "Bot" | "User" | "Organization" | (string & {});
-      /**
-       * Optional `uri`-formatted value serialized in the `url` wire field.
-       */
       url?: string;
       [key: string]: any;
     } | null;
-    /**
-     * Required `uri`-formatted value serialized in the `html_url` wire field.
-     */
     htmlUrl: string;
-    /**
-     * Required `string` value serialized in the `node_id` wire field.
-     */
     nodeId: string;
-    /**
-     * Required array value serialized in the `parents` wire field.
-     */
     parents: {
-      /**
-       * Required `uri`-formatted value serialized in the `html_url` wire field.
-       */
       htmlUrl: string;
-      /**
-       * Required `string` value serialized in the `sha` wire field.
-       */
       sha: string;
-      /**
-       * Required `uri`-formatted value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }[];
-    /**
-     * Required `string` value serialized in the `sha` wire field.
-     */
     sha: string;
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string;
     [key: string]: any;
   };
-  /**
-   * Required `string` value serialized in the `context` wire field.
-   */
   context: string;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * The optional human-readable description added to the status.
@@ -416,9 +167,6 @@ export interface WebhookStatus {
    * see "[Using webhooks with GitHub Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
    */
   installation?: SimpleInstallation;
-  /**
-   * Required `string` value serialized in the `name` wire field.
-   */
   name: string;
   /**
    * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an
@@ -446,9 +194,6 @@ export interface WebhookStatus {
    * The optional link added to the status.
    */
   targetUrl: string | null;
-  /**
-   * Required `string` value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   [key: string]: any;
 }

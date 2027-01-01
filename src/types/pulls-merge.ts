@@ -7,17 +7,8 @@ import { type ResponseCheck, requireFields } from "../response-checks";
  * Pull Request Merge Result
  */
 export interface PullRequestMergeResult {
-  /**
-   * Required `string` value serialized in the `sha` wire field.
-   */
   sha: string;
-  /**
-   * Required `boolean` value serialized in the `merged` wire field.
-   */
   merged: boolean;
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
   [key: string]: any;
 }
@@ -27,32 +18,14 @@ export const checkPullRequestMergeResult: ResponseCheck = (value, path) => {
   requireFields(value, path, ["merged", "message", "sha"]);
 };
 
-/**
- * Typed representation of the `PullsMergeConflictError` API schema.
- */
 export interface PullsMergeConflictError {
-  /**
-   * Optional `string` value serialized in the `message` wire field.
-   */
   message?: string;
-  /**
-   * Optional `string` value serialized in the `documentation_url` wire field.
-   */
   documentationUrl?: string;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `PullsMergeStatus405Error` API schema.
- */
 export interface PullsMergeStatus405Error {
-  /**
-   * Optional `string` value serialized in the `message` wire field.
-   */
   message?: string;
-  /**
-   * Optional `string` value serialized in the `documentation_url` wire field.
-   */
   documentationUrl?: string;
   [key: string]: any;
 }

@@ -31,12 +31,12 @@ export function migrationsDownloadArchiveForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/migrations/${encodePathSegment(migrationId, "migration_id")}/archive`,
         operationId: "migrationsDownloadArchiveForOrg",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "auto",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -64,7 +64,7 @@ export function migrationsDeleteArchiveForOrg(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/migrations/${encodePathSegment(migrationId, "migration_id")}/archive`,
         operationId: "migrationsDeleteArchiveForOrg",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -101,12 +101,12 @@ export function migrationsGetArchiveForAuthenticatedUser(
         method: "GET",
         path: `/user/migrations/${encodePathSegment(migrationId, "migration_id")}/archive`,
         operationId: "migrationsGetArchiveForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "auto",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -136,7 +136,7 @@ export function migrationsDeleteArchiveForAuthenticatedUser(
         method: "DELETE",
         path: `/user/migrations/${encodePathSegment(migrationId, "migration_id")}/archive`,
         operationId: "migrationsDeleteArchiveForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

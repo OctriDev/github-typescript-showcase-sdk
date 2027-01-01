@@ -12,24 +12,12 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksMembership } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookOrganizationRenamed` API schema.
+ * organization renamed event
  */
 export interface WebhookOrganizationRenamed {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "renamed" | (string & {});
-  /**
-   * Optional object value serialized in the `changes` wire field.
-   */
   changes?: {
-    /**
-     * Optional object value serialized in the `login` wire field.
-     */
     login?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string;
       [key: string]: any;
     };

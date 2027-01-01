@@ -2,7 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import type {
-  RepositoryRuleParamsCodeScanningTool,
+  RepositoryRuleParamsReviewer,
   RepositoryRulePullRequest,
   RepositoryRuleRequiredDeployments,
   RepositoryRuleRequiredLinearHistory,
@@ -11,7 +11,7 @@ import type {
   RepositoryRuleTagNamePattern,
   RepositoryRuleUpdate,
   RepositoryRuleWorkflows,
-} from "./repos-repository-rule-params-code-scanning-tool";
+} from "./repos-repository-rule-params-reviewer";
 
 import {
   type ResponseCheck,
@@ -24,7 +24,7 @@ import {
 } from "../response-checks";
 
 import {
-  checkRepositoryRuleParamsCodeScanningTool,
+  checkRepositoryRuleParamsReviewer,
   checkRepositoryRulePullRequest,
   checkRepositoryRuleRequiredDeployments,
   checkRepositoryRuleRequiredLinearHistory,
@@ -33,7 +33,7 @@ import {
   checkRepositoryRuleTagNamePattern,
   checkRepositoryRuleUpdate,
   checkRepositoryRuleWorkflows,
-} from "./repos-repository-rule-params-code-scanning-tool";
+} from "./repos-repository-rule-params-reviewer";
 
 /**
  * A `RepositoryRule` of a kind this SDK does not know, kept as received.
@@ -138,13 +138,7 @@ export const checkRepositoryRule: ResponseCheck = (value, path) => {
  * Parameters to be used for the branch_name_pattern rule
  */
 export interface RepositoryRuleBranchNamePattern {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "branch_name_pattern";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * How this rule appears when configuring it.
@@ -182,13 +176,7 @@ export const checkRepositoryRuleBranchNamePattern: ResponseCheck = (value, path)
  * each status check associated with a coverage upload a required status check.
  */
 export interface RepositoryRuleCodeCoverage {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "code_coverage";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * The maximum percentage points that line coverage may drop relative to the default branch. Pull requests that reduce line coverage by more than this amount will be blocked.
@@ -215,13 +203,7 @@ export const checkRepositoryRuleCodeCoverage: ResponseCheck = (value, path) => {
  * merged.
  */
 export interface RepositoryRuleCodeQuality {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "code_quality";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * The lowest severity level at which code quality reviews need to be resolved before commits can be merged.
@@ -247,13 +229,7 @@ export const checkRepositoryRuleCodeQuality: ResponseCheck = (value, path) => {
  * being updated.
  */
 export interface RepositoryRuleCodeScanning {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "code_scanning";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * Tools that must provide code scanning results for this rule to pass.
@@ -278,13 +254,7 @@ export const checkRepositoryRuleCodeScanning: ResponseCheck = (value, path) => {
  * Parameters to be used for the commit_author_email_pattern rule
  */
 export interface RepositoryRuleCommitAuthorEmailPattern {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "commit_author_email_pattern";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * How this rule appears when configuring it.
@@ -320,13 +290,7 @@ export const checkRepositoryRuleCommitAuthorEmailPattern: ResponseCheck = (value
  * Parameters to be used for the commit_message_pattern rule
  */
 export interface RepositoryRuleCommitMessagePattern {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "commit_message_pattern";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * How this rule appears when configuring it.
@@ -362,13 +326,7 @@ export const checkRepositoryRuleCommitMessagePattern: ResponseCheck = (value, pa
  * Parameters to be used for the committer_email_pattern rule
  */
 export interface RepositoryRuleCommitterEmailPattern {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "committer_email_pattern";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * How this rule appears when configuring it.
@@ -404,13 +362,7 @@ export const checkRepositoryRuleCommitterEmailPattern: ResponseCheck = (value, p
  * Request Copilot code review for new pull requests automatically if the author has access to Copilot code review and AI credits.
  */
 export interface RepositoryRuleCopilotCodeReview {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "copilot_code_review";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * Copilot automatically reviews draft pull requests before they are marked as ready for review.
@@ -435,9 +387,6 @@ export const checkRepositoryRuleCopilotCodeReview: ResponseCheck = (value, path)
  * Only allow users with bypass permission to create matching refs.
  */
 export interface RepositoryRuleCreation {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "creation";
   [key: string]: any;
 }
@@ -452,9 +401,6 @@ export const checkRepositoryRuleCreation: ResponseCheck = (value, path) => {
  * Only allow users with bypass permissions to delete matching refs.
  */
 export interface RepositoryRuleDeletion {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "deletion";
   [key: string]: any;
 }
@@ -469,13 +415,7 @@ export const checkRepositoryRuleDeletion: ResponseCheck = (value, path) => {
  * Prevent commits that include files with specified file extensions from being pushed to the commit graph.
  */
 export interface RepositoryRuleFileExtensionRestriction {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "file_extension_restriction";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * The file extensions that are restricted from being pushed to the commit graph.
@@ -499,13 +439,7 @@ export const checkRepositoryRuleFileExtensionRestriction: ResponseCheck = (value
  * Prevent commits that include changes in specified file and folder paths from being pushed to the commit graph. This includes absolute paths that contain file names.
  */
 export interface RepositoryRuleFilePathRestriction {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "file_path_restriction";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * The file paths that are restricted from being pushed to the commit graph.
@@ -529,9 +463,6 @@ export const checkRepositoryRuleFilePathRestriction: ResponseCheck = (value, pat
  * Enforce any added or changed dependencies to comply with the organization's license policy.
  */
 export interface RepositoryRuleLicenseComplianceScanning {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "license_compliance_scanning";
   [key: string]: any;
 }
@@ -546,13 +477,7 @@ export const checkRepositoryRuleLicenseComplianceScanning: ResponseCheck = (valu
  * Prevent commits that include file paths that exceed the specified character limit from being pushed to the commit graph.
  */
 export interface RepositoryRuleMaxFilePathLength {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "max_file_path_length";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * The maximum amount of characters allowed in file paths.
@@ -576,13 +501,7 @@ export const checkRepositoryRuleMaxFilePathLength: ResponseCheck = (value, path)
  * Prevent commits with individual files that exceed the specified limit from being pushed to the commit graph.
  */
 export interface RepositoryRuleMaxFileSize {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "max_file_size";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * The maximum file size allowed in megabytes. This limit does not apply to Git Large File Storage (Git LFS).
@@ -606,13 +525,7 @@ export const checkRepositoryRuleMaxFileSize: ResponseCheck = (value, path) => {
  * Merges must be performed via a merge queue.
  */
 export interface RepositoryRuleMergeQueue {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "merge_queue";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * Maximum time for a required status check to report a conclusion. After this much time has elapsed, checks that have not reported a conclusion will be assumed to have failed
@@ -673,9 +586,6 @@ export const checkRepositoryRuleMergeQueue: ResponseCheck = (value, path) => {
  * Prevent users with push access from force pushing to refs.
  */
 export interface RepositoryRuleNonFastForward {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "non_fast_forward";
   [key: string]: any;
 }
@@ -704,4 +614,87 @@ export interface RepositoryRuleParamsActor {
 /** Checks a {@link RepositoryRuleParamsActor} as the API sent it. */
 export const checkRepositoryRuleParamsActor: ResponseCheck = (value, path) => {
   requireFields(value, path, ["id", "type"]);
+};
+
+/**
+ * A tool that must provide code scanning results for this rule to pass.
+ */
+export interface RepositoryRuleParamsCodeScanningTool {
+  /**
+   * The severity level at which code scanning results that raise alerts block a reference update.
+   * For more information on alert severity levels, see "[About code scanning
+   * alerts](https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels)."
+   */
+  alertsThreshold: "none" | "errors" | "errors_and_warnings" | "all" | (string & {});
+  /**
+   * The severity level at which code scanning results that raise security alerts block a reference
+   * update. For more information on security severity levels, see "[About code scanning
+   * alerts](https://docs.github.com/code-security/code-scanning/managing-code-scanning-alerts/about-code-scanning-alerts#about-alert-severity-and-security-severity-levels)."
+   */
+  securityAlertsThreshold:
+    | "none"
+    | "critical"
+    | "high_or_higher"
+    | "medium_or_higher"
+    | "all"
+    | (string & {});
+  /**
+   * The name of a code scanning tool
+   */
+  tool: string;
+  [key: string]: any;
+}
+
+/** Checks a {@link RepositoryRuleParamsCodeScanningTool} as the API sent it. */
+export const checkRepositoryRuleParamsCodeScanningTool: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["alerts_threshold", "security_alerts_threshold", "tool"]);
+};
+
+/**
+ * Specify people, teams, or apps allowed to dismiss pull request reviews.
+ */
+export interface RepositoryRuleParamsDismissalRestriction {
+  /**
+   * Specify people, teams, or apps allowed to dismiss pull request reviews.
+   */
+  allowedActors?: RepositoryRuleParamsActor[];
+  /**
+   * Whether to restrict review dismissal to specific actors.
+   */
+  enabled: boolean;
+  [key: string]: any;
+}
+
+/** Checks a {@link RepositoryRuleParamsDismissalRestriction} as the API sent it. */
+export const checkRepositoryRuleParamsDismissalRestriction: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["enabled"]);
+  checkItems(value, path, "allowed_actors", checkRepositoryRuleParamsActor);
+};
+
+/**
+ * A reviewing team, and file patterns describing which files they must approve changes to.
+ */
+export interface RepositoryRuleParamsRequiredReviewerConfiguration {
+  /**
+   * Array of file patterns. Pull requests which change matching files must be approved by the specified team. File patterns use fnmatch syntax.
+   */
+  filePatterns: string[];
+  /**
+   * Minimum number of approvals required from the specified team. If set to zero, the team will be added to the pull request but approval is optional.
+   */
+  minimumApprovals: number;
+  /**
+   * A required reviewing team
+   */
+  reviewer: RepositoryRuleParamsReviewer;
+  [key: string]: any;
+}
+
+/** Checks a {@link RepositoryRuleParamsRequiredReviewerConfiguration} as the API sent it. */
+export const checkRepositoryRuleParamsRequiredReviewerConfiguration: ResponseCheck = (
+  value,
+  path,
+) => {
+  requireFields(value, path, ["file_patterns", "minimum_approvals", "reviewer"]);
+  checkField(value, path, "reviewer", checkRepositoryRuleParamsReviewer);
 };

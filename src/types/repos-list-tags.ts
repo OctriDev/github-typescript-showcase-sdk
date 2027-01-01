@@ -8,40 +8,22 @@ import { type ResponseCheck, checkField, requireFields } from "../response-check
  */
 export interface Tag {
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "v0.1"
    */
   name: string;
-  /**
-   * Required object value serialized in the `commit` wire field.
-   */
   commit: {
-    /**
-     * Required `string` value serialized in the `sha` wire field.
-     */
     sha: string;
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string;
     [key: string]: any;
   };
   /**
-   * Required `uri`-formatted value serialized in the `zipball_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/zipball/v0.1"
    */
   zipballUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `tarball_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/tarball/v0.1"
    */
   tarballUrl: string;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   [key: string]: any;
 }

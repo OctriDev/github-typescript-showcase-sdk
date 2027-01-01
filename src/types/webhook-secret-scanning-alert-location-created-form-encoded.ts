@@ -2,7 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `WebhookSecretScanningAlertLocationCreatedFormEncoded` API schema.
+ * Secret Scanning Alert Location Created Event
  */
 export interface WebhookSecretScanningAlertLocationCreatedFormEncoded {
   /**

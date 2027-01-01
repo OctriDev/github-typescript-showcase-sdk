@@ -2,6 +2,5 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./issues-shared";
-export * from "./issues-moved-column-in-project-issue-event";
 export * from "./issues-list-events";
 export * from "./issues-list-events-for-timeline";

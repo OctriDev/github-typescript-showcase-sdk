@@ -12,16 +12,10 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookSecretScanningAlertMetadataRemoved` API schema.
+ * secret_scanning_alert metadata removed event
  */
 export interface WebhookSecretScanningAlertMetadataRemoved {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "metadata_removed" | (string & {});
-  /**
-   * Required object value serialized in the `alert` wire field.
-   */
   alert: SecretScanningAlertWebhook;
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

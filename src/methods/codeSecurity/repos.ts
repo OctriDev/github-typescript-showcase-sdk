@@ -46,22 +46,22 @@ export function codeSecurityGetConfigurationForRepository(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/code-security-configuration`,
         operationId: "codeSecurityGetConfigurationForRepository",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeSecurityConfigurationForRepository),
+              checkResponse(response.data, checkCodeSecurityConfigurationForRepository),
               "CodeSecurityConfigurationForRepository",
             ) as CodeSecurityConfigurationForRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksRelease } from "./webhooks-previous-marketplace-purchase";
+import type { WebhooksRelease } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookReleaseCreated` API schema.
+ * release created event
  */
 export interface WebhookReleaseCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

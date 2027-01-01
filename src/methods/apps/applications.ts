@@ -47,7 +47,7 @@ export function appsDeleteAuthorization(
         method: "DELETE",
         path: `/applications/${encodePathSegment(clientId, "client_id")}/grant`,
         operationId: "appsDeleteAuthorization",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -97,17 +97,17 @@ export function appsCheckToken(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAuthorization),
+              checkResponse(response.data, checkAuthorization),
               "Authorization",
             ) as Authorization,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -140,7 +140,7 @@ export function appsResetToken(
         method: "PATCH",
         path: `/applications/${encodePathSegment(clientId, "client_id")}/token`,
         operationId: "appsResetToken",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -149,17 +149,17 @@ export function appsResetToken(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAuthorization),
+              checkResponse(response.data, checkAuthorization),
               "Authorization",
             ) as Authorization,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -190,7 +190,7 @@ export function appsDeleteToken(
         method: "DELETE",
         path: `/applications/${encodePathSegment(clientId, "client_id")}/token`,
         operationId: "appsDeleteToken",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -274,17 +274,17 @@ export function appsScopeToken(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAuthorization),
+              checkResponse(response.data, checkAuthorization),
               "Authorization",
             ) as Authorization,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

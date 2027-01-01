@@ -4,12 +4,9 @@
 import type { SimpleUser } from "./shared-simple";
 
 /**
- * Typed representation of the `WebhookGithubAppAuthorizationRevoked` API schema.
+ * github_app_authorization revoked event
  */
 export interface WebhookGithubAppAuthorizationRevoked {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "revoked" | (string & {});
   /**
    * A GitHub user.

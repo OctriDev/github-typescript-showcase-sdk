@@ -13,9 +13,6 @@ import type { SimpleInstallation } from "./simple";
  * A project was created
  */
 export interface WebhookProjectsV2ProjectCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured

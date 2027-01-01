@@ -10,28 +10,13 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookRepositoryRenamed` API schema.
+ * repository renamed event
  */
 export interface WebhookRepositoryRenamed {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "renamed" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Required object value serialized in the `repository` wire field.
-     */
     repository: {
-      /**
-       * Required object value serialized in the `name` wire field.
-       */
       name: {
-        /**
-         * Required `string` value serialized in the `from` wire field.
-         */
         from: string;
         [key: string]: any;
       };

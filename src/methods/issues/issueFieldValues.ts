@@ -40,12 +40,10 @@ export interface IssuesListIssueFieldValuesForIssueParams {
  * @param issueNumber - The number that identifies the issue.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListIssueFieldValuesForIssue(
   config: ClientConfig,
@@ -58,7 +56,7 @@ export function issuesListIssueFieldValuesForIssue(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/${encodePathSegment(issueNumber, "issue_number")}/issue-field-values`,
         operationId: "issuesListIssueFieldValuesForIssue",
-        errors: { "301": "BasicError", "404": "BasicError", "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -67,19 +65,19 @@ export function issuesListIssueFieldValuesForIssue(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkIssueFieldValue);
               }),
               "IssueFieldValue",
             ) as IssueFieldValue[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -147,7 +145,7 @@ export function issuesAddIssueFieldValues(
 ): SdkPromise<SdkResource<IssueFieldValue>[]> {
   return sdkPromise(
     async () => {
-      if (issueFieldValues != null) {
+      if (issueFieldValues !== undefined) {
         validateItems("issue_field_values", issueFieldValues, { max: 25 });
       }
 
@@ -174,19 +172,19 @@ export function issuesAddIssueFieldValues(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkIssueFieldValue);
               }),
               "IssueFieldValue",
             ) as IssueFieldValue[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -255,7 +253,7 @@ export function issuesSetIssueFieldValues(
 ): SdkPromise<SdkResource<IssueFieldValue>[]> {
   return sdkPromise(
     async () => {
-      if (issueFieldValues != null) {
+      if (issueFieldValues !== undefined) {
         validateItems("issue_field_values", issueFieldValues, { max: 25 });
       }
 
@@ -282,19 +280,19 @@ export function issuesSetIssueFieldValues(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkIssueFieldValue);
               }),
               "IssueFieldValue",
             ) as IssueFieldValue[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

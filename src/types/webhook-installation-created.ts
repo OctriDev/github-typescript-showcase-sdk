@@ -14,12 +14,9 @@ import type { WebhooksRepositories } from "./webhooks-repositories";
 import type { WebhooksUser } from "./webhooks-user";
 
 /**
- * Typed representation of the `WebhookInstallationCreated` API schema.
+ * installation created event
  */
 export interface WebhookInstallationCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -46,7 +43,7 @@ export interface WebhookInstallationCreated {
    */
   repository?: RepositoryWebhooks;
   /**
-   * Optional object value serialized in the `requester` wire field.
+   * User
    */
   requester?: WebhooksUser | null;
   /**

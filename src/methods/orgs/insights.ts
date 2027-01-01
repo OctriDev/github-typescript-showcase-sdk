@@ -62,12 +62,10 @@ export interface ApiInsightsGetRouteStatsByActorParams {
  *   8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param direction - The direction to sort the results by.
  * @param sort - The property to sort the results by.
  * @param apiRouteSubstring - Providing a substring will filter results where the
@@ -108,10 +106,10 @@ export function apiInsightsGetRouteStatsByActor(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
-        () => fromWire(_resp.data, "ApiInsightsRouteStats") as ApiInsightsRouteStats,
+        response,
+        () => fromWire(response.data, "ApiInsightsRouteStats") as ApiInsightsRouteStats,
       ),
   );
 }
@@ -149,12 +147,10 @@ export interface ApiInsightsGetSubjectStatsParams {
  *   8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param direction - The direction to sort the results by.
  * @param sort - The property to sort the results by.
  * @param subjectNameSubstring - Providing a substring will filter results where
@@ -198,10 +194,10 @@ export function apiInsightsGetSubjectStats(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
-        () => fromWire(_resp.data, "ApiInsightsSubjectStats") as ApiInsightsSubjectStats,
+        response,
+        () => fromWire(response.data, "ApiInsightsSubjectStats") as ApiInsightsSubjectStats,
       ),
   );
 }
@@ -245,13 +241,13 @@ export function apiInsightsGetSummaryStats(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiInsightsSummaryStats") as ApiInsightsSummaryStats,
+          response,
+          () => fromWire(response.data, "ApiInsightsSummaryStats") as ApiInsightsSummaryStats,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -296,13 +292,13 @@ export function apiInsightsGetSummaryStatsByUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiInsightsSummaryStats") as ApiInsightsSummaryStats,
+          response,
+          () => fromWire(response.data, "ApiInsightsSummaryStats") as ApiInsightsSummaryStats,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -356,13 +352,13 @@ export function apiInsightsGetSummaryStatsByActor(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "ApiInsightsSummaryStats") as ApiInsightsSummaryStats,
+          response,
+          () => fromWire(response.data, "ApiInsightsSummaryStats") as ApiInsightsSummaryStats,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -410,8 +406,11 @@ export function apiInsightsGetTimeStats(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () => fromWire(_resp.data, "ApiInsightsTimeStats") as ApiInsightsTimeStats),
+    (response) =>
+      sdkDecode(
+        response,
+        () => fromWire(response.data, "ApiInsightsTimeStats") as ApiInsightsTimeStats,
+      ),
   );
 }
 
@@ -466,8 +465,11 @@ export function apiInsightsGetTimeStatsByUser(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () => fromWire(_resp.data, "ApiInsightsTimeStats") as ApiInsightsTimeStats),
+    (response) =>
+      sdkDecode(
+        response,
+        () => fromWire(response.data, "ApiInsightsTimeStats") as ApiInsightsTimeStats,
+      ),
   );
 }
 
@@ -531,8 +533,11 @@ export function apiInsightsGetTimeStatsByActor(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () => fromWire(_resp.data, "ApiInsightsTimeStats") as ApiInsightsTimeStats),
+    (response) =>
+      sdkDecode(
+        response,
+        () => fromWire(response.data, "ApiInsightsTimeStats") as ApiInsightsTimeStats,
+      ),
   );
 }
 
@@ -570,12 +575,10 @@ export interface ApiInsightsGetUserStatsParams {
  *   8601](https://en.wikipedia.org/wiki/ISO_8601) format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param direction - The direction to sort the results by.
  * @param sort - The property to sort the results by.
  * @param actorNameSubstring - Providing a substring will filter results where
@@ -620,7 +623,10 @@ export function apiInsightsGetUserStats(
         },
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () => fromWire(_resp.data, "ApiInsightsUserStats") as ApiInsightsUserStats),
+    (response) =>
+      sdkDecode(
+        response,
+        () => fromWire(response.data, "ApiInsightsUserStats") as ApiInsightsUserStats,
+      ),
   );
 }

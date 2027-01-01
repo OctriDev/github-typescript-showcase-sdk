@@ -594,12 +594,12 @@ export function agentTasksGetTaskByRepoAndId(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["id", "state", "created_at"]);
               checkItems(value, path, "artifacts", (value, path) => {
                 requireFields(value, path, ["provider", "type", "data"]);

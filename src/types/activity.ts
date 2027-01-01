@@ -2,9 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./activity-shared";
-export * from "./activity-event";
-export * from "./activity-pull-request-event";
-export * from "./activity-starred-repository";
+export * from "./activity-pull-request-review-comment-event";
 export * from "./activity-get-feeds";
 export * from "./activity-list-stargazers-for-repo";
 export * from "./activity-get-stargazer-history-for-repo";

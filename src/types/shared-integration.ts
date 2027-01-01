@@ -36,20 +36,13 @@ export type Integration = {
    */
   slug?: string;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDExOkludGVncmF0aW9uMQ=="
    */
   nodeId: string;
   /**
-   * Optional `string` value serialized in the `client_id` wire field.
-   *
    * @example "\"Iv1.25b5d1e65ffc4022\""
    */
   clientId?: string;
-  /**
-   * Required API value serialized in the `owner` wire field.
-   */
   owner: IntegrationOwner;
   /**
    * The name of the GitHub app
@@ -58,32 +51,22 @@ export type Integration = {
    */
   name: string;
   /**
-   * Required `string` value serialized in the `description` wire field.
-   *
    * @example "The description of the app."
    */
   description: string | null;
   /**
-   * Required `uri`-formatted value serialized in the `external_url` wire field.
-   *
    * @example "https://example.com"
    */
   externalUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/apps/super-ci"
    */
   htmlUrl: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2017-07-08T16:18:44-04:00"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2017-07-08T16:18:44-04:00"
    */
   updatedAt: string;
@@ -93,25 +76,10 @@ export type Integration = {
    * @example {"issues":"read","deployments":"write"}
    */
   permissions: {
-    /**
-     * Optional `string` value serialized in the `issues` wire field.
-     */
     issues?: string;
-    /**
-     * Optional `string` value serialized in the `checks` wire field.
-     */
     checks?: string;
-    /**
-     * Optional `string` value serialized in the `metadata` wire field.
-     */
     metadata?: string;
-    /**
-     * Optional `string` value serialized in the `contents` wire field.
-     */
     contents?: string;
-    /**
-     * Optional `string` value serialized in the `deployments` wire field.
-     */
     deployments?: string;
     [key: string]: any;
   };

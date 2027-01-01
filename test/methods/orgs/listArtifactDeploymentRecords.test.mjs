@@ -19,9 +19,9 @@ import {
 import { configureClient } from "../../../dist/client.js";
 import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../../dist/errors.js";
 import {
-  reactionsCreateForRelease,
-  reactionsDeleteForRelease,
-} from "../../../dist/methods/reactions/createForRelease.js";
+  orgsListArtifactDeploymentRecords,
+  orgsListArtifactStorageRecords,
+} from "../../../dist/methods/orgs/listArtifactDeploymentRecords.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
 // the call map below is built here too, and a config-first SDK's call
@@ -33,34 +33,31 @@ let config;
 // the generated part: it encodes each method's real signature (argument order
 // for positional style, the params object otherwise).
 const CALL = {
-  reactionsCreateForRelease: {
-    route: "reactionsCreateForRelease",
-    endpoint: "POST /repos/{owner}/{repo}/releases/{release_id}/reactions",
-    mediaType: "application/json",
-    renamedKeys: ["node_id", "created_at"],
+  orgsListArtifactDeploymentRecords: {
+    route: "orgsListArtifactDeploymentRecords",
+    endpoint: "GET /orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records",
+    mediaType: null,
+    renamedKeys: ["total_count", "deployment_records"],
     invoke: (bag) =>
-      reactionsCreateForRelease(config, {
-        content: bag.__body?.["content"],
-        owner: bag["owner"],
-        repo: bag["repo"],
-        releaseId: bag["release_id"],
+      orgsListArtifactDeploymentRecords(config, {
+        org: bag["org"],
+        subjectDigest: bag["subject_digest"],
       }),
   },
-  reactionsDeleteForRelease: {
-    route: "reactionsDeleteForRelease",
-    endpoint: "DELETE /repos/{owner}/{repo}/releases/{release_id}/reactions/{reaction_id}",
+  orgsListArtifactStorageRecords: {
+    route: "orgsListArtifactStorageRecords",
+    endpoint: "GET /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records",
     mediaType: null,
+    renamedKeys: ["total_count", "storage_records"],
     invoke: (bag) =>
-      reactionsDeleteForRelease(config, {
-        owner: bag["owner"],
-        repo: bag["repo"],
-        releaseId: bag["release_id"],
-        reactionId: bag["reaction_id"],
+      orgsListArtifactStorageRecords(config, {
+        org: bag["org"],
+        subjectDigest: bag["subject_digest"],
       }),
   },
 };
 
-test("reactions/createForRelease methods reach the mock server and decode its responses", async (t) => {
+test("orgs/listArtifactDeploymentRecords methods reach the mock server and decode its responses", async (t) => {
   const mock = await startMockServer();
   config = configureClient({ baseUrl: mock.baseUrl });
   void config;

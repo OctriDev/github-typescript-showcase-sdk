@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `ActionsArtifactAndLogRetention` API schema.
- */
 export interface ActionsArtifactAndLogRetention {
   /**
    * The number of days to retain checks, workflow runs, commit statuses, artifacts, and logs
@@ -14,9 +11,6 @@ export interface ActionsArtifactAndLogRetention {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ActionsArtifactAndLogRetentionResponse` API schema.
- */
 export interface ActionsArtifactAndLogRetentionResponse {
   /**
    * The number of days checks, workflow runs, commit statuses, artifacts, and logs are retained

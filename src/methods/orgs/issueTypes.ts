@@ -31,17 +31,17 @@ export function orgsListIssueTypes(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/issue-types`,
         operationId: "orgsListIssueTypes",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, checkIssueType);
             }),
             "IssueType",
@@ -93,10 +93,10 @@ export function orgsCreateIssueType(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
-        () => fromWire(checkResponse(_resp.data, checkIssueType), "IssueType") as IssueType,
+        response,
+        () => fromWire(checkResponse(response.data, checkIssueType), "IssueType") as IssueType,
       ),
   );
 }
@@ -154,10 +154,10 @@ export function orgsUpdateIssueType(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
-        () => fromWire(checkResponse(_resp.data, checkIssueType), "IssueType") as IssueType,
+        response,
+        () => fromWire(checkResponse(response.data, checkIssueType), "IssueType") as IssueType,
       ),
   );
 }

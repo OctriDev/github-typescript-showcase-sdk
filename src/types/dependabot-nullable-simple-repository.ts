@@ -347,21 +347,13 @@ export interface OrganizationDependabotSecret {
    * @example "SECRET_TOKEN"
    */
   name: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   /**
    * Visibility of a secret
    */
   visibility: "all" | "private" | "selected" | (string & {});
   /**
-   * Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
-   *
    * @example "https://api.github.com/organizations/org/dependabot/secrets/my_secret/repositories"
    */
   selectedRepositoriesUrl?: string;

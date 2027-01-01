@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDiscussionPinned` API schema.
+ * discussion pinned event
  */
 export interface WebhookDiscussionPinned {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "pinned" | (string & {});
   /**
    * A Discussion in a repository.

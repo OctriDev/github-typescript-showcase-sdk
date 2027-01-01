@@ -43,17 +43,12 @@ export function copilotCopilotContentExclusionForOrganization(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/content_exclusion`,
         operationId: "copilotCopilotContentExclusionForOrganization",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -124,6 +119,6 @@ export function copilotSetCopilotContentExclusionForOrganization(
         body,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

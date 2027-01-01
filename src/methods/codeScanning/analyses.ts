@@ -66,12 +66,10 @@ export interface CodeScanningListRecentAnalysesParams {
  *   `tool_name`, but not both.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param pr - The number of the pull request for the results you want to list.
  * @param ref - The Git reference for the analyses you want to list. The `ref`
  *   for a branch can be formatted either as `refs/heads/<branch name>` or simply
@@ -119,19 +117,19 @@ export function codeScanningListRecentAnalyses(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCodeScanningAnalysis);
               }),
               "CodeScanningAnalysis",
             ) as CodeScanningAnalysis[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -189,17 +187,17 @@ export function codeScanningGetAnalysis(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAnalysis),
+              checkResponse(response.data, checkCodeScanningAnalysis),
               "CodeScanningAnalysis",
             ) as CodeScanningAnalysis,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -273,17 +271,17 @@ export function codeScanningDeleteAnalysis(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAnalysisDeletion),
+              checkResponse(response.data, checkCodeScanningAnalysisDeletion),
               "CodeScanningAnalysisDeletion",
             ) as CodeScanningAnalysisDeletion,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookIssueRelatesToAdded` API schema.
+ * relates to issue added event
  */
 export interface WebhookIssueRelatesToAdded {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "relates_to_added" | (string & {});
   /**
    * The ID of the issue the relationship was added to.

@@ -49,17 +49,17 @@ export function usersGetAuthenticated(
         method: "GET",
         path: `/user`,
         operationId: "usersGetAuthenticated",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               if (!hasUnknownTag(value, "user_view_type", ["public", "private"])) {
                 if (typeof value === "object") {
                   checkFirstFit(value, path, [checkPrivateUser, checkPublicUser]);
@@ -142,13 +142,14 @@ export function usersUpdateAuthenticated(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkPrivateUser), "PrivateUser") as PrivateUser,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkPrivateUser), "PrivateUser") as PrivateUser,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -165,12 +166,10 @@ export interface UsersListBlockedByAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListBlockedByAuthenticatedUser(
   config: ClientConfig,
@@ -183,7 +182,7 @@ export function usersListBlockedByAuthenticatedUser(
         method: "GET",
         path: `/user/blocks`,
         operationId: "usersListBlockedByAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -192,19 +191,19 @@ export function usersListBlockedByAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -233,7 +232,7 @@ export function usersCheckBlocked(
         method: "GET",
         path: `/user/blocks/${encodePathSegment(username, "username")}`,
         operationId: "usersCheckBlocked",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -302,7 +301,7 @@ export function usersUnblock(
         method: "DELETE",
         path: `/user/blocks/${encodePathSegment(username, "username")}`,
         operationId: "usersUnblock",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -348,14 +347,14 @@ export function usersSetPrimaryEmailVisibilityForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkEmail);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -373,12 +372,10 @@ export interface UsersListEmailsForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListEmailsForAuthenticatedUser(
   config: ClientConfig,
@@ -391,7 +388,7 @@ export function usersListEmailsForAuthenticatedUser(
         method: "GET",
         path: `/user/emails`,
         operationId: "usersListEmailsForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -400,14 +397,14 @@ export function usersListEmailsForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkEmail);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -456,14 +453,14 @@ export function usersAddEmailForAuthenticatedUser(
         body,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkEmail);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -524,12 +521,10 @@ export interface UsersListFollowersForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListFollowersForAuthenticatedUser(
   config: ClientConfig,
@@ -542,7 +537,7 @@ export function usersListFollowersForAuthenticatedUser(
         method: "GET",
         path: `/user/followers`,
         operationId: "usersListFollowersForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -551,19 +546,19 @@ export function usersListFollowersForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -580,12 +575,10 @@ export interface UsersListFollowedByAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListFollowedByAuthenticatedUser(
   config: ClientConfig,
@@ -598,7 +591,7 @@ export function usersListFollowedByAuthenticatedUser(
         method: "GET",
         path: `/user/following`,
         operationId: "usersListFollowedByAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -607,19 +600,19 @@ export function usersListFollowedByAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -648,7 +641,7 @@ export function usersCheckPersonIsFollowedByAuthenticated(
         method: "GET",
         path: `/user/following/${encodePathSegment(username, "username")}`,
         operationId: "usersCheckPersonIsFollowedByAuthenticated",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -719,7 +712,7 @@ export function usersUnfollow(
         method: "DELETE",
         path: `/user/following/${encodePathSegment(username, "username")}`,
         operationId: "usersUnfollow",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -740,12 +733,10 @@ export interface UsersListGpgKeysForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function usersListGpgKeysForAuthenticatedUser(
   config: ClientConfig,
@@ -758,7 +749,7 @@ export function usersListGpgKeysForAuthenticatedUser(
         method: "GET",
         path: `/user/gpg_keys`,
         operationId: "usersListGpgKeysForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -767,19 +758,19 @@ export function usersListGpgKeysForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkGpgKey);
               }),
               "GpgKey",
             ) as GpgKey[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -824,13 +815,13 @@ export function usersCreateGpgKeyForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGpgKey), "GpgKey") as GpgKey,
+          response,
+          () => fromWire(checkResponse(response.data, checkGpgKey), "GpgKey") as GpgKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

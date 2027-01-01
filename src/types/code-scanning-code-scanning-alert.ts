@@ -21,9 +21,9 @@ import type {
 
 import type { CodeScanningRef } from "./shared-code";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
-import type { PullRequestSimple } from "./shared-pull-request-simple";
+import type { PullRequestSimple } from "./shared-pull";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -35,15 +35,12 @@ import {
   requireFields,
 } from "../response-checks";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
-import { checkPullRequestSimple } from "./shared-pull-request-simple";
+import { checkPullRequestSimple } from "./shared-pull";
 
 import { checkSimpleUser } from "./shared-simple";
 
-/**
- * Typed representation of the `CodeScanningAlert` API schema.
- */
 export interface CodeScanningAlert {
   /**
    * The security alert number.
@@ -93,25 +90,13 @@ export interface CodeScanningAlert {
    * The dismissal comment associated with the dismissal of the alert.
    */
   dismissedComment?: CodeScanningAlertDismissedComment | null;
-  /**
-   * Required object value serialized in the `rule` wire field.
-   */
   rule: CodeScanningAlertRule;
-  /**
-   * Required object value serialized in the `tool` wire field.
-   */
   tool: CodeScanningAnalysisTool;
-  /**
-   * Required object value serialized in the `most_recent_instance` wire field.
-   */
   mostRecentInstance: CodeScanningAlertInstance;
   /**
    * A GitHub user.
    */
   dismissalApprovedBy?: NullableSimpleUser | null;
-  /**
-   * Optional array value serialized in the `assignees` wire field.
-   */
   assignees?: SimpleUser[];
   /**
    * Pull requests linked to this alert.
@@ -163,9 +148,6 @@ export type CodeScanningAlertDismissedReason =
 
 export type CodeScanningAlertEnvironment = string;
 
-/**
- * Typed representation of the `CodeScanningAlertInstance` API schema.
- */
 export interface CodeScanningAlertInstance {
   /**
    * The Git reference, formatted as `refs/pull/<number>/merge`, `refs/pull/<number>/head`,
@@ -190,17 +172,8 @@ export interface CodeScanningAlertInstance {
    * State of a code scanning alert.
    */
   state?: CodeScanningAlertState | null;
-  /**
-   * Optional `string` value serialized in the `commit_sha` wire field.
-   */
   commitSha?: string;
-  /**
-   * Optional object value serialized in the `message` wire field.
-   */
   message?: {
-    /**
-     * Optional `string` value serialized in the `text` wire field.
-     */
     text?: string;
     /**
      * The message text as GitHub-flavored Markdown, with placeholder links for related locations
@@ -214,9 +187,6 @@ export interface CodeScanningAlertInstance {
    * Describe a region within a file for the alert.
    */
   location?: CodeScanningAlertLocation;
-  /**
-   * Optional `string` value serialized in the `html_url` wire field.
-   */
   htmlUrl?: string;
   /**
    * Classifications that have been applied to the file that triggered the alert.
@@ -226,9 +196,6 @@ export interface CodeScanningAlertInstance {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CodeScanningAlertInstanceList` API schema.
- */
 export interface CodeScanningAlertInstanceList {
   /**
    * The Git reference, formatted as `refs/pull/<number>/merge`, `refs/pull/<number>/head`,
@@ -253,17 +220,8 @@ export interface CodeScanningAlertInstanceList {
    * State of a code scanning alert instance.
    */
   state?: CodeScanningAlertInstanceState | null;
-  /**
-   * Optional `string` value serialized in the `commit_sha` wire field.
-   */
   commitSha?: string;
-  /**
-   * Optional object value serialized in the `message` wire field.
-   */
   message?: {
-    /**
-     * Optional `string` value serialized in the `text` wire field.
-     */
     text?: string;
     [key: string]: any;
   };
@@ -271,9 +229,6 @@ export interface CodeScanningAlertInstanceList {
    * Describe a region within a file for the alert.
    */
   location?: CodeScanningAlertLocation;
-  /**
-   * Optional `string` value serialized in the `html_url` wire field.
-   */
   htmlUrl?: string;
   /**
    * Classifications that have been applied to the file that triggered the alert.
@@ -285,9 +240,6 @@ export interface CodeScanningAlertInstanceList {
 
 export type CodeScanningAlertInstanceState = "open" | "fixed" | (string & {}) | null;
 
-/**
- * Typed representation of the `CodeScanningAlertItems` API schema.
- */
 export interface CodeScanningAlertItems {
   /**
    * The security alert number.
@@ -337,25 +289,13 @@ export interface CodeScanningAlertItems {
    * The dismissal comment associated with the dismissal of the alert.
    */
   dismissedComment?: CodeScanningAlertDismissedComment | null;
-  /**
-   * Required object value serialized in the `rule` wire field.
-   */
   rule: CodeScanningAlertRuleSummary;
-  /**
-   * Required object value serialized in the `tool` wire field.
-   */
   tool: CodeScanningAnalysisTool;
-  /**
-   * Required object value serialized in the `most_recent_instance` wire field.
-   */
   mostRecentInstance: CodeScanningAlertInstance;
   /**
    * A GitHub user.
    */
   dismissalApprovedBy?: NullableSimpleUser | null;
-  /**
-   * Optional array value serialized in the `assignees` wire field.
-   */
   assignees?: SimpleUser[];
   [key: string]: any;
 }
@@ -382,32 +322,14 @@ export const checkCodeScanningAlertItems: ResponseCheck = (value, path) => {
  * Describe a region within a file for the alert.
  */
 export interface CodeScanningAlertLocation {
-  /**
-   * Optional `string` value serialized in the `path` wire field.
-   */
   path?: string;
-  /**
-   * Optional `integer` value serialized in the `start_line` wire field.
-   */
   startLine?: number;
-  /**
-   * Optional `integer` value serialized in the `end_line` wire field.
-   */
   endLine?: number;
-  /**
-   * Optional `integer` value serialized in the `start_column` wire field.
-   */
   startColumn?: number;
-  /**
-   * Optional `integer` value serialized in the `end_column` wire field.
-   */
   endColumn?: number;
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CodeScanningAlertRule` API schema.
- */
 export interface CodeScanningAlertRule {
   /**
    * A unique identifier for the rule used to detect the alert.
@@ -448,9 +370,6 @@ export interface CodeScanningAlertRule {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CodeScanningAlertRuleSummary` API schema.
- */
 export interface CodeScanningAlertRuleSummary {
   /**
    * A unique identifier for the rule used to detect the alert.

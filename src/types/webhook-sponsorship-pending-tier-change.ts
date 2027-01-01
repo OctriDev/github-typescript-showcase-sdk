@@ -9,23 +9,15 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksEffectiveDate } from "./webhooks-comment";
+import type { WebhooksSponsorship } from "./webhooks-rule";
 
-import type { WebhooksSponsorship } from "./webhooks-security-advisory";
-
-import type { WebhooksChanges8 } from "./webhooks-shared";
+import type { WebhooksChanges8, WebhooksEffectiveDate } from "./webhooks-shared";
 
 /**
- * Typed representation of the `WebhookSponsorshipPendingTierChange` API schema.
+ * sponsorship pending_tier_change event
  */
 export interface WebhookSponsorshipPendingTierChange {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "pending_tier_change" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: WebhooksChanges8;
   /**
    * The `pending_cancellation` and `pending_tier_change` event types will include the date the cancellation or tier change will take effect.
@@ -57,9 +49,6 @@ export interface WebhookSponsorshipPendingTierChange {
    * A GitHub user.
    */
   sender: SimpleUser;
-  /**
-   * Required object value serialized in the `sponsorship` wire field.
-   */
   sponsorship: WebhooksSponsorship;
   [key: string]: any;
 }

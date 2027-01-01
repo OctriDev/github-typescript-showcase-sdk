@@ -45,20 +45,17 @@ export interface CodeSecurityGetConfigurationsForEnterpriseParams {
  * @param enterprise - The slug version of the enterprise name.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function codeSecurityGetConfigurationsForEnterprise(
   config: ClientConfig,
@@ -71,7 +68,7 @@ export function codeSecurityGetConfigurationsForEnterprise(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/code-security/configurations`,
         operationId: "codeSecurityGetConfigurationsForEnterprise",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -81,19 +78,19 @@ export function codeSecurityGetConfigurationsForEnterprise(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCodeSecurityConfiguration);
               }),
               "CodeSecurityConfiguration",
             ) as CodeSecurityConfiguration[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -218,7 +215,7 @@ export function codeSecurityCreateConfigurationForEnterprise(
 ): SdkPromise<SdkResource<CodeSecurityConfiguration>> {
   return sdkPromise(
     async () => {
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 255 });
       }
 
@@ -268,17 +265,17 @@ export function codeSecurityCreateConfigurationForEnterprise(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeSecurityConfiguration),
+              checkResponse(response.data, checkCodeSecurityConfiguration),
               "CodeSecurityConfiguration",
             ) as CodeSecurityConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -309,12 +306,12 @@ export function codeSecurityGetDefaultConfigurationsForEnterprise(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkCodeSecurityDefaultConfigurations),
+            checkResponse(response.data, checkCodeSecurityDefaultConfigurations),
             "CodeSecurityDefaultConfigurations",
           ) as CodeSecurityDefaultConfigurations,
       ),
@@ -348,22 +345,22 @@ export function codeSecurityGetSingleConfigurationForEnterprise(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/code-security/configurations/${encodePathSegment(configurationId, "configuration_id")}`,
         operationId: "codeSecurityGetSingleConfigurationForEnterprise",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeSecurityConfiguration),
+              checkResponse(response.data, checkCodeSecurityConfiguration),
               "CodeSecurityConfiguration",
             ) as CodeSecurityConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -489,7 +486,7 @@ export function codeSecurityUpdateEnterpriseConfiguration(
 ): SdkPromise<SdkResource<CodeSecurityConfiguration>> {
   return sdkPromise(
     async () => {
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 255 });
       }
 
@@ -540,17 +537,17 @@ export function codeSecurityUpdateEnterpriseConfiguration(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeSecurityConfiguration),
+              checkResponse(response.data, checkCodeSecurityConfiguration),
               "CodeSecurityConfiguration",
             ) as CodeSecurityConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -584,12 +581,7 @@ export function codeSecurityDeleteConfigurationForEnterprise(
         method: "DELETE",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/code-security/configurations/${encodePathSegment(configurationId, "configuration_id")}`,
         operationId: "codeSecurityDeleteConfigurationForEnterprise",
-        errors: {
-          "400": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "409": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -643,7 +635,7 @@ export function codeSecurityAttachEnterpriseConfiguration(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -717,12 +709,12 @@ export function codeSecuritySetConfigurationAsDefaultForEnterprise(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkField(value, path, "configuration", checkCodeSecurityConfiguration);
             }),
             "codeSecuritySetConfigurationAsDefaultForEnterprise response",
@@ -763,20 +755,17 @@ export interface CodeSecurityGetRepositoriesForEnterpriseConfigurationParams {
  *   configuration.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param status - A comma-separated list of statuses. If specified, only
  *   repositories with these attachment statuses will be returned. Can be: `all`,
  *   `attached`, `attaching`, `removed`, `enforced`, `failed`, `updating`,
@@ -800,7 +789,7 @@ export function codeSecurityGetRepositoriesForEnterpriseConfiguration(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/code-security/configurations/${encodePathSegment(configurationId, "configuration_id")}/repositories`,
         operationId: "codeSecurityGetRepositoriesForEnterpriseConfiguration",
-        errors: { "400": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -811,19 +800,19 @@ export function codeSecurityGetRepositoriesForEnterpriseConfiguration(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCodeSecurityConfigurationRepositories);
               }),
               "CodeSecurityConfigurationRepositories",
             ) as CodeSecurityConfigurationRepositories[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -847,20 +836,17 @@ export interface CodeSecurityGetConfigurationsForOrgParams {
  * @param targetType - The target type of the code security configuration
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function codeSecurityGetConfigurationsForOrg(
   config: ClientConfig,
@@ -873,7 +859,7 @@ export function codeSecurityGetConfigurationsForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/code-security/configurations`,
         operationId: "codeSecurityGetConfigurationsForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -884,19 +870,19 @@ export function codeSecurityGetConfigurationsForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCodeSecurityConfiguration);
               }),
               "CodeSecurityConfiguration",
             ) as CodeSecurityConfiguration[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

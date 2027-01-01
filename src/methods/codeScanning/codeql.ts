@@ -59,19 +59,19 @@ export function codeScanningListCodeqlDatabases(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCodeScanningCodeqlDatabase);
               }),
               "CodeScanningCodeqlDatabase",
             ) as CodeScanningCodeqlDatabase[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -116,17 +116,17 @@ export function codeScanningGetCodeqlDatabase(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningCodeqlDatabase),
+              checkResponse(response.data, checkCodeScanningCodeqlDatabase),
               "CodeScanningCodeqlDatabase",
             ) as CodeScanningCodeqlDatabase,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -224,11 +224,11 @@ export function codeScanningCreateVariantAnalysis(
 ): SdkPromise<SdkResource<CodeScanningVariantAnalysis>> {
   return sdkPromise(
     async () => {
-      if (repositoryLists != null) {
+      if (repositoryLists !== undefined) {
         validateItems("repository_lists", repositoryLists, { max: 1 });
       }
 
-      if (repositoryOwners != null) {
+      if (repositoryOwners !== undefined) {
         validateItems("repository_owners", repositoryOwners, { max: 1 });
       }
 
@@ -249,17 +249,17 @@ export function codeScanningCreateVariantAnalysis(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningVariantAnalysis),
+              checkResponse(response.data, checkCodeScanningVariantAnalysis),
               "CodeScanningVariantAnalysis",
             ) as CodeScanningVariantAnalysis,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -302,17 +302,17 @@ export function codeScanningGetVariantAnalysis(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningVariantAnalysis),
+              checkResponse(response.data, checkCodeScanningVariantAnalysis),
               "CodeScanningVariantAnalysis",
             ) as CodeScanningVariantAnalysis,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -367,17 +367,17 @@ export function codeScanningGetVariantAnalysisRepoTask(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningVariantAnalysisRepoTask),
+              checkResponse(response.data, checkCodeScanningVariantAnalysisRepoTask),
               "CodeScanningVariantAnalysisRepoTask",
             ) as CodeScanningVariantAnalysisRepoTask,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

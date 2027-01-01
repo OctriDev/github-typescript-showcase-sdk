@@ -12,15 +12,12 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksUser } from "./webhooks-user";
 
 /**
- * Typed representation of the `WebhookOrgBlockUnblocked` API schema.
+ * org_block unblocked event
  */
 export interface WebhookOrgBlockUnblocked {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "unblocked" | (string & {});
   /**
-   * Required object value serialized in the `blocked_user` wire field.
+   * User
    */
   blockedUser: WebhooksUser | null;
   /**

@@ -3,17 +3,15 @@
 
 import type { Integration } from "./shared-integration";
 
-import type { MinimalRepository } from "./shared-label";
+import type { MinimalRepository } from "./shared-minimal-repository";
 
-import type { PullRequestMinimal } from "./shared-pull-shared";
+import type { PullRequestMinimal } from "./shared-pull";
 
 /**
  * A suite of checks performed on the code of a given code change
  */
 export interface SimpleCheckSuite {
   /**
-   * Optional `string` value serialized in the `after` wire field.
-   *
    * @example "d6fde92930d4715a2b49857d24b940956b26d2d3"
    */
   after?: string | null;
@@ -24,14 +22,10 @@ export interface SimpleCheckSuite {
    */
   app?: Integration | null;
   /**
-   * Optional `string` value serialized in the `before` wire field.
-   *
    * @example "146e867f55c26428e5f9fade55a9bbf5e95a7912"
    */
   before?: string | null;
   /**
-   * Optional enumerated value serialized in the `conclusion` wire field.
-   *
    * @example "neutral"
    */
   conclusion?:
@@ -46,13 +40,8 @@ export interface SimpleCheckSuite {
     | "startup_failure"
     | (string & {})
     | null;
-  /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt?: string;
   /**
-   * Optional `string` value serialized in the `head_branch` wire field.
-   *
    * @example "master"
    */
   headBranch?: string | null;
@@ -63,38 +52,24 @@ export interface SimpleCheckSuite {
    */
   headSha?: string;
   /**
-   * Optional `integer` value serialized in the `id` wire field.
-   *
    * @example 5
    */
   id?: number;
   /**
-   * Optional `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDEwOkNoZWNrU3VpdGU1"
    */
   nodeId?: string;
-  /**
-   * Optional array value serialized in the `pull_requests` wire field.
-   */
   pullRequests?: PullRequestMinimal[];
   /**
    * Minimal Repository
    */
   repository?: MinimalRepository;
   /**
-   * Optional enumerated value serialized in the `status` wire field.
-   *
    * @example "completed"
    */
   status?: "queued" | "in_progress" | "completed" | "pending" | "waiting" | (string & {});
-  /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt?: string;
   /**
-   * Optional `string` value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/github/hello-world/check-suites/5"
    */
   url?: string;

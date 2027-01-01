@@ -54,15 +54,18 @@ export function reposGetPages(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/pages`,
         operationId: "reposGetPages",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkPage), "Page") as Page),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkPage), "Page") as Page,
+        ),
+        response.data,
       ),
   );
 }
@@ -123,10 +126,13 @@ export function reposCreatePagesSite(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkPage), "Page") as Page),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkPage), "Page") as Page,
+        ),
+        response.data,
       ),
   );
 }
@@ -161,16 +167,13 @@ export interface ReposUpdateInformationAboutPagesSiteParams {
  * @param cname - Specify a custom domain for the repository. Sending a `null`
  *   value will remove the custom domain. For more about custom domains, see
  *   "[Using a custom domain with GitHub
- *   Pages](https://docs.github.com/pages/configuring-a-custom-domain-for-your-gith
- *   ub-pages-site)."
+ *   Pages](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)."
  * @param httpsEnforced - Specify whether HTTPS should be enforced for the
  *   repository.
  * @param buildType - The process by which the GitHub Pages site will be built.
  *   `workflow` means that the site is built by a custom GitHub Actions workflow.
  *   `legacy` means that the site is built by GitHub when changes are pushed to a
  *   specific branch.
- * @param source - Typed representation of the
- *   `ReposUpdateInformationAboutPagesSiteRequestSource` API schema.
  */
 export function reposUpdateInformationAboutPagesSite(
   config: ClientConfig,
@@ -261,12 +264,10 @@ export interface ReposListPagesBuildsParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListPagesBuilds(
   config: ClientConfig,
@@ -287,19 +288,19 @@ export function reposListPagesBuilds(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPageBuild);
               }),
               "PageBuild",
             ) as PageBuild[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -337,10 +338,10 @@ export function reposRequestPagesBuild(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPageBuildStatus)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPageBuildStatus)),
+        response.data,
       ),
   );
 }
@@ -373,13 +374,13 @@ export function reposGetLatestPagesBuild(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkPageBuild), "PageBuild") as PageBuild,
+          response,
+          () => fromWire(checkResponse(response.data, checkPageBuild), "PageBuild") as PageBuild,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -417,13 +418,13 @@ export function reposGetPagesBuild(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkPageBuild), "PageBuild") as PageBuild,
+          response,
+          () => fromWire(checkResponse(response.data, checkPageBuild), "PageBuild") as PageBuild,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -493,17 +494,17 @@ export function reposCreatePagesDeployment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPageDeployment),
+              checkResponse(response.data, checkPageDeployment),
               "PageDeployment",
             ) as PageDeployment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -537,12 +538,12 @@ export function reposGetPagesDeployment(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/pages/deployments/${encodePathSegment(pagesDeploymentId, "pages_deployment_id")}`,
         operationId: "reposGetPagesDeployment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => sdkResource(_resp.data, _resp.data),
+    (response) => sdkResource(response.data, response.data),
   );
 }
 
@@ -578,7 +579,7 @@ export function reposCancelPagesDeployment(
           `/pages/deployments/${encodePathSegment(pagesDeploymentId, "pages_deployment_id")}` +
           `/cancel`,
         operationId: "reposCancelPagesDeployment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -619,15 +620,15 @@ export function reposGetPagesHealthCheck(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/pages/health`,
         operationId: "reposGetPagesHealthCheck",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "PagesHealthCheck") as PagesHealthCheck),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "PagesHealthCheck") as PagesHealthCheck),
+        response.data,
       ),
   );
 }

@@ -12,20 +12,14 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookCodeScanningAlertUpdatedAssignment` API schema.
+ * code_scanning_alert updated_assignment event
  */
 export interface WebhookCodeScanningAlertUpdatedAssignment {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "updated_assignment" | (string & {});
   /**
    * The code scanning alert involved in the event.
    */
   alert: {
-    /**
-     * Optional array value serialized in the `assignees` wire field.
-     */
     assignees?: SimpleUser[];
     /**
      * The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ.`
@@ -36,96 +30,30 @@ export interface WebhookCodeScanningAlertUpdatedAssignment {
      */
     dismissedAt: string | null;
     /**
-     * Required object value serialized in the `dismissed_by` wire field.
+     * User
      */
     dismissedBy: {
-      /**
-       * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-       */
       avatarUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `deleted` wire field.
-       */
       deleted?: boolean;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string | null;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-       */
       eventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `followers_url` wire field.
-       */
       followersUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-       */
       followingUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-       */
       gistsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `gravatar_id` wire field.
-       */
       gravatarId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `html_url` wire field.
-       */
       htmlUrl?: string;
-      /**
-       * Required `integer` value serialized in the `id` wire field.
-       */
       id: number;
-      /**
-       * Required `string` value serialized in the `login` wire field.
-       */
       login: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `node_id` wire field.
-       */
       nodeId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-       */
       organizationsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-       */
       receivedEventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `repos_url` wire field.
-       */
       reposUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `site_admin` wire field.
-       */
       siteAdmin?: boolean;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-       */
       starredUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-       */
       subscriptionsUrl?: string;
-      /**
-       * Optional enumerated value serialized in the `type` wire field.
-       */
       type?: "Bot" | "User" | "Organization" | (string & {});
-      /**
-       * Optional `uri`-formatted value serialized in the `url` wire field.
-       */
       url?: string;
-      /**
-       * Optional `string` value serialized in the `user_view_type` wire field.
-       */
       userViewType?: string;
       [key: string]: any;
     } | null;
@@ -152,7 +80,7 @@ export interface WebhookCodeScanningAlertUpdatedAssignment {
      */
     htmlUrl: string;
     /**
-     * Optional object value serialized in the `most_recent_instance` wire field.
+     * Alert Instance
      */
     mostRecentInstance?: {
       /**
@@ -163,52 +91,22 @@ export interface WebhookCodeScanningAlertUpdatedAssignment {
        * Identifies the configuration under which the analysis was executed.
        */
       category?: string;
-      /**
-       * Optional array value serialized in the `classifications` wire field.
-       */
       classifications?: string[];
-      /**
-       * Optional `string` value serialized in the `commit_sha` wire field.
-       */
       commitSha?: string;
       /**
        * Identifies the variable values associated with the environment in which the analysis that
        * generated this alert instance was performed, such as the language that was analyzed.
        */
       environment: string;
-      /**
-       * Optional object value serialized in the `location` wire field.
-       */
       location?: {
-        /**
-         * Optional `integer` value serialized in the `end_column` wire field.
-         */
         endColumn?: number;
-        /**
-         * Optional `integer` value serialized in the `end_line` wire field.
-         */
         endLine?: number;
-        /**
-         * Optional `string` value serialized in the `path` wire field.
-         */
         path?: string;
-        /**
-         * Optional `integer` value serialized in the `start_column` wire field.
-         */
         startColumn?: number;
-        /**
-         * Optional `integer` value serialized in the `start_line` wire field.
-         */
         startLine?: number;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `message` wire field.
-       */
       message?: {
-        /**
-         * Optional `string` value serialized in the `text` wire field.
-         */
         text?: string;
         [key: string]: any;
       };
@@ -226,9 +124,6 @@ export interface WebhookCodeScanningAlertUpdatedAssignment {
      * The code scanning alert number.
      */
     number: number;
-    /**
-     * Required object value serialized in the `rule` wire field.
-     */
     rule: {
       /**
        * A short description of the rule used to detect the alert.
@@ -248,9 +143,6 @@ export interface WebhookCodeScanningAlertUpdatedAssignment {
      * State of a code scanning alert. Events for alerts found outside the default branch will return a `null` value until they are dismissed or fixed.
      */
     state: "open" | "dismissed" | "fixed" | (string & {}) | null;
-    /**
-     * Required object value serialized in the `tool` wire field.
-     */
     tool: {
       /**
        * The name of the tool used to generate the code scanning analysis alert.
@@ -262,9 +154,6 @@ export interface WebhookCodeScanningAlertUpdatedAssignment {
       version: string | null;
       [key: string]: any;
     };
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string;
     [key: string]: any;
   };

@@ -95,14 +95,14 @@ export function agentAutomationsListAvailableAutomationTools(
         method: "GET",
         path: `/agents/automations/available-tools`,
         operationId: "agentAutomationsListAvailableAutomationTools",
-        errors: { "401": "AgentAutomationsListAvailableAutomationToolsUnauthorizedError" },
+        errors: "AgentAutomationsListAvailableAutomationToolsUnauthorizedError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
-      sdkDecode(_resp, () =>
-        checkResponse(_resp.data, (value, path) => {
+    (response) =>
+      sdkDecode(response, () =>
+        checkResponse(response.data, (value, path) => {
           checkEach(value, path, (value, path) => {
             requireFields(value, path, ["id", "title", "tools"]);
             checkItems(value, path, "tools", (value, path) => {

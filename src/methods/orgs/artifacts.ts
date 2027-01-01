@@ -13,7 +13,7 @@ import {
   sdkRequest,
   toWire,
 } from "../../client";
-import { validateItems, validateLength, validatePattern } from "../../validation";
+import { validateItems, validateLength, validatePattern, validateUri } from "../../validation";
 
 export type OrgsCreateArtifactDeploymentRecordError = BasicError;
 
@@ -112,23 +112,23 @@ export function orgsCreateArtifactDeploymentRecord(
 
       validateLength("deployment_name", deploymentName, { max: 256 });
 
-      if (version != null) {
+      if (version !== undefined) {
         validateLength("version", version, { min: 1, max: 100 });
       }
 
-      if (physicalEnvironment != null) {
+      if (physicalEnvironment !== undefined) {
         validateLength("physical_environment", physicalEnvironment, { max: 128 });
       }
 
-      if (cluster != null) {
+      if (cluster !== undefined) {
         validateLength("cluster", cluster, { max: 128 });
       }
 
-      if (runtimeRisks != null) {
+      if (runtimeRisks !== undefined) {
         validateItems("runtime_risks", runtimeRisks, { max: 4 });
       }
 
-      if (githubRepository != null) {
+      if (githubRepository !== undefined) {
         validateLength("github_repository", githubRepository, { min: 1, max: 100 });
         validatePattern("github_repository", githubRepository, "^[A-Za-z0-9.\\-_]+$");
       }
@@ -144,7 +144,7 @@ export function orgsCreateArtifactDeploymentRecord(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/artifacts/metadata/deployment-record`,
         operationId: "orgsCreateArtifactDeploymentRecord",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -165,12 +165,12 @@ export function orgsCreateArtifactDeploymentRecord(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count"]);
             }),
             "orgsCreateArtifactDeploymentRecord response",
@@ -305,7 +305,7 @@ export function orgsSetClusterDeploymentRecords(
 
       validateItems("deployments", deployments, { max: 1000 });
 
-      if (physicalEnvironment != null) {
+      if (physicalEnvironment !== undefined) {
         validateLength("physical_environment", physicalEnvironment, { max: 128 });
       }
 
@@ -320,7 +320,7 @@ export function orgsSetClusterDeploymentRecords(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/artifacts/metadata/deployment-record/cluster/${encodePathSegment(cluster, "cluster")}`,
         operationId: "orgsSetClusterDeploymentRecords",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -334,12 +334,12 @@ export function orgsSetClusterDeploymentRecords(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count"]);
             }),
             "orgsSetClusterDeploymentRecords response",
@@ -453,7 +453,7 @@ export function orgsCreateClusterDeploymentRecordsJob(
 
       validateItems("deployments", deployments, { max: 5000 });
 
-      if (physicalEnvironment != null) {
+      if (physicalEnvironment !== undefined) {
         validateLength("physical_environment", physicalEnvironment, { max: 128 });
       }
 
@@ -471,12 +471,7 @@ export function orgsCreateClusterDeploymentRecordsJob(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/artifacts/metadata/deployment-record/cluster/${encodePathSegment(cluster, "cluster")}/jobs`,
         operationId: "orgsCreateClusterDeploymentRecordsJob",
-        errors: {
-          "400": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "409": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -488,12 +483,12 @@ export function orgsCreateClusterDeploymentRecordsJob(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["job_id"]);
             }),
             "orgsCreateClusterDeploymentRecordsJob response",
@@ -588,18 +583,18 @@ export function orgsGetClusterDeploymentRecordsJob(
           `/artifacts/metadata/deployment-record/cluster/${encodePathSegment(cluster, "cluster")}` +
           `/jobs/${encodePathSegment(jobId, "job_id")}`,
         operationId: "orgsGetClusterDeploymentRecordsJob",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["job_id", "status"]);
             }),
             "orgsGetClusterDeploymentRecordsJob response",
@@ -624,6 +619,190 @@ export function orgsGetClusterDeploymentRecordsJob(
              * Processing errors (only present when completed or failed).
              */
             errors?: { [key: string]: unknown }[];
+            [key: string]: any;
+          },
+      ),
+  );
+}
+
+export type OrgsCreateArtifactStorageRecordError = BasicError;
+
+export interface OrgsCreateArtifactStorageRecordParams {
+  org: string;
+  name: string;
+  digest: string;
+  registryUrl: string;
+  version?: string;
+  artifactUrl?: string;
+  path?: string;
+  repository?: string;
+  status?: "active" | "eol" | "deleted" | (string & {});
+  githubRepository?: string;
+  returnRecords?: boolean;
+  [key: string]: any;
+}
+
+/**
+ * Create metadata storage records for artifacts associated with an organization. This endpoint will
+ * create a new artifact storage record on behalf of any artifact matching the provided digest and
+ * associated with a repository owned by the organization.
+ *
+ * @param org - The organization name. The name is not case sensitive.
+ * @param name - The name of the artifact.
+ * @param digest - The digest of the artifact (algorithm:hex-encoded-digest).
+ * @param registryUrl - The base URL of the artifact registry.
+ * @param version - The artifact version.
+ * @param artifactUrl - The URL where the artifact is stored.
+ * @param path - The path of the artifact.
+ * @param repository - The repository name within the registry.
+ * @param status - The status of the artifact (e.g., active, inactive).
+ * @param githubRepository - The name of the GitHub repository associated with
+ *   the artifact. This should be used when there are no provenance attestations
+ *   available for the artifact. The repository must belong to the organization
+ *   specified in the path parameter. If a provenance attestation is available for
+ *   the artifact, the API will use the repository information from the attestation
+ *   instead of this parameter.
+ * @param returnRecords - If true, the endpoint will return the created record in
+ *   the response body.
+ */
+export function orgsCreateArtifactStorageRecord(
+  config: ClientConfig,
+  {
+    org,
+    name,
+    digest,
+    registryUrl,
+    version,
+    artifactUrl,
+    path,
+    repository,
+    status,
+    githubRepository,
+    returnRecords,
+    ..._bodyExtras
+  }: OrgsCreateArtifactStorageRecordParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<{
+  /**
+   * @example 1
+   */
+  totalCount: number;
+  storageRecords?: {
+    id?: number;
+    name?: string;
+    digest?: string;
+    artifactUrl?: string | null;
+    registryUrl?: string;
+    repository?: string | null;
+    status?: string;
+    createdAt?: string;
+    updatedAt?: string;
+    [key: string]: any;
+  }[];
+  [key: string]: any;
+}> {
+  return sdkPromise(
+    async () => {
+      validateLength("name", name, { min: 1, max: 256 });
+
+      validateLength("digest", digest, { min: 71, max: 71 });
+      validatePattern("digest", digest, "^sha256:[a-f0-9]{64}$");
+
+      validateLength("registry_url", registryUrl, { min: 1, max: 256 });
+      validatePattern("registry_url", registryUrl, "^https://");
+      validateUri("registry_url", registryUrl);
+
+      if (version !== undefined) {
+        validateLength("version", version, { min: 1, max: 100 });
+      }
+
+      if (artifactUrl !== undefined) {
+        validateLength("artifact_url", artifactUrl, { max: 152 });
+        validatePattern("artifact_url", artifactUrl, "^https://");
+        validateUri("artifact_url", artifactUrl);
+      }
+
+      if (path !== undefined) {
+        validateLength("path", path, { max: 512 });
+        validateUri("path", path);
+      }
+
+      if (repository !== undefined) {
+        validateLength("repository", repository, { max: 128 });
+      }
+
+      if (githubRepository !== undefined) {
+        validateLength("github_repository", githubRepository, { min: 1, max: 100 });
+        validatePattern("github_repository", githubRepository, "^[A-Za-z0-9.\\-_]+$");
+      }
+
+      return sdkRequest<{
+        /**
+         * @example 1
+         */
+        totalCount: number;
+        storageRecords?: {
+          id?: number;
+          name?: string;
+          digest?: string;
+          artifactUrl?: string | null;
+          registryUrl?: string;
+          repository?: string | null;
+          status?: string;
+          createdAt?: string;
+          updatedAt?: string;
+          [key: string]: any;
+        }[];
+        [key: string]: any;
+      }>({
+        method: "POST",
+        path: `/orgs/${encodePathSegment(org, "org")}/artifacts/metadata/storage-record`,
+        operationId: "orgsCreateArtifactStorageRecord",
+        errors: "BasicError",
+        responseDecoder: "json",
+        ...requestOptions,
+        body: {
+          ..._bodyExtras,
+          name,
+          digest,
+          registry_url: registryUrl,
+          version,
+          artifact_url: artifactUrl,
+          path,
+          repository,
+          status,
+          github_repository: githubRepository,
+          return_records: returnRecords,
+        },
+        config,
+      });
+    },
+    (response) =>
+      sdkDecode(
+        response,
+        () =>
+          fromWire(
+            checkResponse(response.data, (value, path) => {
+              requireFields(value, path, ["total_count"]);
+            }),
+            "orgsCreateArtifactStorageRecord response",
+          ) as {
+            /**
+             * @example 1
+             */
+            totalCount: number;
+            storageRecords?: {
+              id?: number;
+              name?: string;
+              digest?: string;
+              artifactUrl?: string | null;
+              registryUrl?: string;
+              repository?: string | null;
+              status?: string;
+              createdAt?: string;
+              updatedAt?: string;
+              [key: string]: any;
+            }[];
             [key: string]: any;
           },
       ),

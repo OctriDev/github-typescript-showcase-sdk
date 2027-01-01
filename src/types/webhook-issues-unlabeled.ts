@@ -9,17 +9,14 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksIssue } from "./webhooks-issue-shared";
+import type { WebhooksIssue } from "./webhooks-issue";
 
 import type { WebhooksLabel } from "./webhooks-label";
 
 /**
- * Typed representation of the `WebhookIssuesUnlabeled` API schema.
+ * issues unlabeled event
  */
 export interface WebhookIssuesUnlabeled {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "unlabeled" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -38,7 +35,7 @@ export interface WebhookIssuesUnlabeled {
    */
   issue: WebhooksIssue;
   /**
-   * Optional object value serialized in the `label` wire field.
+   * Label
    */
   label?: WebhooksLabel;
   /**

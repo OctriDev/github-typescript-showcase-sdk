@@ -198,17 +198,17 @@ export function actionsGetGithubActionsDefaultWorkflowPermissionsOrganization(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsGetDefaultWorkflowPermissions),
+              checkResponse(response.data, checkActionsGetDefaultWorkflowPermissions),
               "ActionsGetDefaultWorkflowPermissions",
             ) as ActionsGetDefaultWorkflowPermissions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -291,17 +291,17 @@ export function actionsGetGithubActionsPermissionsRepository(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRepositoryPermissions),
+              checkResponse(response.data, checkActionsRepositoryPermissions),
               "ActionsRepositoryPermissions",
             ) as ActionsRepositoryPermissions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -394,17 +394,17 @@ export function actionsGetWorkflowAccessToRepository(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsWorkflowAccessToRepository),
+              checkResponse(response.data, checkActionsWorkflowAccessToRepository),
               "ActionsWorkflowAccessToRepository",
             ) as ActionsWorkflowAccessToRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -484,22 +484,22 @@ export function actionsGetArtifactAndLogRetentionSettingsRepository(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/permissions/artifact-and-log-retention`,
         operationId: "actionsGetArtifactAndLogRetentionSettingsRepository",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsArtifactAndLogRetentionResponse),
+              checkResponse(response.data, checkActionsArtifactAndLogRetentionResponse),
               "ActionsArtifactAndLogRetentionResponse",
             ) as ActionsArtifactAndLogRetentionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -576,22 +576,22 @@ export function actionsGetForkPrContributorApprovalPermissionsRepository(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/permissions/fork-pr-contributor-approval`,
         operationId: "actionsGetForkPrContributorApprovalPermissionsRepository",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsForkPrContributorApproval),
+              checkResponse(response.data, checkActionsForkPrContributorApproval),
               "ActionsForkPrContributorApproval",
             ) as ActionsForkPrContributorApproval,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -672,22 +672,22 @@ export function actionsGetPrivateRepoForkPrWorkflowsSettingsRepository(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/permissions/fork-pr-workflows-private-repos`,
         operationId: "actionsGetPrivateRepoForkPrWorkflowsSettingsRepository",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsForkPrWorkflowsPrivateRepos),
+              checkResponse(response.data, checkActionsForkPrWorkflowsPrivateRepos),
               "ActionsForkPrWorkflowsPrivateRepos",
             ) as ActionsForkPrWorkflowsPrivateRepos,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -786,10 +786,10 @@ export function actionsGetAllowedActionsRepository(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "SelectedActions") as SelectedActions),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "SelectedActions") as SelectedActions),
+        response.data,
       ),
   );
 }

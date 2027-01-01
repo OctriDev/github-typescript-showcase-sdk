@@ -43,12 +43,10 @@ export interface ReposListCustomDeploymentRuleIntegrationsParams {
  *   sensitive.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListCustomDeploymentRuleIntegrations(
   config: ClientConfig,
@@ -90,12 +88,12 @@ export function reposListCustomDeploymentRuleIntegrations(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkItems(
                 value,
                 path,
@@ -161,17 +159,17 @@ export function reposGetCustomDeploymentProtectionRule(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDeploymentProtectionRule),
+              checkResponse(response.data, checkDeploymentProtectionRule),
               "DeploymentProtectionRule",
             ) as DeploymentProtectionRule,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

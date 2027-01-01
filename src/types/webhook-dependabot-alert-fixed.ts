@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDependabotAlertFixed` API schema.
+ * Dependabot alert fixed event
  */
 export interface WebhookDependabotAlertFixed {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "fixed" | (string & {});
   /**
    * A Dependabot alert.

@@ -39,10 +39,13 @@ export function activityGetFeeds(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkFeed), "Feed") as Feed),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkFeed), "Feed") as Feed,
+        ),
+        response.data,
       ),
   );
 }

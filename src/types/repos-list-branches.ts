@@ -11,35 +11,17 @@ import { checkBranchProtection } from "./repos-branch";
  * Short Branch
  */
 export interface ShortBranch {
-  /**
-   * Required `string` value serialized in the `name` wire field.
-   */
   name: string;
-  /**
-   * Required object value serialized in the `commit` wire field.
-   */
   commit: {
-    /**
-     * Required `string` value serialized in the `sha` wire field.
-     */
     sha: string;
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string;
     [key: string]: any;
   };
-  /**
-   * Required `boolean` value serialized in the `protected` wire field.
-   */
   protected: boolean;
   /**
    * Branch Protection
    */
   protection?: BranchProtection;
-  /**
-   * Optional `uri`-formatted value serialized in the `protection_url` wire field.
-   */
   protectionUrl?: string;
   [key: string]: any;
 }

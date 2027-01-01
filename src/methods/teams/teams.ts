@@ -33,16 +33,13 @@ export interface TeamsListParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param teamType - Filter team results by their type. For more information, see
  *   "[What kind of team should I
- *   use?](https://docs.github.com/enterprise-cloud@latest/admin/concepts/enterpris
- *   e-fundamentals/teams-in-an-enterprise#what-kind-of-team-should-i-use)"
+ *   use?](https://docs.github.com/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/teams-in-an-enterprise#what-kind-of-team-should-i-use)"
  */
 export function teamsList(
   config: ClientConfig,
@@ -55,7 +52,7 @@ export function teamsList(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/teams`,
         operationId: "teamsList",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -65,19 +62,19 @@ export function teamsList(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeam);
               }),
               "Team",
             ) as Team[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -169,13 +166,13 @@ export function teamsCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkTeamFull), "TeamFull") as TeamFull,
+          response,
+          () => fromWire(checkResponse(response.data, checkTeamFull), "TeamFull") as TeamFull,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -207,18 +204,18 @@ export function teamsGetByName(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/teams/${encodePathSegment(teamSlug, "team_slug")}`,
         operationId: "teamsGetByName",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkTeamFull), "TeamFull") as TeamFull,
+          response,
+          () => fromWire(checkResponse(response.data, checkTeamFull), "TeamFull") as TeamFull,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -302,13 +299,13 @@ export function teamsUpdateInOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkTeamFull), "TeamFull") as TeamFull,
+          response,
+          () => fromWire(checkResponse(response.data, checkTeamFull), "TeamFull") as TeamFull,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -362,12 +359,10 @@ export interface TeamsListChildInOrgParams {
  * @param teamSlug - The slug of the team name.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function teamsListChildInOrg(
   config: ClientConfig,
@@ -388,19 +383,19 @@ export function teamsListChildInOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeam);
               }),
               "Team",
             ) as Team[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -431,18 +426,18 @@ export function teamsGetLegacy(
         method: "GET",
         path: `/teams/${encodePathSegment(teamId, "team_id")}`,
         operationId: "teamsGetLegacy",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkTeamFull), "TeamFull") as TeamFull,
+          response,
+          () => fromWire(checkResponse(response.data, checkTeamFull), "TeamFull") as TeamFull,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -526,13 +521,13 @@ export function teamsUpdateLegacy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkTeamFull), "TeamFull") as TeamFull,
+          response,
+          () => fromWire(checkResponse(response.data, checkTeamFull), "TeamFull") as TeamFull,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -590,12 +585,10 @@ export interface TeamsListChildLegacyParams {
  * @param teamId - The unique identifier of the team.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @deprecated This operation is deprecated and may be removed in a future
  *   release.
  */
@@ -619,19 +612,19 @@ export function teamsListChildLegacy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeam);
               }),
               "Team",
             ) as Team[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -652,12 +645,10 @@ export interface TeamsListForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function teamsListForAuthenticatedUser(
   config: ClientConfig,
@@ -670,7 +661,7 @@ export function teamsListForAuthenticatedUser(
         method: "GET",
         path: `/user/teams`,
         operationId: "teamsListForAuthenticatedUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -679,19 +670,19 @@ export function teamsListForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeamFull);
               }),
               "TeamFull",
             ) as TeamFull[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

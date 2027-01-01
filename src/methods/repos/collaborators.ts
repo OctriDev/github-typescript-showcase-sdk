@@ -61,12 +61,10 @@ export interface ReposListCollaboratorsParams {
  *   repository. If not specified, all collaborators will be returned.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListCollaborators(
   config: ClientConfig,
@@ -79,7 +77,7 @@ export function reposListCollaborators(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/collaborators`,
         operationId: "reposListCollaborators",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -90,19 +88,19 @@ export function reposListCollaborators(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCollaboratorModel);
               }),
               "Collaborator",
             ) as Collaborator[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -209,17 +207,17 @@ export function reposAddCollaborator(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryInvitation),
+              checkResponse(response.data, checkRepositoryInvitation),
               "RepositoryInvitation",
             ) as RepositoryInvitation,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -311,22 +309,22 @@ export function reposGetCollaboratorPermissionLevel(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/collaborators/${encodePathSegment(username, "username")}/permission`,
         operationId: "reposGetCollaboratorPermissionLevel",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryCollaboratorPermission),
+              checkResponse(response.data, checkRepositoryCollaboratorPermission),
               "RepositoryCollaboratorPermission",
             ) as RepositoryCollaboratorPermission,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

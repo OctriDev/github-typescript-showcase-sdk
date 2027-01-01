@@ -94,10 +94,10 @@ export function billingGetGithubBillingAiCreditUsageReportOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBillingAiCreditUsageReportOrg)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBillingAiCreditUsageReportOrg)),
+        response.data,
       ),
   );
 }
@@ -170,10 +170,12 @@ export function billingGetGithubBillingAiCreditUsageReportUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBillingAiCreditUsageReportUser)),
-        _resp.data,
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkBillingAiCreditUsageReportUser),
+        ),
+        response.data,
       ),
   );
 }

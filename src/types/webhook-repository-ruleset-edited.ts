@@ -14,12 +14,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookRepositoryRulesetEdited` API schema.
+ * repository ruleset edited event
  */
 export interface WebhookRepositoryRulesetEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -47,91 +44,37 @@ export interface WebhookRepositoryRulesetEdited {
    * A set of rules to apply when specified conditions are met.
    */
   repositoryRuleset: RepositoryRuleset;
-  /**
-   * Optional object value serialized in the `changes` wire field.
-   */
   changes?: {
-    /**
-     * Optional object value serialized in the `name` wire field.
-     */
     name?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `enforcement` wire field.
-     */
     enforcement?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `conditions` wire field.
-     */
     conditions?: {
-      /**
-       * Optional array value serialized in the `added` wire field.
-       */
       added?: RepositoryRulesetConditions[];
-      /**
-       * Optional array value serialized in the `deleted` wire field.
-       */
       deleted?: RepositoryRulesetConditions[];
-      /**
-       * Optional array value serialized in the `updated` wire field.
-       */
       updated?: {
         /**
          * Parameters for a repository ruleset ref name condition
          */
         condition?: RepositoryRulesetConditions;
-        /**
-         * Optional object value serialized in the `changes` wire field.
-         */
         changes?: {
-          /**
-           * Optional object value serialized in the `condition_type` wire field.
-           */
           conditionType?: {
-            /**
-             * Optional `string` value serialized in the `from` wire field.
-             */
             from?: string;
             [key: string]: any;
           };
-          /**
-           * Optional object value serialized in the `target` wire field.
-           */
           target?: {
-            /**
-             * Optional `string` value serialized in the `from` wire field.
-             */
             from?: string;
             [key: string]: any;
           };
-          /**
-           * Optional object value serialized in the `include` wire field.
-           */
           include?: {
-            /**
-             * Optional array value serialized in the `from` wire field.
-             */
             from?: string[];
             [key: string]: any;
           };
-          /**
-           * Optional object value serialized in the `exclude` wire field.
-           */
           exclude?: {
-            /**
-             * Optional array value serialized in the `from` wire field.
-             */
             from?: string[];
             [key: string]: any;
           };
@@ -141,57 +84,24 @@ export interface WebhookRepositoryRulesetEdited {
       }[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `rules` wire field.
-     */
     rules?: {
-      /**
-       * Optional array value serialized in the `added` wire field.
-       */
       added?: RepositoryRule[];
-      /**
-       * Optional array value serialized in the `deleted` wire field.
-       */
       deleted?: RepositoryRule[];
-      /**
-       * Optional array value serialized in the `updated` wire field.
-       */
       updated?: {
         /**
          * A repository rule.
          */
         rule?: RepositoryRule;
-        /**
-         * Optional object value serialized in the `changes` wire field.
-         */
         changes?: {
-          /**
-           * Optional object value serialized in the `configuration` wire field.
-           */
           configuration?: {
-            /**
-             * Optional `string` value serialized in the `from` wire field.
-             */
             from?: string;
             [key: string]: any;
           };
-          /**
-           * Optional object value serialized in the `rule_type` wire field.
-           */
           ruleType?: {
-            /**
-             * Optional `string` value serialized in the `from` wire field.
-             */
             from?: string;
             [key: string]: any;
           };
-          /**
-           * Optional object value serialized in the `pattern` wire field.
-           */
           pattern?: {
-            /**
-             * Optional `string` value serialized in the `from` wire field.
-             */
             from?: string;
             [key: string]: any;
           };

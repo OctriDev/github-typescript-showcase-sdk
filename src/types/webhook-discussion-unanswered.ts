@@ -12,20 +12,14 @@ import type { SimpleUser } from "./shared-simple";
 import type { WebhooksAnswer } from "./webhooks-shared";
 
 /**
- * Typed representation of the `WebhookDiscussionUnanswered` API schema.
+ * discussion unanswered event
  */
 export interface WebhookDiscussionUnanswered {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "unanswered" | (string & {});
   /**
    * A Discussion in a repository.
    */
   discussion: Discussion;
-  /**
-   * Required object value serialized in the `old_answer` wire field.
-   */
   oldAnswer: WebhooksAnswer;
   /**
    * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an

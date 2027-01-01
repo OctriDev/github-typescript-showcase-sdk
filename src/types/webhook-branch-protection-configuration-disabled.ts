@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookBranchProtectionConfigurationDisabled` API schema.
+ * branch protection configuration disabled event
  */
 export interface WebhookBranchProtectionConfigurationDisabled {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "disabled" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

@@ -10,9 +10,6 @@ import {
   requireFields,
 } from "../response-checks";
 
-/**
- * Typed representation of the `Dependency` API schema.
- */
 export interface Dependency {
   /**
    * Package-url (PURL) of dependency. See https://github.com/package-url/purl-spec for more details.
@@ -49,58 +46,47 @@ export interface Dependency {
 export type DependencyGraphDiff = {
   changeType: "added" | "removed" | (string & {});
   /**
-   *
    * @example "path/to/package-lock.json"
    */
   manifest: string;
   /**
-   *
    * @example "npm"
    */
   ecosystem: string;
   /**
-   *
    * @example "@actions/core"
    */
   name: string;
   /**
-   *
    * @example "1.0.0"
    */
   version: string;
   /**
-   *
    * @example "pkg:/npm/%40actions/core@1.1.0"
    */
   packageUrl: string | null;
   /**
-   *
    * @example "MIT"
    */
   license: string | null;
   /**
-   *
    * @example "https://github.com/github/actions"
    */
   sourceRepositoryUrl: string | null;
   vulnerabilities: {
     /**
-     *
      * @example "critical"
      */
     severity: string;
     /**
-     *
      * @example "GHSA-rf4j-j272-fj86"
      */
     advisoryGhsaId: string;
     /**
-     *
      * @example "A summary of the advisory."
      */
     advisorySummary: string;
     /**
-     *
      * @example "https://github.com/advisories/GHSA-rf4j-j272-fj86"
      */
     advisoryUrl: string;
@@ -143,9 +129,6 @@ export const checkDependencyGraphDiff: ResponseCheck = (value, path) => {
  * A schema for the SPDX JSON format returned by the Dependency Graph.
  */
 export interface DependencyGraphSpdxSbom {
-  /**
-   * Required object value serialized in the `sbom` wire field.
-   */
   sbom: {
     /**
      * The SPDX identifier for the SPDX document.
@@ -166,9 +149,6 @@ export interface DependencyGraphSpdxSbom {
      *   https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/"
      */
     comment?: string;
-    /**
-     * Required object value serialized in the `creationInfo` wire field.
-     */
     creationInfo: {
       /**
        * The date and time the SPDX document was created.
@@ -200,9 +180,6 @@ export interface DependencyGraphSpdxSbom {
      * @example "https://spdx.org/spdxdocs/protobom/15e41dd2-f961-4f4d-b8dc-f8f57ad70d57"
      */
     documentNamespace: string;
-    /**
-     * Required array value serialized in the `packages` wire field.
-     */
     packages: {
       /**
        * A unique SPDX identifier for the package.
@@ -260,9 +237,6 @@ export interface DependencyGraphSpdxSbom {
        * @example "Copyright (c) 1985 GitHub.com"
        */
       copyrightText?: string;
-      /**
-       * Optional array value serialized in the `externalRefs` wire field.
-       */
       externalRefs?: {
         /**
          * The category of reference to an external resource this reference refers to.
@@ -286,9 +260,6 @@ export interface DependencyGraphSpdxSbom {
       }[];
       [key: string]: any;
     }[];
-    /**
-     * Optional array value serialized in the `relationships` wire field.
-     */
     relationships?: {
       /**
        * The type of relationship between the two SPDX elements.
@@ -347,9 +318,6 @@ export const checkDependencyGraphSpdxSbom: ResponseCheck = (value, path) => {
   });
 };
 
-/**
- * Typed representation of the `Manifest` API schema.
- */
 export interface Manifest {
   /**
    * The name of the manifest.
@@ -357,9 +325,6 @@ export interface Manifest {
    * @example "package-lock.json"
    */
   name: string;
-  /**
-   * Optional object value serialized in the `file` wire field.
-   */
   file?: {
     /**
      * The path of the manifest file relative to the root of the Git repository.
@@ -391,9 +356,6 @@ export interface Snapshot {
    * The version of the repository snapshot submission.
    */
   version: number;
-  /**
-   * Required object value serialized in the `job` wire field.
-   */
   job: {
     /**
      * The external ID of the job.

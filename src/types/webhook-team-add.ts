@@ -9,10 +9,10 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksTeam1 } from "./webhooks-team";
+import type { WebhooksTeam1 } from "./webhooks-rule";
 
 /**
- * Typed representation of the `WebhookTeamAdd` API schema.
+ * team_add event
  */
 export interface WebhookTeamAdd {
   /**

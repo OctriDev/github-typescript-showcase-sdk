@@ -3,13 +3,7 @@
 
 import { type ResponseCheck, checkItems, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `BillingUsageReport` API schema.
- */
 export interface BillingUsageReport {
-  /**
-   * Optional array value serialized in the `usageItems` wire field.
-   */
   usageItems?: {
     /**
      * Date of the usage line item.

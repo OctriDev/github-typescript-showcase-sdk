@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookCustomPropertyUpdated` API schema.
+ * custom property updated event
  */
 export interface WebhookCustomPropertyUpdated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "updated" | (string & {});
   /**
    * Custom property defined on an organization

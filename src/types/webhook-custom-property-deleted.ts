@@ -8,16 +8,10 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookCustomPropertyDeleted` API schema.
+ * custom property deleted event
  */
 export interface WebhookCustomPropertyDeleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "deleted" | (string & {});
-  /**
-   * Required object value serialized in the `definition` wire field.
-   */
   definition: {
     /**
      * The name of the property that was deleted.

@@ -58,7 +58,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Handle an error
 
@@ -108,9 +108,9 @@ await client.codeSecurity.updateEnterpriseConfiguration({
 Write it beside the others, under the name the API has for it. `toObject()` returns the answer as it was sent, with every field.
 
 ```ts
-const result = await client.apps.checkToken({
-  clientId: "client-1",
-  accessToken: "access_token",
+const result = await client.repos.createInOrg({
+  org: "org",
+  name: "Example Name",
   new_field: "value",
 });
 console.log(result.toObject().new_field);

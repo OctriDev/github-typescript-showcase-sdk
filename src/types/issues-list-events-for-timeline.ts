@@ -17,37 +17,16 @@ import { checkSimpleUser } from "./shared-simple";
  * State Change Issue Event
  */
 export interface StateChangeIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -55,9 +34,6 @@ export interface StateChangeIssueEvent {
    * and built-in webhooks. GitHub apps are first class actors within GitHub.
    */
   performedViaGithubApp: NullableIntegration | null;
-  /**
-   * Optional `string` value serialized in the `state_reason` wire field.
-   */
   stateReason?: string | null;
   /**
    * The intent behind an agent's action on an issue, including the rationale and confidence.

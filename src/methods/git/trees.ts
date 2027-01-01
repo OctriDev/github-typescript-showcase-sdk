@@ -108,10 +108,10 @@ export function gitCreateTree(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkGitTree)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkGitTree)),
+        response.data,
       ),
   );
 }
@@ -162,10 +162,10 @@ export function gitGetTree(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkGitTree)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkGitTree)),
+        response.data,
       ),
   );
 }

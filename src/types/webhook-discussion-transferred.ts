@@ -12,16 +12,10 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDiscussionTransferred` API schema.
+ * discussion transferred event
  */
 export interface WebhookDiscussionTransferred {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "transferred" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
     /**
      * A Discussion in a repository.

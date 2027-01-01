@@ -41,22 +41,22 @@ export function orgsGetMembershipForUser(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/memberships/${encodePathSegment(username, "username")}`,
         operationId: "orgsGetMembershipForUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrgMembership),
+              checkResponse(response.data, checkOrgMembership),
               "OrgMembership",
             ) as OrgMembership,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -109,17 +109,17 @@ export function orgsSetMembershipForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrgMembership),
+              checkResponse(response.data, checkOrgMembership),
               "OrgMembership",
             ) as OrgMembership,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -154,7 +154,7 @@ export function orgsRemoveMembershipForUser(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/memberships/${encodePathSegment(username, "username")}`,
         operationId: "orgsRemoveMembershipForUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

@@ -102,13 +102,13 @@ export function gitCreateTag(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGitTag), "GitTag") as GitTag,
+          response,
+          () => fromWire(checkResponse(response.data, checkGitTag), "GitTag") as GitTag,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -165,18 +165,18 @@ export function gitGetTag(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/git/tags/${encodePathSegment(tagSha, "tag_sha")}`,
         operationId: "gitGetTag",
-        errors: { "404": "BasicError", "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGitTag), "GitTag") as GitTag,
+          response,
+          () => fromWire(checkResponse(response.data, checkGitTag), "GitTag") as GitTag,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

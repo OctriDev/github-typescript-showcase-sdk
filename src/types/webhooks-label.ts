@@ -4,20 +4,14 @@
 import type { SimpleUser } from "./shared-simple";
 
 /**
- * Typed representation of the `WebhooksLabel` API schema.
+ * Label
  */
 export interface WebhooksLabel {
   /**
    * 6-character hex code, without the leading #, identifying the color
    */
   color: string;
-  /**
-   * Required `boolean` value serialized in the `default` wire field.
-   */
   default: boolean;
-  /**
-   * Required `string` value serialized in the `description` wire field.
-   */
   description: string | null;
   /**
    * Timestamp indicating when the label was archived, or `null` if it has not been archived.
@@ -27,17 +21,11 @@ export interface WebhooksLabel {
    * The user who archived the label, or `null` if it has not been archived.
    */
   archivedBy: SimpleUser | null;
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
   /**
    * The name of the label.
    */
   name: string;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   /**
    * URL for the label

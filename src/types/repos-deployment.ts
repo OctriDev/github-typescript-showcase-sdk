@@ -3,9 +3,9 @@
 
 import type { CustomDeploymentRuleApp } from "./repos-shared";
 
-import type { NullableIntegration } from "./shared-nullable-shared";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableIntegration } from "./shared-nullable-shared";
 
 import { type ResponseCheck, checkField, nullWhenMissing, requireFields } from "../response-checks";
 
@@ -13,7 +13,7 @@ import { checkCustomDeploymentRuleApp } from "./repos-shared";
 
 import { checkNullableIntegration } from "./shared-nullable-shared";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 /**
  * Details of a deployment branch or tag policy.
@@ -26,8 +26,6 @@ export interface DeploymentBranchPolicy {
    */
   id?: number;
   /**
-   * Optional `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDE2OkdhdGVCcmFuY2hQb2xpY3kzNjE0NzE="
    */
   nodeId?: string;
@@ -47,7 +45,7 @@ export interface DeploymentBranchPolicy {
 }
 
 /**
- * Typed representation of the `DeploymentBranchPolicyNamePattern` API schema.
+ * Deployment branch policy name pattern
  */
 export interface DeploymentBranchPolicyNamePattern {
   /**
@@ -63,7 +61,7 @@ export interface DeploymentBranchPolicyNamePattern {
 }
 
 /**
- * Typed representation of the `DeploymentBranchPolicyNamePatternWithType` API schema.
+ * Deployment branch and tag policy name pattern
  */
 export interface DeploymentBranchPolicyNamePatternWithType {
   /**
@@ -148,20 +146,14 @@ export const checkDeploymentProtectionRule: ResponseCheck = (value, path) => {
  */
 export interface DeploymentStatus {
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/example/deployments/42/statuses/1"
    */
   url: string;
   /**
-   * Required `int64`-formatted value serialized in the `id` wire field.
-   *
    * @example 1
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDE2OkRlcGxveW1lbnRTdGF0dXMx"
    */
   nodeId: string;
@@ -202,26 +194,18 @@ export interface DeploymentStatus {
    */
   targetUrl: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2012-07-20T01:19:13Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2012-07-20T01:19:13Z"
    */
   updatedAt: string;
   /**
-   * Required `uri`-formatted value serialized in the `deployment_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/example/deployments/42"
    */
   deploymentUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `repository_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/example"
    */
   repositoryUrl: string;

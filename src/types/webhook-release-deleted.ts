@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksRelease } from "./webhooks-previous-marketplace-purchase";
+import type { WebhooksRelease } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookReleaseDeleted` API schema.
+ * release deleted event
  */
 export interface WebhookReleaseDeleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "deleted" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

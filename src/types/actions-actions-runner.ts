@@ -7,9 +7,6 @@ import { type ResponseCheck, checkField, checkItems, requireFields } from "../re
 
 import { checkRunner, checkRunnerLabel } from "./actions-runner";
 
-/**
- * Typed representation of the `ActionsRunnerJitconfig` API schema.
- */
 export interface ActionsRunnerJitconfig {
   /**
    * A self hosted runner
@@ -28,17 +25,8 @@ export const checkActionsRunnerJitconfig: ResponseCheck = (value, path) => {
   checkField(value, path, "runner", checkRunner);
 };
 
-/**
- * Typed representation of the `ActionsRunnerLabels` API schema.
- */
 export interface ActionsRunnerLabels {
-  /**
-   * Required `integer` value serialized in the `total_count` wire field.
-   */
   totalCount: number;
-  /**
-   * Required array value serialized in the `labels` wire field.
-   */
   labels: RunnerLabel[];
   [key: string]: any;
 }
@@ -49,17 +37,8 @@ export const checkActionsRunnerLabels: ResponseCheck = (value, path) => {
   checkItems(value, path, "labels", checkRunnerLabel);
 };
 
-/**
- * Typed representation of the `ActionsRunnerLabelsReadonly` API schema.
- */
 export interface ActionsRunnerLabelsReadonly {
-  /**
-   * Required `integer` value serialized in the `total_count` wire field.
-   */
   totalCount: number;
-  /**
-   * Required array value serialized in the `labels` wire field.
-   */
   labels: RunnerLabel[];
   [key: string]: any;
 }

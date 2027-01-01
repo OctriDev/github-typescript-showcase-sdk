@@ -43,22 +43,22 @@ export function rateLimitGet(
         method: "GET",
         path: `/rate_limit`,
         operationId: "rateLimitGet",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRateLimitOverview),
+              checkResponse(response.data, checkRateLimitOverview),
               "RateLimitOverview",
             ) as RateLimitOverview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

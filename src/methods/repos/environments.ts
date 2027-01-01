@@ -44,12 +44,10 @@ export interface ReposGetAllEnvironmentsParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposGetAllEnvironments(
   config: ClientConfig,
@@ -88,12 +86,12 @@ export function reposGetAllEnvironments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkItems(value, path, "environments", checkEnvironment);
             }),
             "reposGetAllEnvironments response",
@@ -145,13 +143,14 @@ export function reposGetEnvironment(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkEnvironment), "Environment") as Environment,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkEnvironment), "Environment") as Environment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -229,7 +228,7 @@ export function reposCreateOrUpdateEnvironment(
         method: "PUT",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/environments/${encodePathSegment(environmentName, "environment_name")}`,
         operationId: "reposCreateOrUpdateEnvironment",
-        errors: { "422": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -243,13 +242,14 @@ export function reposCreateOrUpdateEnvironment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkEnvironment), "Environment") as Environment,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkEnvironment), "Environment") as Environment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -310,12 +310,10 @@ export interface ReposListDeploymentBranchPoliciesParams {
  *   encoded. For example, any slashes in the name must be replaced with `%2F`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListDeploymentBranchPolicies(
   config: ClientConfig,
@@ -357,12 +355,12 @@ export function reposListDeploymentBranchPolicies(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "branch_policies"]);
             }),
             "reposListDeploymentBranchPolicies response",
@@ -433,13 +431,13 @@ export function reposCreateDeploymentBranchPolicy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "DeploymentBranchPolicy") as DeploymentBranchPolicy,
+          response,
+          () => fromWire(response.data, "DeploymentBranchPolicy") as DeploymentBranchPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -482,13 +480,13 @@ export function reposGetDeploymentBranchPolicy(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "DeploymentBranchPolicy") as DeploymentBranchPolicy,
+          response,
+          () => fromWire(response.data, "DeploymentBranchPolicy") as DeploymentBranchPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -546,13 +544,13 @@ export function reposUpdateDeploymentBranchPolicy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "DeploymentBranchPolicy") as DeploymentBranchPolicy,
+          response,
+          () => fromWire(response.data, "DeploymentBranchPolicy") as DeploymentBranchPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -656,12 +654,12 @@ export function reposGetAllDeploymentProtectionRules(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkItems(
                 value,
                 path,
@@ -738,17 +736,17 @@ export function reposCreateDeploymentProtectionRule(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDeploymentProtectionRule),
+              checkResponse(response.data, checkDeploymentProtectionRule),
               "DeploymentProtectionRule",
             ) as DeploymentProtectionRule,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

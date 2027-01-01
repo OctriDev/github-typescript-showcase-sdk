@@ -39,17 +39,17 @@ export function actionsDeleteHostedRunnerForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsHostedRunner),
+              checkResponse(response.data, checkActionsHostedRunner),
               "ActionsHostedRunner",
             ) as ActionsHostedRunner,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

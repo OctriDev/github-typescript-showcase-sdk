@@ -34,12 +34,10 @@ export interface ActionsGetActionsCacheListParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param ref - The full Git reference for narrowing down the cache. The `ref`
  *   for a branch should be formatted as `refs/heads/<branch name>`. To reference a
  *   pull request use `refs/pull/<number>/merge`.
@@ -72,17 +70,17 @@ export function actionsGetActionsCacheList(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsCacheList),
+              checkResponse(response.data, checkActionsCacheList),
               "ActionsCacheList",
             ) as ActionsCacheList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -128,17 +126,17 @@ export function actionsDeleteActionsCacheByKey(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsCacheList),
+              checkResponse(response.data, checkActionsCacheList),
               "ActionsCacheList",
             ) as ActionsCacheList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -56,12 +56,12 @@ export function appsCreateFromManifest(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkIntegration(value, path);
               requireFields(value, path, ["client_id", "client_secret", "pem"]);
               nullWhenMissing(value, ["webhook_secret"]);

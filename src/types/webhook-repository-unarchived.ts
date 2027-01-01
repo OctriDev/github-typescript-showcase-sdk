@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookRepositoryUnarchived` API schema.
+ * repository unarchived event
  */
 export interface WebhookRepositoryUnarchived {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "unarchived" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

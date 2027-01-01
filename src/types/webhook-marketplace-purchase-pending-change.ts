@@ -12,16 +12,10 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksMarketplacePurchase } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookMarketplacePurchasePendingChange` API schema.
+ * marketplace_purchase pending_change event
  */
 export interface WebhookMarketplacePurchasePendingChange {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "pending_change" | (string & {});
-  /**
-   * Required `string` value serialized in the `effective_date` wire field.
-   */
   effectiveDate: string;
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -36,7 +30,7 @@ export interface WebhookMarketplacePurchasePendingChange {
    */
   installation?: SimpleInstallation;
   /**
-   * Required object value serialized in the `marketplace_purchase` wire field.
+   * Marketplace Purchase
    */
   marketplacePurchase: WebhooksMarketplacePurchase;
   /**
@@ -45,96 +39,33 @@ export interface WebhookMarketplacePurchasePendingChange {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Optional object value serialized in the `previous_marketplace_purchase` wire field.
+   * Marketplace Purchase
    */
   previousMarketplacePurchase?: {
-    /**
-     * Required object value serialized in the `account` wire field.
-     */
     account: {
-      /**
-       * Required `integer` value serialized in the `id` wire field.
-       */
       id: number;
-      /**
-       * Required `string` value serialized in the `login` wire field.
-       */
       login: string;
-      /**
-       * Required `string` value serialized in the `node_id` wire field.
-       */
       nodeId: string;
-      /**
-       * Required `string` value serialized in the `organization_billing_email` wire field.
-       */
       organizationBillingEmail: string | null;
-      /**
-       * Required `string` value serialized in the `type` wire field.
-       */
       type: string;
       [key: string]: any;
     };
-    /**
-     * Required `string` value serialized in the `billing_cycle` wire field.
-     */
     billingCycle: string;
-    /**
-     * Required `string` value serialized in the `free_trial_ends_on` wire field.
-     */
     freeTrialEndsOn: string | null;
-    /**
-     * Optional `string` value serialized in the `next_billing_date` wire field.
-     */
     nextBillingDate?: string | null;
-    /**
-     * Required `boolean` value serialized in the `on_free_trial` wire field.
-     */
     onFreeTrial: boolean;
-    /**
-     * Required object value serialized in the `plan` wire field.
-     */
     plan: {
-      /**
-       * Required array value serialized in the `bullets` wire field.
-       */
       bullets: string[];
-      /**
-       * Required `string` value serialized in the `description` wire field.
-       */
       description: string;
-      /**
-       * Required `boolean` value serialized in the `has_free_trial` wire field.
-       */
       hasFreeTrial: boolean;
-      /**
-       * Required `integer` value serialized in the `id` wire field.
-       */
       id: number;
-      /**
-       * Required `integer` value serialized in the `monthly_price_in_cents` wire field.
-       */
       monthlyPriceInCents: number;
-      /**
-       * Required `string` value serialized in the `name` wire field.
-       */
       name: string;
-      /**
-       * Required enumerated value serialized in the `price_model` wire field.
-       */
       priceModel: "FREE" | "FLAT_RATE" | "PER_UNIT" | (string & {});
-      /**
-       * Required `string` value serialized in the `unit_name` wire field.
-       */
       unitName: string | null;
-      /**
-       * Required `integer` value serialized in the `yearly_price_in_cents` wire field.
-       */
       yearlyPriceInCents: number;
       [key: string]: any;
     };
-    /**
-     * Required `integer` value serialized in the `unit_count` wire field.
-     */
     unitCount: number;
     [key: string]: any;
   };

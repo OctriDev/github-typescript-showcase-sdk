@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksRule } from "./webhooks-release1";
+import type { WebhooksRule } from "./webhooks-rule";
 
 /**
- * Typed representation of the `WebhookBranchProtectionRuleDeleted` API schema.
+ * branch protection rule deleted event
  */
 export interface WebhookBranchProtectionRuleDeleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "deleted" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

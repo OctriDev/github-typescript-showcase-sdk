@@ -42,7 +42,7 @@ export function markdownRender(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -80,7 +80,7 @@ export function markdownRenderRaw(
         contentType: contentType ?? "text/plain",
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

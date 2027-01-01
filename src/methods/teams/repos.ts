@@ -34,12 +34,10 @@ export interface TeamsListReposInOrgParams {
  * @param teamSlug - The slug of the team name.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function teamsListReposInOrg(
   config: ClientConfig,
@@ -60,19 +58,19 @@ export function teamsListReposInOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMinimalRepository);
               }),
               "MinimalRepository",
             ) as MinimalRepository[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -122,17 +120,17 @@ export function teamsCheckPermissionsForRepoInOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkTeamRepository),
+              checkResponse(response.data, checkTeamRepository),
               "TeamRepository",
             ) as TeamRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -266,12 +264,10 @@ export interface TeamsListReposLegacyParams {
  * @param teamId - The unique identifier of the team.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @deprecated This operation is deprecated and may be removed in a future
  *   release.
  */
@@ -286,7 +282,7 @@ export function teamsListReposLegacy(
         method: "GET",
         path: `/teams/${encodePathSegment(teamId, "team_id")}/repos`,
         operationId: "teamsListReposLegacy",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -295,19 +291,19 @@ export function teamsListReposLegacy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMinimalRepository);
               }),
               "MinimalRepository",
             ) as MinimalRepository[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -352,17 +348,17 @@ export function teamsCheckPermissionsForRepoLegacy(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkTeamRepository),
+              checkResponse(response.data, checkTeamRepository),
               "TeamRepository",
             ) as TeamRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

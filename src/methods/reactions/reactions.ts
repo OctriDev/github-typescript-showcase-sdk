@@ -50,12 +50,10 @@ export interface ReactionsListForCommitCommentParams {
  *   this parameter to list all reactions to a commit comment.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reactionsListForCommitComment(
   config: ClientConfig,
@@ -68,7 +66,7 @@ export function reactionsListForCommitComment(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/comments/${encodePathSegment(commentId, "comment_id")}/reactions`,
         operationId: "reactionsListForCommitComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -78,19 +76,19 @@ export function reactionsListForCommitComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkReaction);
               }),
               "Reaction",
             ) as Reaction[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -139,7 +137,7 @@ export function reactionsCreateForCommitComment(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/comments/${encodePathSegment(commentId, "comment_id")}/reactions`,
         operationId: "reactionsCreateForCommitComment",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -148,13 +146,13 @@ export function reactionsCreateForCommitComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkReaction), "Reaction") as Reaction,
+          response,
+          () => fromWire(checkResponse(response.data, checkReaction), "Reaction") as Reaction,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -233,12 +231,10 @@ export interface ReactionsListForIssueCommentParams {
  *   this parameter to list all reactions to an issue comment.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reactionsListForIssueComment(
   config: ClientConfig,
@@ -251,7 +247,7 @@ export function reactionsListForIssueComment(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/comments/${encodePathSegment(commentId, "comment_id")}/reactions`,
         operationId: "reactionsListForIssueComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -261,19 +257,19 @@ export function reactionsListForIssueComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkReaction);
               }),
               "Reaction",
             ) as Reaction[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -322,7 +318,7 @@ export function reactionsCreateForIssueComment(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/comments/${encodePathSegment(commentId, "comment_id")}/reactions`,
         operationId: "reactionsCreateForIssueComment",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -331,13 +327,13 @@ export function reactionsCreateForIssueComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkReaction), "Reaction") as Reaction,
+          response,
+          () => fromWire(checkResponse(response.data, checkReaction), "Reaction") as Reaction,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -420,12 +416,10 @@ export interface ReactionsListForIssueParams {
  *   this parameter to list all reactions to an issue.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reactionsListForIssue(
   config: ClientConfig,
@@ -438,7 +432,7 @@ export function reactionsListForIssue(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/${encodePathSegment(issueNumber, "issue_number")}/reactions`,
         operationId: "reactionsListForIssue",
-        errors: { "404": "BasicError", "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -448,19 +442,19 @@ export function reactionsListForIssue(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkReaction);
               }),
               "Reaction",
             ) as Reaction[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -508,7 +502,7 @@ export function reactionsCreateForIssue(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/${encodePathSegment(issueNumber, "issue_number")}/reactions`,
         operationId: "reactionsCreateForIssue",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -517,13 +511,13 @@ export function reactionsCreateForIssue(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkReaction), "Reaction") as Reaction,
+          response,
+          () => fromWire(checkResponse(response.data, checkReaction), "Reaction") as Reaction,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -602,12 +596,10 @@ export interface ReactionsListForPullRequestReviewCommentParams {
  *   this parameter to list all reactions to a pull request review comment.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reactionsListForPullRequestReviewComment(
   config: ClientConfig,
@@ -627,7 +619,7 @@ export function reactionsListForPullRequestReviewComment(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/pulls/comments/${encodePathSegment(commentId, "comment_id")}/reactions`,
         operationId: "reactionsListForPullRequestReviewComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -637,19 +629,19 @@ export function reactionsListForPullRequestReviewComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkReaction);
               }),
               "Reaction",
             ) as Reaction[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -705,7 +697,7 @@ export function reactionsCreateForPullRequestReviewComment(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/pulls/comments/${encodePathSegment(commentId, "comment_id")}/reactions`,
         operationId: "reactionsCreateForPullRequestReviewComment",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -714,13 +706,13 @@ export function reactionsCreateForPullRequestReviewComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkReaction), "Reaction") as Reaction,
+          response,
+          () => fromWire(checkResponse(response.data, checkReaction), "Reaction") as Reaction,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -791,12 +783,10 @@ export interface ReactionsListForReleaseParams {
  *   this parameter to list all reactions to a release.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reactionsListForRelease(
   config: ClientConfig,
@@ -809,7 +799,7 @@ export function reactionsListForRelease(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases/${encodePathSegment(releaseId, "release_id")}/reactions`,
         operationId: "reactionsListForRelease",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -819,19 +809,73 @@ export function reactionsListForRelease(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkReaction);
               }),
               "Reaction",
             ) as Reaction[],
         ),
-        _resp.data,
+        response.data,
+      ),
+  );
+}
+
+export type ReactionsCreateForReleaseError = ValidationError;
+
+export interface ReactionsCreateForReleaseParams {
+  owner: string;
+  repo: string;
+  releaseId: number;
+  content: "+1" | "laugh" | "heart" | "hooray" | "rocket" | "eyes" | (string & {});
+  [key: string]: any;
+}
+
+/**
+ * Create a reaction to a [release](https://docs.github.com/rest/releases/releases#get-a-release). A
+ * response with a `Status: 200 OK` means that you already added the reaction type to this release.
+ *
+ * @param owner - The account owner of the repository. The name is not case
+ *   sensitive.
+ * @param repo - The name of the repository without the `.git` extension. The
+ *   name is not case sensitive.
+ * @param releaseId - The unique identifier of the release.
+ * @param content - The [reaction
+ *   type](https://docs.github.com/rest/reactions/reactions#about-reactions) to add
+ *   to the release.
+ */
+export function reactionsCreateForRelease(
+  config: ClientConfig,
+  { owner, repo, releaseId, content, ..._bodyExtras }: ReactionsCreateForReleaseParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<SdkResource<Reaction>> {
+  return sdkPromise(
+    () =>
+      sdkRequest<Reaction>({
+        method: "POST",
+        path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/releases/${encodePathSegment(releaseId, "release_id")}/reactions`,
+        operationId: "reactionsCreateForRelease",
+        errors: "ValidationError",
+        responseDecoder: "json",
+        ...requestOptions,
+        body: {
+          ..._bodyExtras,
+          content,
+        },
+        config,
+      }),
+    (response) =>
+      sdkResource(
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkReaction), "Reaction") as Reaction,
+        ),
+        response.data,
       ),
   );
 }

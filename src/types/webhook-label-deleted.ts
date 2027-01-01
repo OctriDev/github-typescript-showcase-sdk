@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksLabel } from "./webhooks-label";
 
 /**
- * Typed representation of the `WebhookLabelDeleted` API schema.
+ * label deleted event
  */
 export interface WebhookLabelDeleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "deleted" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -32,7 +29,7 @@ export interface WebhookLabelDeleted {
    */
   installation?: SimpleInstallation;
   /**
-   * Required object value serialized in the `label` wire field.
+   * Label
    */
   label: WebhooksLabel;
   /**

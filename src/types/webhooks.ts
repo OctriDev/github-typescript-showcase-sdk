@@ -2,10 +2,5 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./webhooks-shared";
-export * from "./webhooks-comment";
-export * from "./webhooks-issue2";
 export * from "./webhooks-marketplace-purchase";
-export * from "./webhooks-previous-marketplace-purchase";
-export * from "./webhooks-release1";
-export * from "./webhooks-security-advisory";
-export * from "./webhooks-team";
+export * from "./webhooks-rule";

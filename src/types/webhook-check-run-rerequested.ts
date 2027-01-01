@@ -14,12 +14,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookCheckRunRerequested` API schema.
+ * Check Run Re-Requested Event
  */
 export interface WebhookCheckRunRerequested {
-  /**
-   * Optional enumerated value serialized in the `action` wire field.
-   */
   action?: "rerequested" | (string & {});
   /**
    * A check performed on the code of a given code change

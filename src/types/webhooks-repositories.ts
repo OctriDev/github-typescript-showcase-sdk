@@ -2,9 +2,6 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export type WebhooksRepositories = {
-  /**
-   * Required `string` value serialized in the `full_name` wire field.
-   */
   fullName: string;
   /**
    * Unique identifier of the repository
@@ -14,9 +11,6 @@ export type WebhooksRepositories = {
    * The name of the repository.
    */
   name: string;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   /**
    * Whether the repository is private or public.
@@ -26,9 +20,6 @@ export type WebhooksRepositories = {
 }[];
 
 export type WebhooksRepositoriesAdded = {
-  /**
-   * Required `string` value serialized in the `full_name` wire field.
-   */
   fullName: string;
   /**
    * Unique identifier of the repository
@@ -38,9 +29,6 @@ export type WebhooksRepositoriesAdded = {
    * The name of the repository.
    */
   name: string;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   /**
    * Whether the repository is private or public.
