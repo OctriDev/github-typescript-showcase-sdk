@@ -50,10 +50,10 @@ export function reposCodeownersErrors(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkCodeownersErrors)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkCodeownersErrors)),
+        response.data,
       ),
   );
 }

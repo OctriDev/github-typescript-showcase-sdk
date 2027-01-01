@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookPersonalAccessTokenRequestDenied` API schema.
+ * personal_access_token_request denied event
  */
 export interface WebhookPersonalAccessTokenRequestDenied {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "denied" | (string & {});
   /**
    * Details of a Personal Access Token Request.

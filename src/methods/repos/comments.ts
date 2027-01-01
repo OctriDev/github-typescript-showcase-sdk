@@ -42,12 +42,10 @@ export interface ReposListCommitCommentsForRepoParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListCommitCommentsForRepo(
   config: ClientConfig,
@@ -68,19 +66,19 @@ export function reposListCommitCommentsForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCommitComment);
               }),
               "CommitComment",
             ) as CommitComment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -123,22 +121,22 @@ export function reposGetCommitComment(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/comments/${encodePathSegment(commentId, "comment_id")}`,
         operationId: "reposGetCommitComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCommitComment),
+              checkResponse(response.data, checkCommitComment),
               "CommitComment",
             ) as CommitComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -184,7 +182,7 @@ export function reposUpdateCommitComment(
         method: "PATCH",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/comments/${encodePathSegment(commentId, "comment_id")}`,
         operationId: "reposUpdateCommitComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -193,17 +191,17 @@ export function reposUpdateCommitComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCommitComment),
+              checkResponse(response.data, checkCommitComment),
               "CommitComment",
             ) as CommitComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -236,7 +234,7 @@ export function reposDeleteCommitComment(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/comments/${encodePathSegment(commentId, "comment_id")}`,
         operationId: "reposDeleteCommitComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

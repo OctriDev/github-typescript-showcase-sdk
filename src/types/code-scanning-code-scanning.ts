@@ -23,7 +23,7 @@ import type {
   AlertUrl,
 } from "./shared-alert";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import type { SimpleRepository, SimpleUser } from "./shared-simple";
 
@@ -35,7 +35,7 @@ import {
   requireFields,
 } from "../response-checks";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 import { checkSimpleRepository, checkSimpleUser } from "./shared-simple";
 
@@ -102,9 +102,6 @@ export const checkCodeScanningCodeqlDatabase: ResponseCheck = (value, path) => {
   checkField(value, path, "uploader", checkSimpleUser);
 };
 
-/**
- * Typed representation of the `CodeScanningOrganizationAlertItems` API schema.
- */
 export interface CodeScanningOrganizationAlertItems {
   /**
    * The security alert number.
@@ -154,17 +151,8 @@ export interface CodeScanningOrganizationAlertItems {
    * The dismissal comment associated with the dismissal of the alert.
    */
   dismissedComment?: CodeScanningAlertDismissedComment | null;
-  /**
-   * Required object value serialized in the `rule` wire field.
-   */
   rule: CodeScanningAlertRuleSummary;
-  /**
-   * Required object value serialized in the `tool` wire field.
-   */
   tool: CodeScanningAnalysisTool;
-  /**
-   * Required object value serialized in the `most_recent_instance` wire field.
-   */
   mostRecentInstance: CodeScanningAlertInstance;
   /**
    * A GitHub repository.
@@ -174,9 +162,6 @@ export interface CodeScanningOrganizationAlertItems {
    * A GitHub user.
    */
   dismissalApprovedBy?: NullableSimpleUser | null;
-  /**
-   * Optional array value serialized in the `assignees` wire field.
-   */
   assignees?: SimpleUser[];
   [key: string]: any;
 }

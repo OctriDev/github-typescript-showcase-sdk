@@ -26,12 +26,10 @@ export interface AppsListReposAccessibleToInstallationParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function appsListReposAccessibleToInstallation(
   config: ClientConfig,
@@ -47,8 +45,6 @@ export function appsListReposAccessibleToInstallation(
      */
     id: number;
     /**
-     * Required `string` value serialized in the `node_id` wire field.
-     *
      * @example "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
      */
     nodeId: string;
@@ -59,8 +55,6 @@ export function appsListReposAccessibleToInstallation(
      */
     name: string;
     /**
-     * Required `string` value serialized in the `full_name` wire field.
-     *
      * @example "octocat/Hello-World"
      */
     fullName: string;
@@ -68,33 +62,12 @@ export function appsListReposAccessibleToInstallation(
      * License Simple
      */
     license: NullableLicenseSimple | null;
-    /**
-     * Required `integer` value serialized in the `forks` wire field.
-     */
     forks: number;
-    /**
-     * Optional object value serialized in the `permissions` wire field.
-     */
     permissions?: {
-      /**
-       * Required `boolean` value serialized in the `admin` wire field.
-       */
       admin: boolean;
-      /**
-       * Required `boolean` value serialized in the `pull` wire field.
-       */
       pull: boolean;
-      /**
-       * Optional `boolean` value serialized in the `triage` wire field.
-       */
       triage?: boolean;
-      /**
-       * Required `boolean` value serialized in the `push` wire field.
-       */
       push: boolean;
-      /**
-       * Optional `boolean` value serialized in the `maintain` wire field.
-       */
       maintain?: boolean;
       [key: string]: any;
     };
@@ -107,298 +80,196 @@ export function appsListReposAccessibleToInstallation(
      */
     private: boolean;
     /**
-     * Required `uri`-formatted value serialized in the `html_url` wire field.
-     *
      * @example "https://github.com/octocat/Hello-World"
      */
     htmlUrl: string;
     /**
-     * Required `string` value serialized in the `description` wire field.
-     *
      * @example "This your first repo!"
      */
     description: string | null;
-    /**
-     * Required `boolean` value serialized in the `fork` wire field.
-     */
     fork: boolean;
     /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     *
      * @example "https://api.github.com/repos/octocat/Hello-World"
      */
     url: string;
     /**
-     * Required `string` value serialized in the `archive_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/{archive_format}{/ref}"
      */
     archiveUrl: string;
     /**
-     * Required `string` value serialized in the `assignees_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/assignees{/user}"
      */
     assigneesUrl: string;
     /**
-     * Required `string` value serialized in the `blobs_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/git/blobs{/sha}"
      */
     blobsUrl: string;
     /**
-     * Required `string` value serialized in the `branches_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/branches{/branch}"
      */
     branchesUrl: string;
     /**
-     * Required `string` value serialized in the `collaborators_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/collaborators{/collaborator}"
      */
     collaboratorsUrl: string;
     /**
-     * Required `string` value serialized in the `comments_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/comments{/number}"
      */
     commentsUrl: string;
     /**
-     * Required `string` value serialized in the `commits_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/commits{/sha}"
      */
     commitsUrl: string;
     /**
-     * Required `string` value serialized in the `compare_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/compare/{base}...{head}"
      */
     compareUrl: string;
     /**
-     * Required `string` value serialized in the `contents_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/contents/{+path}"
      */
     contentsUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `contributors_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/contributors"
      */
     contributorsUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `deployments_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/deployments"
      */
     deploymentsUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `downloads_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/downloads"
      */
     downloadsUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `events_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/events"
      */
     eventsUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `forks_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/forks"
      */
     forksUrl: string;
     /**
-     * Required `string` value serialized in the `git_commits_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/git/commits{/sha}"
      */
     gitCommitsUrl: string;
     /**
-     * Required `string` value serialized in the `git_refs_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/git/refs{/sha}"
      */
     gitRefsUrl: string;
     /**
-     * Required `string` value serialized in the `git_tags_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/git/tags{/sha}"
      */
     gitTagsUrl: string;
     /**
-     * Required `string` value serialized in the `git_url` wire field.
-     *
      * @example "git:github.com/octocat/Hello-World.git"
      */
     gitUrl: string;
     /**
-     * Required `string` value serialized in the `issue_comment_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/issues/comments{/number}"
      */
     issueCommentUrl: string;
     /**
-     * Required `string` value serialized in the `issue_events_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/issues/events{/number}"
      */
     issueEventsUrl: string;
     /**
-     * Required `string` value serialized in the `issues_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/issues{/number}"
      */
     issuesUrl: string;
     /**
-     * Required `string` value serialized in the `keys_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/keys{/key_id}"
      */
     keysUrl: string;
     /**
-     * Required `string` value serialized in the `labels_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/labels{/name}"
      */
     labelsUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `languages_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/languages"
      */
     languagesUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `merges_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/merges"
      */
     mergesUrl: string;
     /**
-     * Required `string` value serialized in the `milestones_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/milestones{/number}"
      */
     milestonesUrl: string;
     /**
-     * Required `string` value serialized in the `notifications_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}"
      */
     notificationsUrl: string;
     /**
-     * Required `string` value serialized in the `pulls_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/pulls{/number}"
      */
     pullsUrl: string;
     /**
-     * Required `string` value serialized in the `releases_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/releases{/id}"
      */
     releasesUrl: string;
     /**
-     * Required `string` value serialized in the `ssh_url` wire field.
-     *
      * @example "git@github.com:octocat/Hello-World.git"
      */
     sshUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `stargazers_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/stargazers"
      */
     stargazersUrl: string;
     /**
-     * Required `string` value serialized in the `statuses_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/statuses/{sha}"
      */
     statusesUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `subscribers_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/subscribers"
      */
     subscribersUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `subscription_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/subscription"
      */
     subscriptionUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `tags_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/tags"
      */
     tagsUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `teams_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/teams"
      */
     teamsUrl: string;
     /**
-     * Required `string` value serialized in the `trees_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/git/trees{/sha}"
      */
     treesUrl: string;
     /**
-     * Required `string` value serialized in the `clone_url` wire field.
-     *
      * @example "https://github.com/octocat/Hello-World.git"
      */
     cloneUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `mirror_url` wire field.
-     *
      * @example "git:git.example.com/octocat/Hello-World"
      */
     mirrorUrl: string | null;
     /**
-     * Required `uri`-formatted value serialized in the `hooks_url` wire field.
-     *
      * @example "http://api.github.com/repos/octocat/Hello-World/hooks"
      */
     hooksUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `svn_url` wire field.
-     *
      * @example "https://svn.github.com/octocat/Hello-World"
      */
     svnUrl: string;
     /**
-     * Required `uri`-formatted value serialized in the `homepage` wire field.
-     *
      * @example "https://github.com"
      */
     homepage: string | null;
-    /**
-     * Required `string` value serialized in the `language` wire field.
-     */
     language: string | null;
     /**
-     * Required `integer` value serialized in the `forks_count` wire field.
-     *
      * @example 9
      */
     forksCount: number;
     /**
-     * Required `integer` value serialized in the `stargazers_count` wire field.
-     *
      * @example 80
      */
     stargazersCount: number;
     /**
-     * Required `integer` value serialized in the `watchers_count` wire field.
-     *
      * @example 80
      */
     watchersCount: number;
@@ -414,9 +285,6 @@ export function appsListReposAccessibleToInstallation(
      * @example "master"
      */
     defaultBranch: string;
-    /**
-     * Required `integer` value serialized in the `open_issues_count` wire field.
-     */
     openIssuesCount: number;
     /**
      * Whether this repository acts as a template that can be used to generate new repositories.
@@ -424,9 +292,6 @@ export function appsListReposAccessibleToInstallation(
      * @example true
      */
     isTemplate?: boolean;
-    /**
-     * Optional array value serialized in the `topics` wire field.
-     */
     topics?: string[];
     /**
      * Whether issues are enabled.
@@ -446,9 +311,6 @@ export function appsListReposAccessibleToInstallation(
      * @example true
      */
     hasWiki: boolean;
-    /**
-     * Required `boolean` value serialized in the `has_pages` wire field.
-     */
     hasPages: boolean;
     /**
      * Whether downloads are enabled.
@@ -487,20 +349,14 @@ export function appsListReposAccessibleToInstallation(
      */
     visibility?: string;
     /**
-     * Required `date-time`-formatted value serialized in the `pushed_at` wire field.
-     *
      * @example "2011-01-26T19:06:43Z"
      */
     pushedAt: string | null;
     /**
-     * Required `date-time`-formatted value serialized in the `created_at` wire field.
-     *
      * @example "2011-01-26T19:01:12Z"
      */
     createdAt: string | null;
     /**
-     * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-     *
      * @example "2011-01-26T19:14:43Z"
      */
     updatedAt: string | null;
@@ -510,9 +366,6 @@ export function appsListReposAccessibleToInstallation(
      * @example true
      */
     allowRebaseMerge?: boolean;
-    /**
-     * Optional `string` value serialized in the `temp_clone_token` wire field.
-     */
     tempCloneToken?: string;
     /**
      * Whether to allow squash merges for pull requests.
@@ -580,21 +433,10 @@ export function appsListReposAccessibleToInstallation(
      * Whether to require contributors to sign off on web-based commits
      */
     webCommitSignoffRequired?: boolean;
-    /**
-     * Required `integer` value serialized in the `open_issues` wire field.
-     */
     openIssues: number;
-    /**
-     * Required `integer` value serialized in the `watchers` wire field.
-     */
     watchers: number;
-    /**
-     * Optional `string` value serialized in the `master_branch` wire field.
-     */
     masterBranch?: string;
     /**
-     * Optional `string` value serialized in the `starred_at` wire field.
-     *
      * @example "\"2020-07-09T00:17:42Z\""
      */
     starredAt?: string;
@@ -606,13 +448,7 @@ export function appsListReposAccessibleToInstallation(
      * The status of the code search index for this repository
      */
     codeSearchIndexStatus?: {
-      /**
-       * Optional `boolean` value serialized in the `lexical_search_ok` wire field.
-       */
       lexicalSearchOk?: boolean;
-      /**
-       * Optional `string` value serialized in the `lexical_commit_sha` wire field.
-       */
       lexicalCommitSha?: string;
       [key: string]: any;
     };
@@ -625,7 +461,6 @@ export function appsListReposAccessibleToInstallation(
     [key: string]: any;
   }[];
   /**
-   *
    * @example "selected"
    */
   repositorySelection?: string;
@@ -643,8 +478,6 @@ export function appsListReposAccessibleToInstallation(
            */
           id: number;
           /**
-           * Required `string` value serialized in the `node_id` wire field.
-           *
            * @example "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
            */
           nodeId: string;
@@ -655,8 +488,6 @@ export function appsListReposAccessibleToInstallation(
            */
           name: string;
           /**
-           * Required `string` value serialized in the `full_name` wire field.
-           *
            * @example "octocat/Hello-World"
            */
           fullName: string;
@@ -664,33 +495,12 @@ export function appsListReposAccessibleToInstallation(
            * License Simple
            */
           license: NullableLicenseSimple | null;
-          /**
-           * Required `integer` value serialized in the `forks` wire field.
-           */
           forks: number;
-          /**
-           * Optional object value serialized in the `permissions` wire field.
-           */
           permissions?: {
-            /**
-             * Required `boolean` value serialized in the `admin` wire field.
-             */
             admin: boolean;
-            /**
-             * Required `boolean` value serialized in the `pull` wire field.
-             */
             pull: boolean;
-            /**
-             * Optional `boolean` value serialized in the `triage` wire field.
-             */
             triage?: boolean;
-            /**
-             * Required `boolean` value serialized in the `push` wire field.
-             */
             push: boolean;
-            /**
-             * Optional `boolean` value serialized in the `maintain` wire field.
-             */
             maintain?: boolean;
             [key: string]: any;
           };
@@ -703,298 +513,196 @@ export function appsListReposAccessibleToInstallation(
            */
           private: boolean;
           /**
-           * Required `uri`-formatted value serialized in the `html_url` wire field.
-           *
            * @example "https://github.com/octocat/Hello-World"
            */
           htmlUrl: string;
           /**
-           * Required `string` value serialized in the `description` wire field.
-           *
            * @example "This your first repo!"
            */
           description: string | null;
-          /**
-           * Required `boolean` value serialized in the `fork` wire field.
-           */
           fork: boolean;
           /**
-           * Required `uri`-formatted value serialized in the `url` wire field.
-           *
            * @example "https://api.github.com/repos/octocat/Hello-World"
            */
           url: string;
           /**
-           * Required `string` value serialized in the `archive_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/{archive_format}{/ref}"
            */
           archiveUrl: string;
           /**
-           * Required `string` value serialized in the `assignees_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/assignees{/user}"
            */
           assigneesUrl: string;
           /**
-           * Required `string` value serialized in the `blobs_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/git/blobs{/sha}"
            */
           blobsUrl: string;
           /**
-           * Required `string` value serialized in the `branches_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/branches{/branch}"
            */
           branchesUrl: string;
           /**
-           * Required `string` value serialized in the `collaborators_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/collaborators{/collaborator}"
            */
           collaboratorsUrl: string;
           /**
-           * Required `string` value serialized in the `comments_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/comments{/number}"
            */
           commentsUrl: string;
           /**
-           * Required `string` value serialized in the `commits_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/commits{/sha}"
            */
           commitsUrl: string;
           /**
-           * Required `string` value serialized in the `compare_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/compare/{base}...{head}"
            */
           compareUrl: string;
           /**
-           * Required `string` value serialized in the `contents_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/contents/{+path}"
            */
           contentsUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `contributors_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/contributors"
            */
           contributorsUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `deployments_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/deployments"
            */
           deploymentsUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `downloads_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/downloads"
            */
           downloadsUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `events_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/events"
            */
           eventsUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `forks_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/forks"
            */
           forksUrl: string;
           /**
-           * Required `string` value serialized in the `git_commits_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/git/commits{/sha}"
            */
           gitCommitsUrl: string;
           /**
-           * Required `string` value serialized in the `git_refs_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/git/refs{/sha}"
            */
           gitRefsUrl: string;
           /**
-           * Required `string` value serialized in the `git_tags_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/git/tags{/sha}"
            */
           gitTagsUrl: string;
           /**
-           * Required `string` value serialized in the `git_url` wire field.
-           *
            * @example "git:github.com/octocat/Hello-World.git"
            */
           gitUrl: string;
           /**
-           * Required `string` value serialized in the `issue_comment_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/issues/comments{/number}"
            */
           issueCommentUrl: string;
           /**
-           * Required `string` value serialized in the `issue_events_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/issues/events{/number}"
            */
           issueEventsUrl: string;
           /**
-           * Required `string` value serialized in the `issues_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/issues{/number}"
            */
           issuesUrl: string;
           /**
-           * Required `string` value serialized in the `keys_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/keys{/key_id}"
            */
           keysUrl: string;
           /**
-           * Required `string` value serialized in the `labels_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/labels{/name}"
            */
           labelsUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `languages_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/languages"
            */
           languagesUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `merges_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/merges"
            */
           mergesUrl: string;
           /**
-           * Required `string` value serialized in the `milestones_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/milestones{/number}"
            */
           milestonesUrl: string;
           /**
-           * Required `string` value serialized in the `notifications_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}"
            */
           notificationsUrl: string;
           /**
-           * Required `string` value serialized in the `pulls_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/pulls{/number}"
            */
           pullsUrl: string;
           /**
-           * Required `string` value serialized in the `releases_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/releases{/id}"
            */
           releasesUrl: string;
           /**
-           * Required `string` value serialized in the `ssh_url` wire field.
-           *
            * @example "git@github.com:octocat/Hello-World.git"
            */
           sshUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `stargazers_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/stargazers"
            */
           stargazersUrl: string;
           /**
-           * Required `string` value serialized in the `statuses_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/statuses/{sha}"
            */
           statusesUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `subscribers_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/subscribers"
            */
           subscribersUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `subscription_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/subscription"
            */
           subscriptionUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `tags_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/tags"
            */
           tagsUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `teams_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/teams"
            */
           teamsUrl: string;
           /**
-           * Required `string` value serialized in the `trees_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/git/trees{/sha}"
            */
           treesUrl: string;
           /**
-           * Required `string` value serialized in the `clone_url` wire field.
-           *
            * @example "https://github.com/octocat/Hello-World.git"
            */
           cloneUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `mirror_url` wire field.
-           *
            * @example "git:git.example.com/octocat/Hello-World"
            */
           mirrorUrl: string | null;
           /**
-           * Required `uri`-formatted value serialized in the `hooks_url` wire field.
-           *
            * @example "http://api.github.com/repos/octocat/Hello-World/hooks"
            */
           hooksUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `svn_url` wire field.
-           *
            * @example "https://svn.github.com/octocat/Hello-World"
            */
           svnUrl: string;
           /**
-           * Required `uri`-formatted value serialized in the `homepage` wire field.
-           *
            * @example "https://github.com"
            */
           homepage: string | null;
-          /**
-           * Required `string` value serialized in the `language` wire field.
-           */
           language: string | null;
           /**
-           * Required `integer` value serialized in the `forks_count` wire field.
-           *
            * @example 9
            */
           forksCount: number;
           /**
-           * Required `integer` value serialized in the `stargazers_count` wire field.
-           *
            * @example 80
            */
           stargazersCount: number;
           /**
-           * Required `integer` value serialized in the `watchers_count` wire field.
-           *
            * @example 80
            */
           watchersCount: number;
@@ -1010,9 +718,6 @@ export function appsListReposAccessibleToInstallation(
            * @example "master"
            */
           defaultBranch: string;
-          /**
-           * Required `integer` value serialized in the `open_issues_count` wire field.
-           */
           openIssuesCount: number;
           /**
            * Whether this repository acts as a template that can be used to generate new repositories.
@@ -1020,9 +725,6 @@ export function appsListReposAccessibleToInstallation(
            * @example true
            */
           isTemplate?: boolean;
-          /**
-           * Optional array value serialized in the `topics` wire field.
-           */
           topics?: string[];
           /**
            * Whether issues are enabled.
@@ -1042,9 +744,6 @@ export function appsListReposAccessibleToInstallation(
            * @example true
            */
           hasWiki: boolean;
-          /**
-           * Required `boolean` value serialized in the `has_pages` wire field.
-           */
           hasPages: boolean;
           /**
            * Whether downloads are enabled.
@@ -1083,20 +782,14 @@ export function appsListReposAccessibleToInstallation(
            */
           visibility?: string;
           /**
-           * Required `date-time`-formatted value serialized in the `pushed_at` wire field.
-           *
            * @example "2011-01-26T19:06:43Z"
            */
           pushedAt: string | null;
           /**
-           * Required `date-time`-formatted value serialized in the `created_at` wire field.
-           *
            * @example "2011-01-26T19:01:12Z"
            */
           createdAt: string | null;
           /**
-           * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-           *
            * @example "2011-01-26T19:14:43Z"
            */
           updatedAt: string | null;
@@ -1106,9 +799,6 @@ export function appsListReposAccessibleToInstallation(
            * @example true
            */
           allowRebaseMerge?: boolean;
-          /**
-           * Optional `string` value serialized in the `temp_clone_token` wire field.
-           */
           tempCloneToken?: string;
           /**
            * Whether to allow squash merges for pull requests.
@@ -1176,21 +866,10 @@ export function appsListReposAccessibleToInstallation(
            * Whether to require contributors to sign off on web-based commits
            */
           webCommitSignoffRequired?: boolean;
-          /**
-           * Required `integer` value serialized in the `open_issues` wire field.
-           */
           openIssues: number;
-          /**
-           * Required `integer` value serialized in the `watchers` wire field.
-           */
           watchers: number;
-          /**
-           * Optional `string` value serialized in the `master_branch` wire field.
-           */
           masterBranch?: string;
           /**
-           * Optional `string` value serialized in the `starred_at` wire field.
-           *
            * @example "\"2020-07-09T00:17:42Z\""
            */
           starredAt?: string;
@@ -1202,13 +881,7 @@ export function appsListReposAccessibleToInstallation(
            * The status of the code search index for this repository
            */
           codeSearchIndexStatus?: {
-            /**
-             * Optional `boolean` value serialized in the `lexical_search_ok` wire field.
-             */
             lexicalSearchOk?: boolean;
-            /**
-             * Optional `string` value serialized in the `lexical_commit_sha` wire field.
-             */
             lexicalCommitSha?: string;
             [key: string]: any;
           };
@@ -1221,7 +894,6 @@ export function appsListReposAccessibleToInstallation(
           [key: string]: any;
         }[];
         /**
-         *
          * @example "selected"
          */
         repositorySelection?: string;
@@ -1230,7 +902,7 @@ export function appsListReposAccessibleToInstallation(
         method: "GET",
         path: `/installation/repositories`,
         operationId: "appsListReposAccessibleToInstallation",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -1239,12 +911,12 @@ export function appsListReposAccessibleToInstallation(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", (value, path) => {
                 requireFields(value, path, [
@@ -1342,8 +1014,6 @@ export function appsListReposAccessibleToInstallation(
                */
               id: number;
               /**
-               * Required `string` value serialized in the `node_id` wire field.
-               *
                * @example "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
                */
               nodeId: string;
@@ -1354,8 +1024,6 @@ export function appsListReposAccessibleToInstallation(
                */
               name: string;
               /**
-               * Required `string` value serialized in the `full_name` wire field.
-               *
                * @example "octocat/Hello-World"
                */
               fullName: string;
@@ -1363,33 +1031,12 @@ export function appsListReposAccessibleToInstallation(
                * License Simple
                */
               license: NullableLicenseSimple | null;
-              /**
-               * Required `integer` value serialized in the `forks` wire field.
-               */
               forks: number;
-              /**
-               * Optional object value serialized in the `permissions` wire field.
-               */
               permissions?: {
-                /**
-                 * Required `boolean` value serialized in the `admin` wire field.
-                 */
                 admin: boolean;
-                /**
-                 * Required `boolean` value serialized in the `pull` wire field.
-                 */
                 pull: boolean;
-                /**
-                 * Optional `boolean` value serialized in the `triage` wire field.
-                 */
                 triage?: boolean;
-                /**
-                 * Required `boolean` value serialized in the `push` wire field.
-                 */
                 push: boolean;
-                /**
-                 * Optional `boolean` value serialized in the `maintain` wire field.
-                 */
                 maintain?: boolean;
                 [key: string]: any;
               };
@@ -1402,298 +1049,196 @@ export function appsListReposAccessibleToInstallation(
                */
               private: boolean;
               /**
-               * Required `uri`-formatted value serialized in the `html_url` wire field.
-               *
                * @example "https://github.com/octocat/Hello-World"
                */
               htmlUrl: string;
               /**
-               * Required `string` value serialized in the `description` wire field.
-               *
                * @example "This your first repo!"
                */
               description: string | null;
-              /**
-               * Required `boolean` value serialized in the `fork` wire field.
-               */
               fork: boolean;
               /**
-               * Required `uri`-formatted value serialized in the `url` wire field.
-               *
                * @example "https://api.github.com/repos/octocat/Hello-World"
                */
               url: string;
               /**
-               * Required `string` value serialized in the `archive_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/{archive_format}{/ref}"
                */
               archiveUrl: string;
               /**
-               * Required `string` value serialized in the `assignees_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/assignees{/user}"
                */
               assigneesUrl: string;
               /**
-               * Required `string` value serialized in the `blobs_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/git/blobs{/sha}"
                */
               blobsUrl: string;
               /**
-               * Required `string` value serialized in the `branches_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/branches{/branch}"
                */
               branchesUrl: string;
               /**
-               * Required `string` value serialized in the `collaborators_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/collaborators{/collaborator}"
                */
               collaboratorsUrl: string;
               /**
-               * Required `string` value serialized in the `comments_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/comments{/number}"
                */
               commentsUrl: string;
               /**
-               * Required `string` value serialized in the `commits_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/commits{/sha}"
                */
               commitsUrl: string;
               /**
-               * Required `string` value serialized in the `compare_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/compare/{base}...{head}"
                */
               compareUrl: string;
               /**
-               * Required `string` value serialized in the `contents_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/contents/{+path}"
                */
               contentsUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `contributors_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/contributors"
                */
               contributorsUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `deployments_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/deployments"
                */
               deploymentsUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `downloads_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/downloads"
                */
               downloadsUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `events_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/events"
                */
               eventsUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `forks_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/forks"
                */
               forksUrl: string;
               /**
-               * Required `string` value serialized in the `git_commits_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/git/commits{/sha}"
                */
               gitCommitsUrl: string;
               /**
-               * Required `string` value serialized in the `git_refs_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/git/refs{/sha}"
                */
               gitRefsUrl: string;
               /**
-               * Required `string` value serialized in the `git_tags_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/git/tags{/sha}"
                */
               gitTagsUrl: string;
               /**
-               * Required `string` value serialized in the `git_url` wire field.
-               *
                * @example "git:github.com/octocat/Hello-World.git"
                */
               gitUrl: string;
               /**
-               * Required `string` value serialized in the `issue_comment_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/issues/comments{/number}"
                */
               issueCommentUrl: string;
               /**
-               * Required `string` value serialized in the `issue_events_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/issues/events{/number}"
                */
               issueEventsUrl: string;
               /**
-               * Required `string` value serialized in the `issues_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/issues{/number}"
                */
               issuesUrl: string;
               /**
-               * Required `string` value serialized in the `keys_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/keys{/key_id}"
                */
               keysUrl: string;
               /**
-               * Required `string` value serialized in the `labels_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/labels{/name}"
                */
               labelsUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `languages_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/languages"
                */
               languagesUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `merges_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/merges"
                */
               mergesUrl: string;
               /**
-               * Required `string` value serialized in the `milestones_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/milestones{/number}"
                */
               milestonesUrl: string;
               /**
-               * Required `string` value serialized in the `notifications_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}"
                */
               notificationsUrl: string;
               /**
-               * Required `string` value serialized in the `pulls_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/pulls{/number}"
                */
               pullsUrl: string;
               /**
-               * Required `string` value serialized in the `releases_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/releases{/id}"
                */
               releasesUrl: string;
               /**
-               * Required `string` value serialized in the `ssh_url` wire field.
-               *
                * @example "git@github.com:octocat/Hello-World.git"
                */
               sshUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `stargazers_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/stargazers"
                */
               stargazersUrl: string;
               /**
-               * Required `string` value serialized in the `statuses_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/statuses/{sha}"
                */
               statusesUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `subscribers_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/subscribers"
                */
               subscribersUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `subscription_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/subscription"
                */
               subscriptionUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `tags_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/tags"
                */
               tagsUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `teams_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/teams"
                */
               teamsUrl: string;
               /**
-               * Required `string` value serialized in the `trees_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/git/trees{/sha}"
                */
               treesUrl: string;
               /**
-               * Required `string` value serialized in the `clone_url` wire field.
-               *
                * @example "https://github.com/octocat/Hello-World.git"
                */
               cloneUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `mirror_url` wire field.
-               *
                * @example "git:git.example.com/octocat/Hello-World"
                */
               mirrorUrl: string | null;
               /**
-               * Required `uri`-formatted value serialized in the `hooks_url` wire field.
-               *
                * @example "http://api.github.com/repos/octocat/Hello-World/hooks"
                */
               hooksUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `svn_url` wire field.
-               *
                * @example "https://svn.github.com/octocat/Hello-World"
                */
               svnUrl: string;
               /**
-               * Required `uri`-formatted value serialized in the `homepage` wire field.
-               *
                * @example "https://github.com"
                */
               homepage: string | null;
-              /**
-               * Required `string` value serialized in the `language` wire field.
-               */
               language: string | null;
               /**
-               * Required `integer` value serialized in the `forks_count` wire field.
-               *
                * @example 9
                */
               forksCount: number;
               /**
-               * Required `integer` value serialized in the `stargazers_count` wire field.
-               *
                * @example 80
                */
               stargazersCount: number;
               /**
-               * Required `integer` value serialized in the `watchers_count` wire field.
-               *
                * @example 80
                */
               watchersCount: number;
@@ -1709,9 +1254,6 @@ export function appsListReposAccessibleToInstallation(
                * @example "master"
                */
               defaultBranch: string;
-              /**
-               * Required `integer` value serialized in the `open_issues_count` wire field.
-               */
               openIssuesCount: number;
               /**
                * Whether this repository acts as a template that can be used to generate new repositories.
@@ -1719,9 +1261,6 @@ export function appsListReposAccessibleToInstallation(
                * @example true
                */
               isTemplate?: boolean;
-              /**
-               * Optional array value serialized in the `topics` wire field.
-               */
               topics?: string[];
               /**
                * Whether issues are enabled.
@@ -1741,9 +1280,6 @@ export function appsListReposAccessibleToInstallation(
                * @example true
                */
               hasWiki: boolean;
-              /**
-               * Required `boolean` value serialized in the `has_pages` wire field.
-               */
               hasPages: boolean;
               /**
                * Whether downloads are enabled.
@@ -1782,20 +1318,14 @@ export function appsListReposAccessibleToInstallation(
                */
               visibility?: string;
               /**
-               * Required `date-time`-formatted value serialized in the `pushed_at` wire field.
-               *
                * @example "2011-01-26T19:06:43Z"
                */
               pushedAt: string | null;
               /**
-               * Required `date-time`-formatted value serialized in the `created_at` wire field.
-               *
                * @example "2011-01-26T19:01:12Z"
                */
               createdAt: string | null;
               /**
-               * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-               *
                * @example "2011-01-26T19:14:43Z"
                */
               updatedAt: string | null;
@@ -1805,9 +1335,6 @@ export function appsListReposAccessibleToInstallation(
                * @example true
                */
               allowRebaseMerge?: boolean;
-              /**
-               * Optional `string` value serialized in the `temp_clone_token` wire field.
-               */
               tempCloneToken?: string;
               /**
                * Whether to allow squash merges for pull requests.
@@ -1875,21 +1402,10 @@ export function appsListReposAccessibleToInstallation(
                * Whether to require contributors to sign off on web-based commits
                */
               webCommitSignoffRequired?: boolean;
-              /**
-               * Required `integer` value serialized in the `open_issues` wire field.
-               */
               openIssues: number;
-              /**
-               * Required `integer` value serialized in the `watchers` wire field.
-               */
               watchers: number;
-              /**
-               * Optional `string` value serialized in the `master_branch` wire field.
-               */
               masterBranch?: string;
               /**
-               * Optional `string` value serialized in the `starred_at` wire field.
-               *
                * @example "\"2020-07-09T00:17:42Z\""
                */
               starredAt?: string;
@@ -1901,13 +1417,7 @@ export function appsListReposAccessibleToInstallation(
                * The status of the code search index for this repository
                */
               codeSearchIndexStatus?: {
-                /**
-                 * Optional `boolean` value serialized in the `lexical_search_ok` wire field.
-                 */
                 lexicalSearchOk?: boolean;
-                /**
-                 * Optional `string` value serialized in the `lexical_commit_sha` wire field.
-                 */
                 lexicalCommitSha?: string;
                 [key: string]: any;
               };
@@ -1920,7 +1430,6 @@ export function appsListReposAccessibleToInstallation(
               [key: string]: any;
             }[];
             /**
-             *
              * @example "selected"
              */
             repositorySelection?: string;

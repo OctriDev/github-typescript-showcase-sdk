@@ -35,12 +35,10 @@ export interface GistsListCommentsParams {
  * @param gistId - The unique identifier of the gist.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function gistsListComments(
   config: ClientConfig,
@@ -53,7 +51,7 @@ export function gistsListComments(
         method: "GET",
         path: `/gists/${encodePathSegment(gistId, "gist_id")}/comments`,
         operationId: "gistsListComments",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -62,19 +60,19 @@ export function gistsListComments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkGistComment);
               }),
               "GistComment",
             ) as GistComment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -110,7 +108,7 @@ export function gistsCreateComment(
         method: "POST",
         path: `/gists/${encodePathSegment(gistId, "gist_id")}/comments`,
         operationId: "gistsCreateComment",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -120,13 +118,14 @@ export function gistsCreateComment(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGistComment), "GistComment") as GistComment,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkGistComment), "GistComment") as GistComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -164,13 +163,14 @@ export function gistsGetComment(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGistComment), "GistComment") as GistComment,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkGistComment), "GistComment") as GistComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -208,7 +208,7 @@ export function gistsUpdateComment(
         method: "PATCH",
         path: `/gists/${encodePathSegment(gistId, "gist_id")}/comments/${encodePathSegment(commentId, "comment_id")}`,
         operationId: "gistsUpdateComment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -218,13 +218,14 @@ export function gistsUpdateComment(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGistComment), "GistComment") as GistComment,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkGistComment), "GistComment") as GistComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -253,7 +254,7 @@ export function gistsDeleteComment(
         method: "DELETE",
         path: `/gists/${encodePathSegment(gistId, "gist_id")}/comments/${encodePathSegment(commentId, "comment_id")}`,
         operationId: "gistsDeleteComment",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

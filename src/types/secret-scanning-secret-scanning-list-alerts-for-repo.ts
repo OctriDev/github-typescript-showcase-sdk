@@ -13,17 +13,14 @@ import type {
 
 import type { AlertCreatedAt, AlertHtmlUrl, AlertNumber, AlertUrl } from "./shared-alert";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import { type ResponseCheck, checkField } from "../response-checks";
 
 import { checkNullableSecretScanningFirstDetectedLocation } from "./secret-scanning-nullable";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
-/**
- * Typed representation of the `SecretScanningAlert` API schema.
- */
 export interface SecretScanningAlert {
   /**
    * The security alert number.

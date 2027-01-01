@@ -10,140 +10,50 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookPageBuild` API schema.
+ * page_build event
  */
 export interface WebhookPageBuild {
   /**
    * The [List GitHub Pages builds](https://docs.github.com/rest/pages/pages#list-github-pages-builds) itself.
    */
   build: {
-    /**
-     * Required `string` value serialized in the `commit` wire field.
-     */
     commit: string | null;
-    /**
-     * Required `string` value serialized in the `created_at` wire field.
-     */
     createdAt: string;
-    /**
-     * Required `integer` value serialized in the `duration` wire field.
-     */
     duration: number;
-    /**
-     * Required object value serialized in the `error` wire field.
-     */
     error: {
-      /**
-       * Required `string` value serialized in the `message` wire field.
-       */
       message: string | null;
       [key: string]: any;
     };
     /**
-     * Required object value serialized in the `pusher` wire field.
+     * User
      */
     pusher: {
-      /**
-       * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-       */
       avatarUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `deleted` wire field.
-       */
       deleted?: boolean;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string | null;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-       */
       eventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `followers_url` wire field.
-       */
       followersUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-       */
       followingUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-       */
       gistsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `gravatar_id` wire field.
-       */
       gravatarId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `html_url` wire field.
-       */
       htmlUrl?: string;
-      /**
-       * Required `integer` value serialized in the `id` wire field.
-       */
       id: number;
-      /**
-       * Required `string` value serialized in the `login` wire field.
-       */
       login: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `node_id` wire field.
-       */
       nodeId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-       */
       organizationsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-       */
       receivedEventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `repos_url` wire field.
-       */
       reposUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `site_admin` wire field.
-       */
       siteAdmin?: boolean;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-       */
       starredUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-       */
       subscriptionsUrl?: string;
-      /**
-       * Optional enumerated value serialized in the `type` wire field.
-       */
       type?: "Bot" | "User" | "Organization" | (string & {});
-      /**
-       * Optional `uri`-formatted value serialized in the `url` wire field.
-       */
       url?: string;
-      /**
-       * Optional `string` value serialized in the `user_view_type` wire field.
-       */
       userViewType?: string;
       [key: string]: any;
     } | null;
-    /**
-     * Required `string` value serialized in the `status` wire field.
-     */
     status: string;
-    /**
-     * Required `string` value serialized in the `updated_at` wire field.
-     */
     updatedAt: string;
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string;
     [key: string]: any;
   };
@@ -153,9 +63,6 @@ export interface WebhookPageBuild {
    * see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
    */
   enterprise?: EnterpriseWebhooks;
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
   /**
    * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured

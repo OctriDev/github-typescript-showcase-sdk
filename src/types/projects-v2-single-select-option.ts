@@ -42,13 +42,7 @@ export interface ProjectsV2SingleSelectOptions {
    * The display name of the option, in raw text and HTML formats.
    */
   name: {
-    /**
-     * Required `string` value serialized in the `raw` wire field.
-     */
     raw: string;
-    /**
-     * Required `string` value serialized in the `html` wire field.
-     */
     html: string;
     [key: string]: any;
   };
@@ -56,13 +50,7 @@ export interface ProjectsV2SingleSelectOptions {
    * The description of the option, in raw text and HTML formats.
    */
   description: {
-    /**
-     * Required `string` value serialized in the `raw` wire field.
-     */
     raw: string;
-    /**
-     * Required `string` value serialized in the `html` wire field.
-     */
     html: string;
     [key: string]: any;
   };

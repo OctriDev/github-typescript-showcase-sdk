@@ -35,17 +35,17 @@ export function reposListIssueTypes(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issue-types`,
         operationId: "reposListIssueTypes",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, checkIssueType);
             }),
             "IssueType",

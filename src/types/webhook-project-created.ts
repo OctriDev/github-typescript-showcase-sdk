@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksProject } from "./webhooks-project";
 
 /**
- * Typed representation of the `WebhookProjectCreated` API schema.
+ * project created event
  */
 export interface WebhookProjectCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -37,7 +34,7 @@ export interface WebhookProjectCreated {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Required object value serialized in the `project` wire field.
+   * Project
    */
   project: WebhooksProject;
   /**

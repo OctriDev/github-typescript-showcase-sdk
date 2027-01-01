@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `GetBudget` API schema.
- */
 export interface GetBudget {
   /**
    * ID of the budget.
@@ -59,9 +56,6 @@ export interface GetBudget {
    * @example "ProductPricing"
    */
   budgetType: "ProductPricing" | (string & {}) | "SkuPricing" | (string & {});
-  /**
-   * Required object value serialized in the `budget_alerting` wire field.
-   */
   budgetAlerting: {
     /**
      * Whether alerts are enabled for this budget. Present but not applicable for user-scope as alerting is always disabled for them.

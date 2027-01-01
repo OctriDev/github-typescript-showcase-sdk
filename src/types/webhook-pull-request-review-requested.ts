@@ -5,7 +5,7 @@ import type { EnterpriseWebhooks, OrganizationSimpleWebhooks } from "./misc";
 
 import type { RepositoryWebhooks } from "./repository";
 
-import type { PullRequestStack } from "./shared-pull-request-simple";
+import type { PullRequestStack } from "./shared-pull";
 
 import type { SimpleUser } from "./shared-simple";
 

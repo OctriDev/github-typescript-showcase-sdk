@@ -12,20 +12,14 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksUser } from "./webhooks-user";
 
 /**
- * Typed representation of the `WebhookMemberEdited` API schema.
+ * member edited event
  */
 export interface WebhookMemberEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
   /**
    * The changes to the collaborator permissions
    */
   changes: {
-    /**
-     * Optional object value serialized in the `old_permission` wire field.
-     */
     oldPermission?: {
       /**
        * The previous permissions of the collaborator if the action was edited.
@@ -33,17 +27,8 @@ export interface WebhookMemberEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `permission` wire field.
-     */
     permission?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string | null;
-      /**
-       * Optional `string` value serialized in the `to` wire field.
-       */
       to?: string | null;
       [key: string]: any;
     };
@@ -62,7 +47,7 @@ export interface WebhookMemberEdited {
    */
   installation?: SimpleInstallation;
   /**
-   * Required object value serialized in the `member` wire field.
+   * User
    */
   member: WebhooksUser | null;
   /**

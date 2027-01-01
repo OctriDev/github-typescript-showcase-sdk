@@ -45,12 +45,10 @@ export interface ActionsListEnvironmentSecretsParams {
  *   encoded. For example, any slashes in the name must be replaced with `%2F`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListEnvironmentSecrets(
   config: ClientConfig,
@@ -79,12 +77,12 @@ export function actionsListEnvironmentSecrets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "secrets"]);
               checkItems(value, path, "secrets", checkActionsSecret);
             }),
@@ -135,17 +133,17 @@ export function actionsGetEnvironmentPublicKey(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsPublicKey),
+              checkResponse(response.data, checkActionsPublicKey),
               "ActionsPublicKey",
             ) as ActionsPublicKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -188,17 +186,17 @@ export function actionsGetEnvironmentSecret(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsSecret),
+              checkResponse(response.data, checkActionsSecret),
               "ActionsSecret",
             ) as ActionsSecret,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -231,8 +229,8 @@ export interface ActionsCreateOrUpdateEnvironmentSecretParams {
  * @param encryptedValue - Value for your secret, encrypted with
  *   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
  *   using the public key retrieved from the [Get an environment public
- *   key](https://docs.github.com/rest/actions/secrets#get-an-environment-public-ke
- *   y) endpoint.
+ *   key](https://docs.github.com/rest/actions/secrets#get-an-environment-public-key)
+ *   endpoint.
  * @param keyId - ID of the key you used to encrypt the secret.
  */
 export function actionsCreateOrUpdateEnvironmentSecret(
@@ -273,7 +271,7 @@ export function actionsCreateOrUpdateEnvironmentSecret(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -340,12 +338,10 @@ export interface ActionsListEnvironmentVariablesParams {
  *   encoded. For example, any slashes in the name must be replaced with `%2F`.
  * @param perPage - The number of results per page (max 30). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListEnvironmentVariables(
   config: ClientConfig,
@@ -374,12 +370,12 @@ export function actionsListEnvironmentVariables(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "variables"]);
               checkItems(value, path, "variables", checkActionsVariable);
             }),
@@ -443,7 +439,7 @@ export function actionsCreateEnvironmentVariable(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -485,17 +481,17 @@ export function actionsGetEnvironmentVariable(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsVariable),
+              checkResponse(response.data, checkActionsVariable),
               "ActionsVariable",
             ) as ActionsVariable,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

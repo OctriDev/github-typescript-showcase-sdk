@@ -58,7 +58,7 @@ export function copilotCopilotEnterpriseOneDayUsageMetrics(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/copilot/metrics/reports/enterprise-1-day`,
         operationId: "copilotCopilotEnterpriseOneDayUsageMetrics",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -67,17 +67,17 @@ export function copilotCopilotEnterpriseOneDayUsageMetrics(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics1DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics1DayReport),
               "CopilotUsageMetrics1DayReport",
             ) as CopilotUsageMetrics1DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -114,22 +114,22 @@ export function copilotCopilotEnterpriseUsageMetrics(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/copilot/metrics/reports/enterprise-28-day/latest`,
         operationId: "copilotCopilotEnterpriseUsageMetrics",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics28DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics28DayReport),
               "CopilotUsageMetrics28DayReport",
             ) as CopilotUsageMetrics28DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -171,7 +171,7 @@ export function copilotCopilotEnterpriseReposOneDayReport(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/copilot/metrics/reports/repos-1-day`,
         operationId: "copilotCopilotEnterpriseReposOneDayReport",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -180,17 +180,17 @@ export function copilotCopilotEnterpriseReposOneDayReport(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics1DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics1DayReport),
               "CopilotUsageMetrics1DayReport",
             ) as CopilotUsageMetrics1DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -231,7 +231,7 @@ export function copilotCopilotEnterpriseUserTeamsOneDayReport(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/copilot/metrics/reports/user-teams-1-day`,
         operationId: "copilotCopilotEnterpriseUserTeamsOneDayReport",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -240,17 +240,17 @@ export function copilotCopilotEnterpriseUserTeamsOneDayReport(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics1DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics1DayReport),
               "CopilotUsageMetrics1DayReport",
             ) as CopilotUsageMetrics1DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -294,7 +294,7 @@ export function copilotCopilotUsersOneDayUsageMetrics(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/copilot/metrics/reports/users-1-day`,
         operationId: "copilotCopilotUsersOneDayUsageMetrics",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -303,17 +303,17 @@ export function copilotCopilotUsersOneDayUsageMetrics(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics1DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics1DayReport),
               "CopilotUsageMetrics1DayReport",
             ) as CopilotUsageMetrics1DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -352,22 +352,22 @@ export function copilotCopilotUsersUsageMetrics(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/copilot/metrics/reports/users-28-day/latest`,
         operationId: "copilotCopilotUsersUsageMetrics",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics28DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics28DayReport),
               "CopilotUsageMetrics28DayReport",
             ) as CopilotUsageMetrics28DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -409,7 +409,7 @@ export function copilotCopilotOrganizationOneDayUsageMetrics(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/metrics/reports/organization-1-day`,
         operationId: "copilotCopilotOrganizationOneDayUsageMetrics",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -418,17 +418,17 @@ export function copilotCopilotOrganizationOneDayUsageMetrics(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics1DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics1DayReport),
               "CopilotUsageMetrics1DayReport",
             ) as CopilotUsageMetrics1DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -467,22 +467,22 @@ export function copilotCopilotOrganizationUsageMetrics(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/metrics/reports/organization-28-day/latest`,
         operationId: "copilotCopilotOrganizationUsageMetrics",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics28DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics28DayReport),
               "CopilotUsageMetrics28DayReport",
             ) as CopilotUsageMetrics28DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -525,7 +525,7 @@ export function copilotCopilotOrganizationReposOneDayReport(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/metrics/reports/repos-1-day`,
         operationId: "copilotCopilotOrganizationReposOneDayReport",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -534,17 +534,17 @@ export function copilotCopilotOrganizationReposOneDayReport(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics1DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics1DayReport),
               "CopilotUsageMetrics1DayReport",
             ) as CopilotUsageMetrics1DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -586,7 +586,7 @@ export function copilotCopilotOrganizationUserTeamsOneDayReport(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/metrics/reports/user-teams-1-day`,
         operationId: "copilotCopilotOrganizationUserTeamsOneDayReport",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -595,17 +595,17 @@ export function copilotCopilotOrganizationUserTeamsOneDayReport(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics1DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics1DayReport),
               "CopilotUsageMetrics1DayReport",
             ) as CopilotUsageMetrics1DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -649,7 +649,7 @@ export function copilotCopilotOrganizationUsersOneDayUsageMetrics(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/metrics/reports/users-1-day`,
         operationId: "copilotCopilotOrganizationUsersOneDayUsageMetrics",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -658,17 +658,17 @@ export function copilotCopilotOrganizationUsersOneDayUsageMetrics(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics1DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics1DayReport),
               "CopilotUsageMetrics1DayReport",
             ) as CopilotUsageMetrics1DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -709,22 +709,22 @@ export function copilotCopilotOrganizationUsersUsageMetrics(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/metrics/reports/users-28-day/latest`,
         operationId: "copilotCopilotOrganizationUsersUsageMetrics",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotUsageMetrics28DayReport),
+              checkResponse(response.data, checkCopilotUsageMetrics28DayReport),
               "CopilotUsageMetrics28DayReport",
             ) as CopilotUsageMetrics28DayReport,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

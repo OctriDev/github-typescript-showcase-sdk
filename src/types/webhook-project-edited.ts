@@ -12,20 +12,14 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksProject } from "./webhooks-project";
 
 /**
- * Typed representation of the `WebhookProjectEdited` API schema.
+ * project edited event
  */
 export interface WebhookProjectEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
   /**
    * The changes to the project if the action was `edited`.
    */
   changes?: {
-    /**
-     * Optional object value serialized in the `body` wire field.
-     */
     body?: {
       /**
        * The previous version of the body if the action was `edited`.
@@ -33,9 +27,6 @@ export interface WebhookProjectEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `name` wire field.
-     */
     name?: {
       /**
        * The changes to the project if the action was `edited`.
@@ -63,7 +54,7 @@ export interface WebhookProjectEdited {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Required object value serialized in the `project` wire field.
+   * Project
    */
   project: WebhooksProject;
   /**

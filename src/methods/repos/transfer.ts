@@ -60,17 +60,17 @@ export function reposTransfer(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkMinimalRepository),
+              checkResponse(response.data, checkMinimalRepository),
               "MinimalRepository",
             ) as MinimalRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

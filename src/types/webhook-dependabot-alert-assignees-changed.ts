@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDependabotAlertAssigneesChanged` API schema.
+ * Dependabot alert assignees changed event
  */
 export interface WebhookDependabotAlertAssigneesChanged {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "assignees_changed" | (string & {});
   /**
    * A Dependabot alert.

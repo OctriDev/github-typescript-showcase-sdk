@@ -71,9 +71,6 @@ export interface CampaignSummary {
    * The contact link of the campaign.
    */
   contactLink: string | null;
-  /**
-   * Optional object value serialized in the `alert_stats` wire field.
-   */
   alertStats?: {
     /**
      * The number of open alerts

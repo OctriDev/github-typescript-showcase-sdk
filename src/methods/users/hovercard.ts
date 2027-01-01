@@ -59,10 +59,10 @@ export function usersGetContextForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkHovercard)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkHovercard)),
+        response.data,
       ),
   );
 }

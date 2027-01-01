@@ -12,20 +12,14 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksLabel } from "./webhooks-label";
 
 /**
- * Typed representation of the `WebhookLabelEdited` API schema.
+ * label edited event
  */
 export interface WebhookLabelEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
   /**
    * The changes to the label if the action was `edited`.
    */
   changes?: {
-    /**
-     * Optional object value serialized in the `color` wire field.
-     */
     color?: {
       /**
        * The previous version of the color if the action was `edited`.
@@ -33,9 +27,6 @@ export interface WebhookLabelEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `description` wire field.
-     */
     description?: {
       /**
        * The previous version of the description if the action was `edited`.
@@ -43,9 +34,6 @@ export interface WebhookLabelEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `name` wire field.
-     */
     name?: {
       /**
        * The previous version of the name if the action was `edited`.
@@ -68,7 +56,7 @@ export interface WebhookLabelEdited {
    */
   installation?: SimpleInstallation;
   /**
-   * Required object value serialized in the `label` wire field.
+   * Label
    */
   label: WebhooksLabel;
   /**

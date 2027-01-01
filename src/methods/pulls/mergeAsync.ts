@@ -111,17 +111,17 @@ export function pullsMergeAsync(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestMergeAsyncResult),
+              checkResponse(response.data, checkPullRequestMergeAsyncResult),
               "PullRequestMergeAsyncResult",
             ) as PullRequestMergeAsyncResult,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -171,22 +171,22 @@ export function pullsGetMergeAsyncResult(
           `/pulls/${encodePathSegment(pullNumber, "pull_number")}` +
           `/merge-async/${encodePathSegment(uuid, "uuid")}`,
         operationId: "pullsGetMergeAsyncResult",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestMergeAsyncResult),
+              checkResponse(response.data, checkPullRequestMergeAsyncResult),
               "PullRequestMergeAsyncResult",
             ) as PullRequestMergeAsyncResult,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

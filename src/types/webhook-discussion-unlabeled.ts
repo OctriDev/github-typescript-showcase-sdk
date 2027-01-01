@@ -14,12 +14,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksLabel } from "./webhooks-label";
 
 /**
- * Typed representation of the `WebhookDiscussionUnlabeled` API schema.
+ * discussion unlabeled event
  */
 export interface WebhookDiscussionUnlabeled {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "unlabeled" | (string & {});
   /**
    * A Discussion in a repository.
@@ -38,7 +35,7 @@ export interface WebhookDiscussionUnlabeled {
    */
   installation?: SimpleInstallation;
   /**
-   * Required object value serialized in the `label` wire field.
+   * Label
    */
   label: WebhooksLabel;
   /**

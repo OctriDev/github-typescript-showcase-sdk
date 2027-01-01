@@ -74,7 +74,7 @@ export function reposGetContent(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/contents/${encodePathSegment(path, "path")}`,
         operationId: "reposGetContent",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -82,13 +82,14 @@ export function reposGetContent(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkContentTree), "ContentTree") as ContentTree,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkContentTree), "ContentTree") as ContentTree,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -116,7 +117,6 @@ export interface ReposCreateOrUpdateFileContentsParams {
      */
     email: string;
     /**
-     *
      * @example "\"2013-01-05T13:13:22+05:00\""
      */
     date?: string;
@@ -132,7 +132,6 @@ export interface ReposCreateOrUpdateFileContentsParams {
      */
     email: string;
     /**
-     *
      * @example "\"2013-01-15T17:13:22+05:00\""
      */
     date?: string;
@@ -204,13 +203,13 @@ export function reposCreateOrUpdateFileContents(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkFileCommit), "FileCommit") as FileCommit,
+          response,
+          () => fromWire(checkResponse(response.data, checkFileCommit), "FileCommit") as FileCommit,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -311,13 +310,13 @@ export function reposDeleteFile(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkFileCommit), "FileCommit") as FileCommit,
+          response,
+          () => fromWire(checkResponse(response.data, checkFileCommit), "FileCommit") as FileCommit,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

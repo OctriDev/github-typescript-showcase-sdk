@@ -272,7 +272,7 @@ export interface SdkRequestOptions {
   contentType?: string;
   operationId: string;
   /** The model each declared error status decodes into (`404`, `4XX`, `default`). */
-  errors?: Readonly<Record<string, string>>;
+  errors?: string | Readonly<Record<string, string>>;
   /**
    * Canonical response mode selected from the shared operation wire model;
    * `auto` for an operation that declares no success response.
@@ -549,5 +549,5 @@ export interface SdkStreamOptions {
   /** The API declares an event called `error`, so one is data like any other. */
   declaresErrors?: boolean;
   /** The model each declared error status decodes into (`404`, `4XX`, `default`). */
-  errors?: Readonly<Record<string, string>>;
+  errors?: string | Readonly<Record<string, string>>;
 }

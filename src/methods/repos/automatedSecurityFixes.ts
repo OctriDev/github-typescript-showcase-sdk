@@ -40,10 +40,10 @@ export function reposCheckAutomatedSecurityFixes(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkCheckAutomatedSecurityFixes)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkCheckAutomatedSecurityFixes)),
+        response.data,
       ),
   );
 }

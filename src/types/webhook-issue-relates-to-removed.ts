@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookIssueRelatesToRemoved` API schema.
+ * relates to issue removed event
  */
 export interface WebhookIssueRelatesToRemoved {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "relates_to_removed" | (string & {});
   /**
    * The ID of the issue the relationship was removed from.

@@ -48,21 +48,18 @@ export interface ProjectsListForOrgParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param q - Limit results to projects of the specified type.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function projectsListForOrg(
   config: ClientConfig,
@@ -75,7 +72,7 @@ export function projectsListForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/projectsV2`,
         operationId: "projectsListForOrg",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -86,19 +83,19 @@ export function projectsListForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkProjectsV2);
               }),
               "ProjectsV2",
             ) as ProjectsV2[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -131,18 +128,18 @@ export function projectsGetForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}`,
         operationId: "projectsGetForOrg",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkProjectsV2), "ProjectsV2") as ProjectsV2,
+          response,
+          () => fromWire(checkResponse(response.data, checkProjectsV2), "ProjectsV2") as ProjectsV2,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -177,7 +174,7 @@ export function projectsCreateDraftItemForOrg(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/drafts`,
         operationId: "projectsCreateDraftItemForOrg",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -187,17 +184,17 @@ export function projectsCreateDraftItemForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2ItemSimple),
+              checkResponse(response.data, checkProjectsV2ItemSimple),
               "ProjectsV2ItemSimple",
             ) as ProjectsV2ItemSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -219,20 +216,17 @@ export interface ProjectsListFieldsForOrgParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function projectsListFieldsForOrg(
   config: ClientConfig,
@@ -245,7 +239,7 @@ export function projectsListFieldsForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/fields`,
         operationId: "projectsListFieldsForOrg",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -255,19 +249,19 @@ export function projectsListFieldsForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkProjectsV2Field);
               }),
               "ProjectsV2Field",
             ) as ProjectsV2Field[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -351,17 +345,17 @@ export function projectsAddFieldForOrg(
         body: toWire(body, "projectsAddFieldForOrg body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2Field),
+              checkResponse(response.data, checkProjectsV2Field),
               "ProjectsV2Field",
             ) as ProjectsV2Field,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -392,22 +386,22 @@ export function projectsGetFieldForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/fields/${encodePathSegment(fieldId, "field_id")}`,
         operationId: "projectsGetFieldForOrg",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2Field),
+              checkResponse(response.data, checkProjectsV2Field),
               "ProjectsV2Field",
             ) as ProjectsV2Field,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -430,27 +424,24 @@ export interface ProjectsListItemsForOrgParams {
  * @param projectNumber - The project's number.
  * @param org - The organization name. The name is not case sensitive.
  * @param q - Search query to filter items, see [Filtering
- *   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/c
- *   ustomizing-views-in-your-project/filtering-projects) for more information.
+ *   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)
+ *   for more information.
  * @param fields - Limit results to specific fields, by their IDs. If not
  *   specified, the title field will be returned. Example:
  *   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function projectsListItemsForOrg(
   config: ClientConfig,
@@ -463,7 +454,7 @@ export function projectsListItemsForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/items`,
         operationId: "projectsListItemsForOrg",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -475,19 +466,19 @@ export function projectsListItemsForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkProjectsV2ItemWithContent);
               }),
               "ProjectsV2ItemWithContent",
             ) as ProjectsV2ItemWithContent[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -528,7 +519,7 @@ export function projectsAddItemForOrg(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/items`,
         operationId: "projectsAddItemForOrg",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -540,17 +531,17 @@ export function projectsAddItemForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2ItemSimple),
+              checkResponse(response.data, checkProjectsV2ItemSimple),
               "ProjectsV2ItemSimple",
             ) as ProjectsV2ItemSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -585,7 +576,7 @@ export function projectsGetOrgItem(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/items/${encodePathSegment(itemId, "item_id")}`,
         operationId: "projectsGetOrgItem",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -593,17 +584,17 @@ export function projectsGetOrgItem(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2ItemWithContent),
+              checkResponse(response.data, checkProjectsV2ItemWithContent),
               "ProjectsV2ItemWithContent",
             ) as ProjectsV2ItemWithContent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -664,17 +655,17 @@ export function projectsUpdateItemForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2ItemWithContent),
+              checkResponse(response.data, checkProjectsV2ItemWithContent),
               "ProjectsV2ItemWithContent",
             ) as ProjectsV2ItemWithContent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -705,7 +696,7 @@ export function projectsDeleteItemForOrg(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/items/${encodePathSegment(itemId, "item_id")}`,
         operationId: "projectsDeleteItemForOrg",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -736,8 +727,8 @@ export interface ProjectsCreateViewForOrgParams {
  * @param name - The name of the view.
  * @param layout - The layout of the view.
  * @param filter - The filter query for the view. See [Filtering
- *   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/c
- *   ustomizing-views-in-your-project/filtering-projects) for more information.
+ *   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)
+ *   for more information.
  * @param visibleFields - `visible_fields` is not applicable to `roadmap` layout
  *   views. For `table` and `board` layouts, this represents the field IDs that
  *   should be visible in the view. If not provided, the default visible fields
@@ -771,11 +762,11 @@ export function projectsCreateViewForOrg(
 ): SdkPromise<SdkResource<ProjectsV2View>> {
   return sdkPromise(
     async () => {
-      if (groupBy != null) {
+      if (groupBy !== undefined) {
         validateItems("group_by", groupBy, { max: 1 });
       }
 
-      if (verticalGroupBy != null) {
+      if (verticalGroupBy !== undefined) {
         validateItems("vertical_group_by", verticalGroupBy, { max: 1 });
       }
 
@@ -804,17 +795,17 @@ export function projectsCreateViewForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2View),
+              checkResponse(response.data, checkProjectsV2View),
               "ProjectsV2View",
             ) as ProjectsV2View,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

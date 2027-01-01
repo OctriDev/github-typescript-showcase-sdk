@@ -3,11 +3,11 @@
 
 import type { PagesHttpsCertificate, PagesSourceHash } from "./repos-pages";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import { type ResponseCheck, checkField, nullWhenMissing, requireFields } from "../response-checks";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 import { checkPagesHttpsCertificate, checkPagesSourceHash } from "./repos-pages";
 
@@ -60,7 +60,7 @@ export interface Page {
    */
   buildType?: "legacy" | "workflow" | (string & {}) | null;
   /**
-   * Optional object value serialized in the `source` wire field.
+   * Pages Source Hash
    */
   source?: PagesSourceHash;
   /**
@@ -72,7 +72,7 @@ export interface Page {
    */
   public: boolean;
   /**
-   * Optional object value serialized in the `https_certificate` wire field.
+   * Pages Https Certificate
    */
   httpsCertificate?: PagesHttpsCertificate;
   /**
@@ -96,21 +96,9 @@ export const checkPage: ResponseCheck = (value, path) => {
  * Page Build
  */
 export interface PageBuild {
-  /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   */
   url: string;
-  /**
-   * Required `string` value serialized in the `status` wire field.
-   */
   status: string;
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: {
-    /**
-     * Required `string` value serialized in the `message` wire field.
-     */
     message: string | null;
     [key: string]: any;
   };
@@ -118,21 +106,9 @@ export interface PageBuild {
    * A GitHub user.
    */
   pusher: NullableSimpleUser | null;
-  /**
-   * Required `string` value serialized in the `commit` wire field.
-   */
   commit: string;
-  /**
-   * Required `integer` value serialized in the `duration` wire field.
-   */
   duration: number;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   [key: string]: any;
 }
@@ -160,14 +136,10 @@ export const checkPageBuild: ResponseCheck = (value, path) => {
  */
 export interface PageBuildStatus {
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/github/hello-world/pages/builds/latest"
    */
   url: string;
   /**
-   * Required `string` value serialized in the `status` wire field.
-   *
    * @example "queued"
    */
   status: string;

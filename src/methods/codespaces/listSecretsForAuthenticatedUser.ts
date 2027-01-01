@@ -40,12 +40,10 @@ export interface CodespacesListSecretsForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function codespacesListSecretsForAuthenticatedUser(
   config: ClientConfig,
@@ -74,12 +72,12 @@ export function codespacesListSecretsForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "secrets"]);
               checkItems(value, path, "secrets", checkCodespacesSecret);
             }),
@@ -113,17 +111,17 @@ export function codespacesGetPublicKeyForAuthenticatedUser(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodespacesUserPublicKey),
+              checkResponse(response.data, checkCodespacesUserPublicKey),
               "CodespacesUserPublicKey",
             ) as CodespacesUserPublicKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -155,17 +153,17 @@ export function codespacesGetSecretForAuthenticatedUser(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodespacesSecret),
+              checkResponse(response.data, checkCodespacesSecret),
               "CodespacesSecret",
             ) as CodespacesSecret,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -195,17 +193,17 @@ export interface CodespacesCreateOrUpdateSecretForAuthenticatedUserParams {
  *   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
  *   using the public key retrieved from the [Get the public key for the
  *   authenticated
- *   user](https://docs.github.com/rest/codespaces/secrets#get-public-key-for-the-a
- *   uthenticated-user) endpoint.
+ *   user](https://docs.github.com/rest/codespaces/secrets#get-public-key-for-the-authenticated-user)
+ *   endpoint.
  * @param selectedRepositoryIds - An array of repository ids that can access the
  *   user secret. You can manage the list of selected repositories using the [List
  *   selected repositories for a user
- *   secret](https://docs.github.com/rest/codespaces/secrets#list-selected-reposito
- *   ries-for-a-user-secret), [Set selected repositories for a user
- *   secret](https://docs.github.com/rest/codespaces/secrets#set-selected-repositor
- *   ies-for-a-user-secret), and [Remove a selected repository from a user
- *   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-repo
- *   sitory-from-a-user-secret) endpoints.
+ *   secret](https://docs.github.com/rest/codespaces/secrets#list-selected-repositories-for-a-user-secret),
+ *   [Set selected repositories for a user
+ *   secret](https://docs.github.com/rest/codespaces/secrets#set-selected-repositories-for-a-user-secret),
+ *   and [Remove a selected repository from a user
+ *   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-repository-from-a-user-secret)
+ *   endpoints.
  */
 export function codespacesCreateOrUpdateSecretForAuthenticatedUser(
   config: ClientConfig,
@@ -220,7 +218,7 @@ export function codespacesCreateOrUpdateSecretForAuthenticatedUser(
 ): SdkPromise<EmptyObject> {
   return sdkPromise(
     async () => {
-      if (encryptedValue != null) {
+      if (encryptedValue !== undefined) {
         validatePattern(
           "encrypted_value",
           encryptedValue,
@@ -244,7 +242,7 @@ export function codespacesCreateOrUpdateSecretForAuthenticatedUser(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -313,22 +311,17 @@ export function codespacesListRepositoriesForSecretForAuthenticatedUser(
         method: "GET",
         path: `/user/codespaces/secrets/${encodePathSegment(secretName, "secret_name")}/repositories`,
         operationId: "codespacesListRepositoriesForSecretForAuthenticatedUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", checkMinimalRepository);
             }),
@@ -359,12 +352,12 @@ export interface CodespacesSetRepositoriesForSecretForAuthenticatedUserParams {
  * @param selectedRepositoryIds - An array of repository ids for which a
  *   codespace can access the secret. You can manage the list of selected
  *   repositories using the [List selected repositories for a user
- *   secret](https://docs.github.com/rest/codespaces/secrets#list-selected-reposito
- *   ries-for-a-user-secret), [Add a selected repository to a user
- *   secret](https://docs.github.com/rest/codespaces/secrets#add-a-selected-reposit
- *   ory-to-a-user-secret), and [Remove a selected repository from a user
- *   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-repo
- *   sitory-from-a-user-secret) endpoints.
+ *   secret](https://docs.github.com/rest/codespaces/secrets#list-selected-repositories-for-a-user-secret),
+ *   [Add a selected repository to a user
+ *   secret](https://docs.github.com/rest/codespaces/secrets#add-a-selected-repository-to-a-user-secret),
+ *   and [Remove a selected repository from a user
+ *   secret](https://docs.github.com/rest/codespaces/secrets#remove-a-selected-repository-from-a-user-secret)
+ *   endpoints.
  */
 export function codespacesSetRepositoriesForSecretForAuthenticatedUser(
   config: ClientConfig,
@@ -381,12 +374,7 @@ export function codespacesSetRepositoriesForSecretForAuthenticatedUser(
         method: "PUT",
         path: `/user/codespaces/secrets/${encodePathSegment(secretName, "secret_name")}/repositories`,
         operationId: "codespacesSetRepositoriesForSecretForAuthenticatedUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -430,12 +418,7 @@ export function codespacesAddRepositoryForSecretForAuthenticatedUser(
         method: "PUT",
         path: `/user/codespaces/secrets/${encodePathSegment(secretName, "secret_name")}/repositories/${encodePathSegment(repositoryId, "repository_id")}`,
         operationId: "codespacesAddRepositoryForSecretForAuthenticatedUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -475,12 +458,7 @@ export function codespacesRemoveRepositoryForSecretForAuthenticatedUser(
         method: "DELETE",
         path: `/user/codespaces/secrets/${encodePathSegment(secretName, "secret_name")}/repositories/${encodePathSegment(repositoryId, "repository_id")}`,
         operationId: "codespacesRemoveRepositoryForSecretForAuthenticatedUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

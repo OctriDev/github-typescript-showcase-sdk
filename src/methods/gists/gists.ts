@@ -40,12 +40,10 @@ export interface GistsListParams {
  *   format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function gistsList(
   config: ClientConfig,
@@ -54,7 +52,7 @@ export function gistsList(
 ): SdkPromise<SdkResource<BaseGist>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -62,7 +60,7 @@ export function gistsList(
         method: "GET",
         path: `/gists`,
         operationId: "gistsList",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -73,19 +71,19 @@ export function gistsList(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkBaseGist);
               }),
               "BaseGist",
             ) as BaseGist[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -141,13 +139,13 @@ export function gistsCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGistSimple), "GistSimple") as GistSimple,
+          response,
+          () => fromWire(checkResponse(response.data, checkGistSimple), "GistSimple") as GistSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -183,13 +181,13 @@ export function gistsGet(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGistSimple), "GistSimple") as GistSimple,
+          response,
+          () => fromWire(checkResponse(response.data, checkGistSimple), "GistSimple") as GistSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -253,13 +251,13 @@ export function gistsUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGistSimple), "GistSimple") as GistSimple,
+          response,
+          () => fromWire(checkResponse(response.data, checkGistSimple), "GistSimple") as GistSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -286,7 +284,7 @@ export function gistsDelete(
         method: "DELETE",
         path: `/gists/${encodePathSegment(gistId, "gist_id")}`,
         operationId: "gistsDelete",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -331,13 +329,13 @@ export function gistsGetRevision(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGistSimple), "GistSimple") as GistSimple,
+          response,
+          () => fromWire(checkResponse(response.data, checkGistSimple), "GistSimple") as GistSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -363,12 +361,10 @@ export interface GistsListForUserParams {
  *   format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function gistsListForUser(
   config: ClientConfig,
@@ -377,7 +373,7 @@ export function gistsListForUser(
 ): SdkPromise<SdkResource<BaseGist>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -385,7 +381,7 @@ export function gistsListForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/gists`,
         operationId: "gistsListForUser",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -396,19 +392,19 @@ export function gistsListForUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkBaseGist);
               }),
               "BaseGist",
             ) as BaseGist[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

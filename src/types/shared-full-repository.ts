@@ -3,13 +3,11 @@
 
 import type { CodeOfConductSimple } from "./shared-code";
 
-import type { NullableRepository } from "./shared-nullable-repository";
+import type { NullableRepository, NullableSimpleUser } from "./shared-nullable-repository";
 
 import type { NullableLicenseSimple } from "./shared-nullable-shared";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
-
-import type { Repository } from "./shared-repository-shared";
+import type { Repository } from "./shared-repository";
 
 import type { SecurityAndAnalysis } from "./shared-security";
 
@@ -21,11 +19,9 @@ import { checkCodeOfConductSimple } from "./shared-code";
 
 import { checkNullableLicenseSimple } from "./shared-nullable-shared";
 
-import { checkNullableRepository } from "./shared-nullable-repository";
+import { checkNullableRepository, checkNullableSimpleUser } from "./shared-nullable-repository";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
-
-import { checkRepository } from "./shared-repository-shared";
+import { checkRepository } from "./shared-repository";
 
 import { checkSecurityAndAnalysis } from "./shared-security";
 
@@ -36,26 +32,18 @@ import { checkSimpleUser } from "./shared-simple";
  */
 export interface FullRepository {
   /**
-   * Required `int64`-formatted value serialized in the `id` wire field.
-   *
    * @example 1296269
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
    */
   nodeId: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "Hello-World"
    */
   name: string;
   /**
-   * Required `string` value serialized in the `full_name` wire field.
-   *
    * @example "octocat/Hello-World"
    */
   fullName: string;
@@ -63,303 +51,198 @@ export interface FullRepository {
    * A GitHub user.
    */
   owner: SimpleUser;
-  /**
-   * Required `boolean` value serialized in the `private` wire field.
-   */
   private: boolean;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World"
    */
   htmlUrl: string;
   /**
-   * Required `string` value serialized in the `description` wire field.
-   *
    * @example "This your first repo!"
    */
   description: string | null;
-  /**
-   * Required `boolean` value serialized in the `fork` wire field.
-   */
   fork: boolean;
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World"
    */
   url: string;
   /**
-   * Required `string` value serialized in the `archive_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/{archive_format}{/ref}"
    */
   archiveUrl: string;
   /**
-   * Required `string` value serialized in the `assignees_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/assignees{/user}"
    */
   assigneesUrl: string;
   /**
-   * Required `string` value serialized in the `blobs_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/git/blobs{/sha}"
    */
   blobsUrl: string;
   /**
-   * Required `string` value serialized in the `branches_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/branches{/branch}"
    */
   branchesUrl: string;
   /**
-   * Required `string` value serialized in the `collaborators_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/collaborators{/collaborator}"
    */
   collaboratorsUrl: string;
   /**
-   * Required `string` value serialized in the `comments_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/comments{/number}"
    */
   commentsUrl: string;
   /**
-   * Required `string` value serialized in the `commits_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/commits{/sha}"
    */
   commitsUrl: string;
   /**
-   * Required `string` value serialized in the `compare_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/compare/{base}...{head}"
    */
   compareUrl: string;
   /**
-   * Required `string` value serialized in the `contents_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/contents/{+path}"
    */
   contentsUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `contributors_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/contributors"
    */
   contributorsUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `deployments_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/deployments"
    */
   deploymentsUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `downloads_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/downloads"
    */
   downloadsUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `events_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/events"
    */
   eventsUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `forks_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/forks"
    */
   forksUrl: string;
   /**
-   * Required `string` value serialized in the `git_commits_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/git/commits{/sha}"
    */
   gitCommitsUrl: string;
   /**
-   * Required `string` value serialized in the `git_refs_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/git/refs{/sha}"
    */
   gitRefsUrl: string;
   /**
-   * Required `string` value serialized in the `git_tags_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/git/tags{/sha}"
    */
   gitTagsUrl: string;
   /**
-   * Required `string` value serialized in the `git_url` wire field.
-   *
    * @example "git:github.com/octocat/Hello-World.git"
    */
   gitUrl: string;
   /**
-   * Required `string` value serialized in the `issue_comment_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/issues/comments{/number}"
    */
   issueCommentUrl: string;
   /**
-   * Required `string` value serialized in the `issue_events_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/issues/events{/number}"
    */
   issueEventsUrl: string;
   /**
-   * Required `string` value serialized in the `issues_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/issues{/number}"
    */
   issuesUrl: string;
   /**
-   * Required `string` value serialized in the `keys_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/keys{/key_id}"
    */
   keysUrl: string;
   /**
-   * Required `string` value serialized in the `labels_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/labels{/name}"
    */
   labelsUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `languages_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/languages"
    */
   languagesUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `merges_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/merges"
    */
   mergesUrl: string;
   /**
-   * Required `string` value serialized in the `milestones_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/milestones{/number}"
    */
   milestonesUrl: string;
   /**
-   * Required `string` value serialized in the `notifications_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/notifications{?since,all,participating}"
    */
   notificationsUrl: string;
   /**
-   * Required `string` value serialized in the `pulls_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/pulls{/number}"
    */
   pullsUrl: string;
   /**
-   * Required `string` value serialized in the `releases_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/releases{/id}"
    */
   releasesUrl: string;
   /**
-   * Required `string` value serialized in the `ssh_url` wire field.
-   *
    * @example "git@github.com:octocat/Hello-World.git"
    */
   sshUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `stargazers_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/stargazers"
    */
   stargazersUrl: string;
   /**
-   * Required `string` value serialized in the `statuses_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/statuses/{sha}"
    */
   statusesUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `subscribers_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/subscribers"
    */
   subscribersUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `subscription_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/subscription"
    */
   subscriptionUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `tags_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/tags"
    */
   tagsUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `teams_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/teams"
    */
   teamsUrl: string;
   /**
-   * Required `string` value serialized in the `trees_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/git/trees{/sha}"
    */
   treesUrl: string;
   /**
-   * Required `string` value serialized in the `clone_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World.git"
    */
   cloneUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `mirror_url` wire field.
-   *
    * @example "git:git.example.com/octocat/Hello-World"
    */
   mirrorUrl: string | null;
   /**
-   * Required `uri`-formatted value serialized in the `hooks_url` wire field.
-   *
    * @example "http://api.github.com/repos/octocat/Hello-World/hooks"
    */
   hooksUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `svn_url` wire field.
-   *
    * @example "https://svn.github.com/octocat/Hello-World"
    */
   svnUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `homepage` wire field.
-   *
    * @example "https://github.com"
    */
   homepage: string | null;
-  /**
-   * Required `string` value serialized in the `language` wire field.
-   */
   language: string | null;
   /**
-   * Required `integer` value serialized in the `forks_count` wire field.
-   *
    * @example 9
    */
   forksCount: number;
   /**
-   * Required `integer` value serialized in the `stargazers_count` wire field.
-   *
    * @example 80
    */
   stargazersCount: number;
   /**
-   * Required `integer` value serialized in the `watchers_count` wire field.
-   *
    * @example 80
    */
   watchersCount: number;
@@ -370,64 +253,40 @@ export interface FullRepository {
    */
   size: number;
   /**
-   * Required `string` value serialized in the `default_branch` wire field.
-   *
    * @example "master"
    */
   defaultBranch: string;
-  /**
-   * Required `integer` value serialized in the `open_issues_count` wire field.
-   */
   openIssuesCount: number;
   /**
-   * Optional `boolean` value serialized in the `is_template` wire field.
-   *
    * @example true
    */
   isTemplate?: boolean;
   /**
-   * Optional array value serialized in the `topics` wire field.
-   *
    * @example ["octocat","atom","electron","API"]
    */
   topics?: string[];
   /**
-   * Required `boolean` value serialized in the `has_issues` wire field.
-   *
    * @example true
    */
   hasIssues: boolean;
   /**
-   * Required `boolean` value serialized in the `has_projects` wire field.
-   *
    * @example true
    */
   hasProjects: boolean;
   /**
-   * Required `boolean` value serialized in the `has_wiki` wire field.
-   *
    * @example true
    */
   hasWiki: boolean;
-  /**
-   * Required `boolean` value serialized in the `has_pages` wire field.
-   */
   hasPages: boolean;
   /**
-   * Optional `boolean` value serialized in the `has_downloads` wire field.
-   *
    * @example true
    */
   hasDownloads?: boolean;
   /**
-   * Required `boolean` value serialized in the `has_discussions` wire field.
-   *
    * @example true
    */
   hasDiscussions: boolean;
   /**
-   * Optional `boolean` value serialized in the `has_pull_requests` wire field.
-   *
    * @example true
    */
   hasPullRequests?: boolean;
@@ -437,9 +296,6 @@ export interface FullRepository {
    * @example "all"
    */
   pullRequestCreationPolicy?: "all" | "collaborators_only" | (string & {});
-  /**
-   * Required `boolean` value serialized in the `archived` wire field.
-   */
   archived: boolean;
   /**
    * Returns whether or not this repository disabled.
@@ -452,52 +308,26 @@ export interface FullRepository {
    */
   visibility?: string;
   /**
-   * Required `date-time`-formatted value serialized in the `pushed_at` wire field.
-   *
    * @example "2011-01-26T19:06:43Z"
    */
   pushedAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-01-26T19:01:12Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2011-01-26T19:14:43Z"
    */
   updatedAt: string;
-  /**
-   * Optional object value serialized in the `permissions` wire field.
-   */
   permissions?: {
-    /**
-     * Required `boolean` value serialized in the `admin` wire field.
-     */
     admin: boolean;
-    /**
-     * Optional `boolean` value serialized in the `maintain` wire field.
-     */
     maintain?: boolean;
-    /**
-     * Required `boolean` value serialized in the `push` wire field.
-     */
     push: boolean;
-    /**
-     * Optional `boolean` value serialized in the `triage` wire field.
-     */
     triage?: boolean;
-    /**
-     * Required `boolean` value serialized in the `pull` wire field.
-     */
     pull: boolean;
     [key: string]: any;
   };
   /**
-   * Optional `boolean` value serialized in the `allow_rebase_merge` wire field.
-   *
    * @example true
    */
   allowRebaseMerge?: boolean;
@@ -505,39 +335,21 @@ export interface FullRepository {
    * A repository on GitHub.
    */
   templateRepository?: NullableRepository | null;
-  /**
-   * Optional `string` value serialized in the `temp_clone_token` wire field.
-   */
   tempCloneToken?: string | null;
   /**
-   * Optional `boolean` value serialized in the `allow_squash_merge` wire field.
-   *
    * @example true
    */
   allowSquashMerge?: boolean;
-  /**
-   * Optional `boolean` value serialized in the `allow_auto_merge` wire field.
-   */
   allowAutoMerge?: boolean;
-  /**
-   * Optional `boolean` value serialized in the `delete_branch_on_merge` wire field.
-   */
   deleteBranchOnMerge?: boolean;
   /**
-   * Optional `boolean` value serialized in the `allow_merge_commit` wire field.
-   *
    * @example true
    */
   allowMergeCommit?: boolean;
   /**
-   * Optional `boolean` value serialized in the `allow_update_branch` wire field.
-   *
    * @example true
    */
   allowUpdateBranch?: boolean;
-  /**
-   * Optional `boolean` value serialized in the `use_squash_pr_title_as_default` wire field.
-   */
   useSquashPrTitleAsDefault?: boolean;
   /**
    * The default value for a squash merge commit title:
@@ -578,24 +390,14 @@ export interface FullRepository {
    */
   mergeCommitMessage?: "PR_BODY" | "PR_TITLE" | "BLANK" | (string & {});
   /**
-   * Optional `boolean` value serialized in the `allow_forking` wire field.
-   *
    * @example true
    */
   allowForking?: boolean;
-  /**
-   * Optional `boolean` value serialized in the `web_commit_signoff_required` wire field.
-   */
   webCommitSignoffRequired?: boolean;
   /**
-   * Required `integer` value serialized in the `subscribers_count` wire field.
-   *
    * @example 42
    */
   subscribersCount: number;
-  /**
-   * Required `integer` value serialized in the `network_count` wire field.
-   */
   networkCount: number;
   /**
    * License Simple
@@ -613,21 +415,9 @@ export interface FullRepository {
    * A repository on GitHub.
    */
   source?: Repository;
-  /**
-   * Required `integer` value serialized in the `forks` wire field.
-   */
   forks: number;
-  /**
-   * Optional `string` value serialized in the `master_branch` wire field.
-   */
   masterBranch?: string;
-  /**
-   * Required `integer` value serialized in the `open_issues` wire field.
-   */
   openIssues: number;
-  /**
-   * Required `integer` value serialized in the `watchers` wire field.
-   */
   watchers: number;
   /**
    * Whether anonymous git access is allowed.
@@ -637,9 +427,6 @@ export interface FullRepository {
    * Code of Conduct Simple
    */
   codeOfConduct?: CodeOfConductSimple;
-  /**
-   * Optional object value serialized in the `security_and_analysis` wire field.
-   */
   securityAndAnalysis?: SecurityAndAnalysis | null;
   /**
    * The custom properties that were defined for the repository. The keys are the custom property names, and the values are the corresponding custom property values.
@@ -734,4 +521,81 @@ export const checkFullRepository: ResponseCheck = (value, path) => {
   checkField(value, path, "source", checkRepository);
   checkField(value, path, "code_of_conduct", checkCodeOfConductSimple);
   checkField(value, path, "security_and_analysis", checkSecurityAndAnalysis);
+};
+
+/**
+ * Color-coded labels help you categorize and filter your issues (just like labels in Gmail).
+ */
+export interface Label {
+  /**
+   * Unique identifier for the label.
+   *
+   * @example 208045946
+   */
+  id: number;
+  /**
+   * @example "MDU6TGFiZWwyMDgwNDU5NDY="
+   */
+  nodeId: string;
+  /**
+   * URL for the label
+   *
+   * @example "https://api.github.com/repositories/42/labels/bug"
+   */
+  url: string;
+  /**
+   * The name of the label.
+   *
+   * @example "bug"
+   */
+  name: string;
+  /**
+   * Optional description of the label, such as its purpose.
+   *
+   * @example "Something isn't working"
+   */
+  description: string | null;
+  /**
+   * 6-character hex code, without the leading #, identifying the color
+   *
+   * @example "FFFFFF"
+   */
+  color: string;
+  /**
+   * Whether this label comes by default in a new repository.
+   *
+   * @example true
+   */
+  default: boolean;
+  /**
+   * Timestamp indicating when the label was archived, or `null` if it has not been archived.
+   *
+   * @example "2023-01-01T12:00:00Z"
+   */
+  archivedAt: string | null;
+  /**
+   * The user who archived the label, or `null` if it has not been archived.
+   */
+  archivedBy: SimpleUser | null;
+  [key: string]: any;
+}
+
+/** Checks a {@link Label} as the API sent it. */
+export const checkLabel: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["id", "node_id", "url", "name", "color", "default"]);
+  nullWhenMissing(value, ["description", "archived_at", "archived_by"]);
+  checkField(value, path, "archived_by", checkSimpleUser);
+};
+
+/**
+ * Hypermedia Link
+ */
+export interface Link {
+  href: string;
+  [key: string]: any;
+}
+
+/** Checks a {@link Link} as the API sent it. */
+export const checkLink: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["href"]);
 };

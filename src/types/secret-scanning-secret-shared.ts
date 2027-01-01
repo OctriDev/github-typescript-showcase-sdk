@@ -10,13 +10,13 @@ import type { SecretScanningRowVersion } from "./secret-scanning-secret-scanning
 
 import type { AlertCreatedAt, AlertHtmlUrl, AlertNumber, AlertUrl } from "./shared-alert";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import { type ResponseCheck, checkEach, checkField, requireFields } from "../response-checks";
 
 import { checkNullableSecretScanningFirstDetectedLocation } from "./secret-scanning-nullable";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 export type SecretScanningAlertMetadata = {
   /**
@@ -57,9 +57,6 @@ export type SecretScanningAlertResolutionWebhook =
 
 export type SecretScanningAlertState = "open" | "resolved" | (string & {});
 
-/**
- * Typed representation of the `SecretScanningAlertWebhook` API schema.
- */
 export interface SecretScanningAlertWebhook {
   /**
    * The security alert number.
@@ -186,9 +183,6 @@ export interface SecretScanningAlertWebhook {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SecretScanningAlertWithMetadata` API schema.
- */
 export interface SecretScanningAlertWithMetadata {
   /**
    * The security alert number.

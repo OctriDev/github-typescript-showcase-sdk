@@ -54,6 +54,7 @@ import {
 } from "./client-transport";
 import { isPlainObject } from "./client-utils";
 import { errorBodyFits } from "./error-models";
+import { ERROR_STATUSES } from "./error-statuses";
 export * from "./client-types";
 export { sseText, unwrapStreamEvent, SseParser } from "./client-transport";
 const DEFAULT_RETRY: RetryConfig = {
@@ -264,6 +265,19 @@ function streamError(text: string, status: number, headers: Record<string, strin
     findRequestId(headers),
     (code as string | undefined) ?? null,
   );
+}
+
+// A browser names itself, and asks the API first whether it may send this header.
+const USER_AGENT = (
+  globalThis as { navigator?: { userAgent?: string } }
+).navigator?.userAgent?.startsWith("Mozilla/")
+  ? null
+  : "octridev-github/1.1.4";
+
+/** Names the package to the API, unless the caller names something else. */
+function nameClient(headers: Record<string, string>): void {
+  const named = Object.keys(headers).some((name) => name.toLowerCase() === "user-agent");
+  if (USER_AGENT !== null && !named) headers["User-Agent"] = USER_AGENT;
 }
 
 /**
@@ -561,9 +575,17 @@ function captureContext(): Record<string, unknown> {
 function decodeErrorBody(
   body: unknown,
   statusCode: number,
-  errors: Readonly<Record<string, string>> | undefined,
+  declared: string | Readonly<Record<string, string>> | undefined,
+  operationId: string,
 ): SdkErrorBody | null {
   const status = String(statusCode);
+  // One model for every status the operation declares, and for no other.
+  const errors =
+    typeof declared === "string"
+      ? Object.fromEntries(
+          (ERROR_STATUSES[operationId] ?? ["default"]).map((known) => [known, declared]),
+        )
+      : declared;
   const model = errors?.[status] ?? errors?.[`${status[0]}XX`] ?? errors?.default;
   if (model === undefined || body === null || typeof body !== "object") return null;
 
@@ -605,6 +627,7 @@ export async function sdkRequest<T>(options: SdkRequestOptions): Promise<SdkResp
     const extraQuery: Record<string, string> = {};
     if (foreign) headers = withoutCredentialHeaders(headers);
     else await applyAuth(config, headers, extraQuery, options.operationId);
+    nameClient(headers);
     // For multipart, the runtime sets Content-Type (with the boundary) itself.
     // Only the encoder knows the boundary, so assigning the header here strips
     // it and every parser sees a body it cannot split.
@@ -674,7 +697,7 @@ export async function sdkRequest<T>(options: SdkRequestOptions): Promise<SdkResp
         result.data,
         result.headers,
         result.requestId,
-        decodeErrorBody(result.data, result.statusCode, options.errors),
+        decodeErrorBody(result.data, result.statusCode, options.errors, options.operationId),
       );
       logSpan(options, config, trace, spanStart, "error");
       await logError(httpError, options, config, trace);
@@ -772,6 +795,7 @@ export async function* sdkStream<T = unknown>(
   const extraQuery: Record<string, string> = {};
   if (foreign) headers = withoutCredentialHeaders(headers);
   else await applyAuth(config, headers, extraQuery, options.operationId);
+  nameClient(headers);
   if (options.body !== undefined) {
     const contentType = options.contentType ?? "application/json";
     // See the non-streaming path: multipart's boundary comes from the encoder.
@@ -812,7 +836,7 @@ export async function* sdkStream<T = unknown>(
       errBody,
       respHeaders,
       requestId,
-      decodeErrorBody(errBody, response.status, options.errors),
+      decodeErrorBody(errBody, response.status, options.errors, options.operationId),
     );
   }
   const streamHeaders = collectHeaders(response);

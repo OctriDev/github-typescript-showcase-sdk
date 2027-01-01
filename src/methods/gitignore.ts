@@ -23,7 +23,7 @@ export function listTemplates(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -56,10 +56,10 @@ export function gitignoreGetTemplate(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkGitignoreTemplate)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkGitignoreTemplate)),
+        response.data,
       ),
   );
 }

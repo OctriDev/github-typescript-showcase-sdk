@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookCustomPropertyPromotedToEnterprise` API schema.
+ * custom property promoted to business event
  */
 export interface WebhookCustomPropertyPromotedToEnterprise {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "promote_to_enterprise" | (string & {});
   /**
    * Custom property defined on an organization

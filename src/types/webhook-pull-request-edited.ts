@@ -12,46 +12,25 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksNumber } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookPullRequestEdited` API schema.
+ * pull_request edited event
  */
 export interface WebhookPullRequestEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
   /**
    * The changes to the comment if the action was `edited`.
    */
   changes: {
-    /**
-     * Optional object value serialized in the `base` wire field.
-     */
     base?: {
-      /**
-       * Required object value serialized in the `ref` wire field.
-       */
       ref: {
-        /**
-         * Required `string` value serialized in the `from` wire field.
-         */
         from: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `sha` wire field.
-       */
       sha: {
-        /**
-         * Required `string` value serialized in the `from` wire field.
-         */
         from: string;
         [key: string]: any;
       };
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `body` wire field.
-     */
     body?: {
       /**
        * The previous version of the body if the action was `edited`.
@@ -59,9 +38,6 @@ export interface WebhookPullRequestEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `title` wire field.
-     */
     title?: {
       /**
        * The previous version of the title if the action was `edited`.
@@ -92,9 +68,6 @@ export interface WebhookPullRequestEdited {
    * organization, or when the event occurs from activity in a repository owned by an organization.
    */
   organization?: OrganizationSimpleWebhooks;
-  /**
-   * Required API value serialized in the `pull_request` wire field.
-   */
   pullRequest: PullRequestWebhook;
   /**
    * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property

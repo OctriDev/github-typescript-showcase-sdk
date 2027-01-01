@@ -151,22 +151,17 @@ export function copilotGetCopilotCloudAgentConfiguration(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/copilot/cloud-agent/configuration`,
         operationId: "copilotGetCopilotCloudAgentConfiguration",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, [
                 "enabled_tools",
                 "require_actions_workflow_approval",

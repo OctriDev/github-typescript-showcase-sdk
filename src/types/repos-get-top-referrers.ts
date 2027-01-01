@@ -8,20 +8,14 @@ import { type ResponseCheck, requireFields } from "../response-checks";
  */
 export interface ReferrerTraffic {
   /**
-   * Required `string` value serialized in the `referrer` wire field.
-   *
    * @example "Google"
    */
   referrer: string;
   /**
-   * Required `integer` value serialized in the `count` wire field.
-   *
    * @example 4
    */
   count: number;
   /**
-   * Required `integer` value serialized in the `uniques` wire field.
-   *
    * @example 3
    */
   uniques: number;

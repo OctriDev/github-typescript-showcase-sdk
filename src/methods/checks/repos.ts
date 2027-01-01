@@ -191,8 +191,7 @@ export interface ChecksCreateParams {
  *   app. Each action includes a `label`, `identifier` and `description`. A maximum
  *   of three actions are accepted. To learn more about check runs and requested
  *   actions, see "[Check runs and requested
- *   actions](https://docs.github.com/rest/guides/using-the-rest-api-to-interact-wi
- *   th-checks#check-runs-and-requested-actions)."
+ *   actions](https://docs.github.com/rest/guides/using-the-rest-api-to-interact-with-checks#check-runs-and-requested-actions)."
  */
 export function checksCreate(
   config: ClientConfig,
@@ -215,15 +214,15 @@ export function checksCreate(
 ): SdkPromise<SdkResource<CheckRun>> {
   return sdkPromise(
     async () => {
-      if (startedAt != null) {
+      if (startedAt !== undefined) {
         validateDateTime("started_at", startedAt);
       }
 
-      if (completedAt != null) {
+      if (completedAt !== undefined) {
         validateDateTime("completed_at", completedAt);
       }
 
-      if (actions != null) {
+      if (actions !== undefined) {
         validateItems("actions", actions, { max: 3 });
       }
 
@@ -249,13 +248,13 @@ export function checksCreate(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCheckRun), "CheckRun") as CheckRun,
+          response,
+          () => fromWire(checkResponse(response.data, checkCheckRun), "CheckRun") as CheckRun,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -294,13 +293,13 @@ export function checksGet(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCheckRun), "CheckRun") as CheckRun,
+          response,
+          () => fromWire(checkResponse(response.data, checkCheckRun), "CheckRun") as CheckRun,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -636,13 +635,13 @@ export function checksUpdate(
         body: toWire(body, "checksUpdate body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCheckRun), "CheckRun") as CheckRun,
+          response,
+          () => fromWire(checkResponse(response.data, checkCheckRun), "CheckRun") as CheckRun,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -666,12 +665,10 @@ export interface ChecksListAnnotationsParams {
  * @param checkRunId - The unique identifier of the check run.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function checksListAnnotations(
   config: ClientConfig,
@@ -692,19 +689,19 @@ export function checksListAnnotations(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCheckAnnotation);
               }),
               "CheckAnnotation",
             ) as CheckAnnotation[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -748,11 +745,11 @@ export function checksRerequestRun(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/check-runs/${encodePathSegment(checkRunId, "check_run_id")}/rerequest`,
         operationId: "checksRerequestRun",
-        errors: { "403": "BasicError", "404": "BasicError", "422": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

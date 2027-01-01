@@ -36,26 +36,18 @@ export function codespacesStartForAuthenticatedUser(
         method: "POST",
         path: `/user/codespaces/${encodePathSegment(codespaceName, "codespace_name")}/start`,
         operationId: "codespacesStartForAuthenticatedUser",
-        errors: {
-          "400": "BasicError",
-          "401": "BasicError",
-          "402": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "409": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCodespace), "Codespace") as Codespace,
+          response,
+          () => fromWire(checkResponse(response.data, checkCodespace), "Codespace") as Codespace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -28,6 +28,7 @@ import {
   copilotSpacesCreateForUser,
   copilotSpacesGetForUser,
   copilotSpacesUpdateForUser,
+  copilotSpacesDeleteForUser,
 } from "../../../dist/methods/copilotSpaces/copilotSpaces.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
@@ -196,6 +197,16 @@ const CALL = {
         generalInstructions: bag.__body?.["general_instructions"],
         baseRole: bag.__body?.["base_role"],
         resourcesAttributes: bag.__body?.["resources_attributes"],
+        username: bag["username"],
+        spaceNumber: bag["space_number"],
+      }),
+  },
+  copilotSpacesDeleteForUser: {
+    route: "copilotSpacesDeleteForUser",
+    endpoint: "DELETE /users/{username}/copilot-spaces/{space_number}",
+    mediaType: null,
+    invoke: (bag) =>
+      copilotSpacesDeleteForUser(config, {
         username: bag["username"],
         spaceNumber: bag["space_number"],
       }),

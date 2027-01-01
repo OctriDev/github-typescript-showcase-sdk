@@ -43,12 +43,10 @@ export interface CodespacesListOrgSecretsParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function codespacesListOrgSecrets(
   config: ClientConfig,
@@ -77,12 +75,12 @@ export function codespacesListOrgSecrets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "secrets"]);
               checkItems(value, path, "secrets", checkCodespacesOrgSecret);
             }),
@@ -122,17 +120,17 @@ export function codespacesGetOrgPublicKey(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodespacesPublicKey),
+              checkResponse(response.data, checkCodespacesPublicKey),
               "CodespacesPublicKey",
             ) as CodespacesPublicKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -164,17 +162,17 @@ export function codespacesGetOrgSecret(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodespacesOrgSecret),
+              checkResponse(response.data, checkCodespacesOrgSecret),
               "CodespacesOrgSecret",
             ) as CodespacesOrgSecret,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -207,21 +205,19 @@ export interface CodespacesCreateOrUpdateOrgSecretParams {
  * @param encryptedValue - The value for your secret, encrypted with
  *   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
  *   using the public key retrieved from the [Get an organization public
- *   key](https://docs.github.com/rest/codespaces/organization-secrets#get-an-organ
- *   ization-public-key) endpoint.
+ *   key](https://docs.github.com/rest/codespaces/organization-secrets#get-an-organization-public-key)
+ *   endpoint.
  * @param keyId - The ID of the key you used to encrypt the secret.
  * @param selectedRepositoryIds - An array of repository IDs that can access the
  *   organization secret. You can only provide a list of repository IDs when the
  *   `visibility` is set to `selected`. You can manage the list of selected
  *   repositories using the [List selected repositories for an organization
- *   secret](https://docs.github.com/rest/codespaces/organization-secrets#list-sele
- *   cted-repositories-for-an-organization-secret), [Set selected repositories for
- *   an organization
- *   secret](https://docs.github.com/rest/codespaces/organization-secrets#set-selec
- *   ted-repositories-for-an-organization-secret), and [Remove selected repository
- *   from an organization
- *   secret](https://docs.github.com/rest/codespaces/organization-secrets#remove-se
- *   lected-repository-from-an-organization-secret) endpoints.
+ *   secret](https://docs.github.com/rest/codespaces/organization-secrets#list-selected-repositories-for-an-organization-secret),
+ *   [Set selected repositories for an organization
+ *   secret](https://docs.github.com/rest/codespaces/organization-secrets#set-selected-repositories-for-an-organization-secret),
+ *   and [Remove selected repository from an organization
+ *   secret](https://docs.github.com/rest/codespaces/organization-secrets#remove-selected-repository-from-an-organization-secret)
+ *   endpoints.
  */
 export function codespacesCreateOrUpdateOrgSecret(
   config: ClientConfig,
@@ -238,7 +234,7 @@ export function codespacesCreateOrUpdateOrgSecret(
 ): SdkPromise<EmptyObject> {
   return sdkPromise(
     async () => {
-      if (encryptedValue != null) {
+      if (encryptedValue !== undefined) {
         validatePattern(
           "encrypted_value",
           encryptedValue,
@@ -263,7 +259,7 @@ export function codespacesCreateOrUpdateOrgSecret(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -292,7 +288,7 @@ export function codespacesDeleteOrgSecret(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/codespaces/secrets/${encodePathSegment(secretName, "secret_name")}`,
         operationId: "codespacesDeleteOrgSecret",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -319,12 +315,10 @@ export interface CodespacesListSelectedReposForOrgSecretParams {
  * @param secretName - The name of the secret.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function codespacesListSelectedReposForOrgSecret(
   config: ClientConfig,
@@ -345,7 +339,7 @@ export function codespacesListSelectedReposForOrgSecret(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/codespaces/secrets/${encodePathSegment(secretName, "secret_name")}/repositories`,
         operationId: "codespacesListSelectedReposForOrgSecret",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -354,12 +348,12 @@ export function codespacesListSelectedReposForOrgSecret(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", checkMinimalRepository);
             }),
@@ -396,11 +390,10 @@ export interface CodespacesSetSelectedReposForOrgSecretParams {
  *   organization secret. You can only provide a list of repository ids when the
  *   `visibility` is set to `selected`. You can add and remove individual
  *   repositories using the [Set selected repositories for an organization
- *   secret](https://docs.github.com/rest/codespaces/organization-secrets#set-selec
- *   ted-repositories-for-an-organization-secret) and [Remove selected repository
- *   from an organization
- *   secret](https://docs.github.com/rest/codespaces/organization-secrets#remove-se
- *   lected-repository-from-an-organization-secret) endpoints.
+ *   secret](https://docs.github.com/rest/codespaces/organization-secrets#set-selected-repositories-for-an-organization-secret)
+ *   and [Remove selected repository from an organization
+ *   secret](https://docs.github.com/rest/codespaces/organization-secrets#remove-selected-repository-from-an-organization-secret)
+ *   endpoints.
  */
 export function codespacesSetSelectedReposForOrgSecret(
   config: ClientConfig,
@@ -418,7 +411,7 @@ export function codespacesSetSelectedReposForOrgSecret(
         method: "PUT",
         path: `/orgs/${encodePathSegment(org, "org")}/codespaces/secrets/${encodePathSegment(secretName, "secret_name")}/repositories`,
         operationId: "codespacesSetSelectedReposForOrgSecret",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -541,12 +534,10 @@ export interface CodespacesListRepoSecretsParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function codespacesListRepoSecrets(
   config: ClientConfig,
@@ -575,12 +566,12 @@ export function codespacesListRepoSecrets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "secrets"]);
               checkItems(value, path, "secrets", checkRepoCodespacesSecret);
             }),
@@ -624,17 +615,17 @@ export function codespacesGetRepoPublicKey(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodespacesPublicKey),
+              checkResponse(response.data, checkCodespacesPublicKey),
               "CodespacesPublicKey",
             ) as CodespacesPublicKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -670,17 +661,17 @@ export function codespacesGetRepoSecret(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepoCodespacesSecret),
+              checkResponse(response.data, checkRepoCodespacesSecret),
               "RepoCodespacesSecret",
             ) as RepoCodespacesSecret,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -710,8 +701,8 @@ export interface CodespacesCreateOrUpdateRepoSecretParams {
  * @param encryptedValue - Value for your secret, encrypted with
  *   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
  *   using the public key retrieved from the [Get a repository public
- *   key](https://docs.github.com/rest/codespaces/repository-secrets#get-a-reposito
- *   ry-public-key) endpoint.
+ *   key](https://docs.github.com/rest/codespaces/repository-secrets#get-a-repository-public-key)
+ *   endpoint.
  * @param keyId - ID of the key you used to encrypt the secret.
  */
 export function codespacesCreateOrUpdateRepoSecret(
@@ -728,7 +719,7 @@ export function codespacesCreateOrUpdateRepoSecret(
 ): SdkPromise<EmptyObject> {
   return sdkPromise(
     async () => {
-      if (encryptedValue != null) {
+      if (encryptedValue !== undefined) {
         validatePattern(
           "encrypted_value",
           encryptedValue,
@@ -750,7 +741,7 @@ export function codespacesCreateOrUpdateRepoSecret(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

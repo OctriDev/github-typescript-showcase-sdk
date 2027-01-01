@@ -19,37 +19,16 @@ import { checkTeam } from "./shared-team";
  * Review Dismissed Issue Event
  */
 export interface ReviewDismissedIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -57,25 +36,10 @@ export interface ReviewDismissedIssueEvent {
    * and built-in webhooks. GitHub apps are first class actors within GitHub.
    */
   performedViaGithubApp: NullableIntegration | null;
-  /**
-   * Required object value serialized in the `dismissed_review` wire field.
-   */
   dismissedReview: {
-    /**
-     * Required `string` value serialized in the `state` wire field.
-     */
     state: string;
-    /**
-     * Required `integer` value serialized in the `review_id` wire field.
-     */
     reviewId: number;
-    /**
-     * Required `string` value serialized in the `dismissal_message` wire field.
-     */
     dismissalMessage: string | null;
-    /**
-     * Optional `string` value serialized in the `dismissal_commit_id` wire field.
-     */
     dismissalCommitId?: string;
     [key: string]: any;
   };
@@ -106,37 +70,16 @@ export const checkReviewDismissedIssueEvent: ResponseCheck = (value, path) => {
  * Review Requested Issue Event
  */
 export interface ReviewRequestedIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -182,37 +125,16 @@ export const checkReviewRequestedIssueEvent: ResponseCheck = (value, path) => {
  * Review Request Removed Issue Event
  */
 export interface ReviewRequestRemovedIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and

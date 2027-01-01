@@ -9,13 +9,7 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-/**
- * Typed representation of the `WebhookMergeGroupDestroyed` API schema.
- */
 export interface WebhookMergeGroupDestroyed {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "destroyed" | (string & {});
   /**
    * Explains why the merge group is being destroyed. The group could have been merged, removed from

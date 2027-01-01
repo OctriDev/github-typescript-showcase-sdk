@@ -37,12 +37,10 @@ export interface CampaignsListOrgCampaignsParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param direction - The direction to sort the results by.
  * @param state - If specified, only campaigns with this state will be returned.
  * @param sort - The property by which to sort the results.
@@ -70,19 +68,19 @@ export function campaignsListOrgCampaigns(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCampaignSummary);
               }),
               "CampaignSummary",
             ) as CampaignSummary[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -156,19 +154,19 @@ export function campaignsCreateCampaign(
 
       validateDateTime("ends_at", endsAt);
 
-      if (managers != null) {
+      if (managers !== undefined) {
         validateItems("managers", managers, { max: 10 });
       }
 
-      if (teamManagers != null) {
+      if (teamManagers !== undefined) {
         validateItems("team_managers", teamManagers, { max: 10 });
       }
 
-      if (contactLink != null) {
+      if (contactLink !== undefined && contactLink !== null) {
         validateUri("contact_link", contactLink);
       }
 
-      if (codeScanningAlerts != null) {
+      if (codeScanningAlerts !== undefined && codeScanningAlerts !== null) {
         validateItems("code_scanning_alerts", codeScanningAlerts, { min: 1 });
       }
 
@@ -200,17 +198,17 @@ export function campaignsCreateCampaign(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCampaignSummary),
+              checkResponse(response.data, checkCampaignSummary),
               "CampaignSummary",
             ) as CampaignSummary,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -246,17 +244,17 @@ export function campaignsGetCampaignSummary(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCampaignSummary),
+              checkResponse(response.data, checkCampaignSummary),
               "CampaignSummary",
             ) as CampaignSummary,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -309,27 +307,27 @@ export function campaignsUpdateCampaign(
 ): SdkPromise<SdkResource<CampaignSummary>> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { min: 1, max: 50 });
       }
 
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { min: 1, max: 255 });
       }
 
-      if (managers != null) {
+      if (managers !== undefined) {
         validateItems("managers", managers, { max: 10 });
       }
 
-      if (teamManagers != null) {
+      if (teamManagers !== undefined) {
         validateItems("team_managers", teamManagers, { max: 10 });
       }
 
-      if (endsAt != null) {
+      if (endsAt !== undefined) {
         validateDateTime("ends_at", endsAt);
       }
 
-      if (contactLink != null) {
+      if (contactLink !== undefined && contactLink !== null) {
         validateUri("contact_link", contactLink);
       }
 
@@ -357,17 +355,17 @@ export function campaignsUpdateCampaign(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCampaignSummary),
+              checkResponse(response.data, checkCampaignSummary),
               "CampaignSummary",
             ) as CampaignSummary,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDependabotAlertWithdrawn` API schema.
+ * Dependabot alert withdrawn event
  */
 export interface WebhookDependabotAlertWithdrawn {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "withdrawn" | (string & {});
   /**
    * Identifiers for a withdrawn Dependabot alert, captured before deletion so that

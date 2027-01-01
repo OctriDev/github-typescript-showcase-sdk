@@ -9,189 +9,54 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-/**
- * Typed representation of the `WebhookInstallationTargetRenamed` API schema.
- */
 export interface WebhookInstallationTargetRenamed {
-  /**
-   * Required object value serialized in the `account` wire field.
-   */
   account: {
-    /**
-     * Optional `string` value serialized in the `archived_at` wire field.
-     */
     archivedAt?: string | null;
-    /**
-     * Required `string` value serialized in the `avatar_url` wire field.
-     */
     avatarUrl: string;
-    /**
-     * Optional `string` value serialized in the `created_at` wire field.
-     */
     createdAt?: string;
-    /**
-     * Optional API value serialized in the `description` wire field.
-     */
     description?: unknown | null;
-    /**
-     * Optional `string` value serialized in the `events_url` wire field.
-     */
     eventsUrl?: string;
-    /**
-     * Optional `integer` value serialized in the `followers` wire field.
-     */
     followers?: number;
-    /**
-     * Optional `string` value serialized in the `followers_url` wire field.
-     */
     followersUrl?: string;
-    /**
-     * Optional `integer` value serialized in the `following` wire field.
-     */
     following?: number;
-    /**
-     * Optional `string` value serialized in the `following_url` wire field.
-     */
     followingUrl?: string;
-    /**
-     * Optional `string` value serialized in the `gists_url` wire field.
-     */
     gistsUrl?: string;
-    /**
-     * Optional `string` value serialized in the `gravatar_id` wire field.
-     */
     gravatarId?: string;
-    /**
-     * Optional `boolean` value serialized in the `has_organization_projects` wire field.
-     */
     hasOrganizationProjects?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `has_repository_projects` wire field.
-     */
     hasRepositoryProjects?: boolean;
-    /**
-     * Optional `string` value serialized in the `hooks_url` wire field.
-     */
     hooksUrl?: string;
-    /**
-     * Required `string` value serialized in the `html_url` wire field.
-     */
     htmlUrl: string;
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Optional `boolean` value serialized in the `is_verified` wire field.
-     */
     isVerified?: boolean;
-    /**
-     * Optional `string` value serialized in the `issues_url` wire field.
-     */
     issuesUrl?: string;
-    /**
-     * Optional `string` value serialized in the `login` wire field.
-     */
     login?: string;
-    /**
-     * Optional `string` value serialized in the `members_url` wire field.
-     */
     membersUrl?: string;
-    /**
-     * Optional `string` value serialized in the `name` wire field.
-     */
     name?: string;
-    /**
-     * Required `string` value serialized in the `node_id` wire field.
-     */
     nodeId: string;
-    /**
-     * Optional `string` value serialized in the `organizations_url` wire field.
-     */
     organizationsUrl?: string;
-    /**
-     * Optional `integer` value serialized in the `public_gists` wire field.
-     */
     publicGists?: number;
-    /**
-     * Optional `string` value serialized in the `public_members_url` wire field.
-     */
     publicMembersUrl?: string;
-    /**
-     * Optional `integer` value serialized in the `public_repos` wire field.
-     */
     publicRepos?: number;
-    /**
-     * Optional `string` value serialized in the `received_events_url` wire field.
-     */
     receivedEventsUrl?: string;
-    /**
-     * Optional `string` value serialized in the `repos_url` wire field.
-     */
     reposUrl?: string;
-    /**
-     * Optional `boolean` value serialized in the `site_admin` wire field.
-     */
     siteAdmin?: boolean;
-    /**
-     * Optional `string` value serialized in the `slug` wire field.
-     */
     slug?: string;
-    /**
-     * Optional `string` value serialized in the `starred_url` wire field.
-     */
     starredUrl?: string;
-    /**
-     * Optional `string` value serialized in the `subscriptions_url` wire field.
-     */
     subscriptionsUrl?: string;
-    /**
-     * Optional `string` value serialized in the `type` wire field.
-     */
     type?: string;
-    /**
-     * Optional `string` value serialized in the `updated_at` wire field.
-     */
     updatedAt?: string;
-    /**
-     * Optional `string` value serialized in the `url` wire field.
-     */
     url?: string;
-    /**
-     * Optional API value serialized in the `website_url` wire field.
-     */
     websiteUrl?: unknown | null;
-    /**
-     * Optional `string` value serialized in the `user_view_type` wire field.
-     */
     userViewType?: string;
     [key: string]: any;
   };
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "renamed" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Optional object value serialized in the `login` wire field.
-     */
     login?: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `slug` wire field.
-     */
     slug?: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string;
       [key: string]: any;
     };
@@ -223,9 +88,6 @@ export interface WebhookInstallationTargetRenamed {
    * A GitHub user.
    */
   sender?: SimpleUser;
-  /**
-   * Required `string` value serialized in the `target_type` wire field.
-   */
   targetType: string;
   [key: string]: any;
 }

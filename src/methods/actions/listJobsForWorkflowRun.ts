@@ -19,47 +19,6 @@ import {
   sdkResources,
 } from "../../client";
 
-export type ActionsForceCancelWorkflowRunError = BasicError;
-
-export interface ActionsForceCancelWorkflowRunParams {
-  owner: string;
-  repo: string;
-  runId: number;
-}
-
-/**
- * Cancels a workflow run and bypasses conditions that would otherwise cause a workflow execution to
- * continue, such as an `always()` condition on a job. You should only use this endpoint to cancel a
- * workflow run when the workflow run is not responding to `POST
- * /repos/{owner}/{repo}/actions/runs/{run_id}/cancel`. OAuth tokens and personal access tokens
- * (classic) need the `repo` scope to use this endpoint.
- *
- * @param owner - The account owner of the repository. The name is not case
- *   sensitive.
- * @param repo - The name of the repository without the `.git` extension. The
- *   name is not case sensitive.
- * @param runId - The unique identifier of the workflow run.
- */
-export function actionsForceCancelWorkflowRun(
-  config: ClientConfig,
-  { owner, repo, runId }: ActionsForceCancelWorkflowRunParams,
-  requestOptions?: RequestOptions,
-): SdkPromise<EmptyObject> {
-  return sdkPromise(
-    () =>
-      sdkRequest<EmptyObject>({
-        method: "POST",
-        path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/runs/${encodePathSegment(runId, "run_id")}/force-cancel`,
-        operationId: "actionsForceCancelWorkflowRun",
-        errors: { "409": "BasicError" },
-        responseDecoder: "json",
-        ...requestOptions,
-        config,
-      }),
-    (_resp) => _resp.data,
-  );
-}
-
 export interface ActionsListJobsForWorkflowRunParams {
   owner: string;
   repo: string;
@@ -87,12 +46,10 @@ export interface ActionsListJobsForWorkflowRunParams {
  *   run.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListJobsForWorkflowRun(
   config: ClientConfig,
@@ -122,12 +79,12 @@ export function actionsListJobsForWorkflowRun(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "jobs"]);
               checkItems(value, path, "jobs", checkJob);
             }),
@@ -174,7 +131,7 @@ export function actionsDownloadWorkflowRunLogs(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -206,7 +163,7 @@ export function actionsDeleteWorkflowRunLogs(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/runs/${encodePathSegment(runId, "run_id")}/logs`,
         operationId: "actionsDeleteWorkflowRunLogs",
-        errors: { "403": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -247,19 +204,19 @@ export function actionsGetPendingDeploymentsForRun(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPendingDeployment);
               }),
               "PendingDeployment",
             ) as PendingDeployment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -319,19 +276,19 @@ export function actionsReviewPendingDeploymentsForRun(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkDeployment);
               }),
               "Deployment",
             ) as Deployment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -373,7 +330,7 @@ export function actionsReRunWorkflow(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -416,7 +373,7 @@ export function actionsReRunWorkflowFailedJobs(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -461,17 +418,17 @@ export function actionsGetWorkflowRunUsage(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkWorkflowRunUsage),
+              checkResponse(response.data, checkWorkflowRunUsage),
               "WorkflowRunUsage",
             ) as WorkflowRunUsage,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

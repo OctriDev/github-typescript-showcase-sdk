@@ -50,7 +50,7 @@ export function projectsCreateDraftItemForAuthenticatedUser(
         method: "POST",
         path: `/user/${encodePathSegment(userId, "user_id")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/drafts`,
         operationId: "projectsCreateDraftItemForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -60,17 +60,17 @@ export function projectsCreateDraftItemForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2ItemSimple),
+              checkResponse(response.data, checkProjectsV2ItemSimple),
               "ProjectsV2ItemSimple",
             ) as ProjectsV2ItemSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

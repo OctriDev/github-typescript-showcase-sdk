@@ -11,15 +11,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksIssue } from "./webhooks-issue-shared";
+import type { WebhooksIssue } from "./webhooks-issue";
 
 /**
- * Typed representation of the `WebhookIssuesUntyped` API schema.
+ * issues untyped event
  */
 export interface WebhookIssuesUntyped {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "untyped" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

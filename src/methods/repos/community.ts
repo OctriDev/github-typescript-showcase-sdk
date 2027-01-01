@@ -48,17 +48,17 @@ export function reposGetCommunityProfileMetrics(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCommunityProfile),
+              checkResponse(response.data, checkCommunityProfile),
               "CommunityProfile",
             ) as CommunityProfile,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -15,13 +15,7 @@ import { checkTeam } from "./shared-team";
  * Pull Request Review Request
  */
 export interface PullRequestReviewRequest {
-  /**
-   * Required array value serialized in the `users` wire field.
-   */
   users: SimpleUser[];
-  /**
-   * Required array value serialized in the `teams` wire field.
-   */
   teams: Team[];
   [key: string]: any;
 }

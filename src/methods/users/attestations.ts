@@ -41,20 +41,17 @@ export interface UsersListAttestationsBulkParams {
  * @param subjectDigests - List of subject digests to fetch attestations for.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param predicateType - Optional filter for fetching attestations with a given
  *   predicate type. This option accepts `provenance`, `sbom`, `release`, or
  *   freeform text for custom predicate types.
@@ -185,11 +182,11 @@ export function usersListAttestationsBulk(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
-          fromWire(_resp.data, "usersListAttestationsBulk response") as {
+          fromWire(response.data, "usersListAttestationsBulk response") as {
             /**
              * Mapping of subject digest to bundles.
              */
@@ -282,7 +279,7 @@ export function usersDeleteAttestationsBulk(
         method: "POST",
         path: `/users/${encodePathSegment(username, "username")}/attestations/delete-request`,
         operationId: "usersDeleteAttestationsBulk",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: toWire(body, "usersDeleteAttestationsBulk body"),
@@ -320,7 +317,7 @@ export function usersDeleteAttestationsBySubjectDigest(
         method: "DELETE",
         path: `/users/${encodePathSegment(username, "username")}/attestations/digest/${encodePathSegment(subjectDigest, "subject_digest")}`,
         operationId: "usersDeleteAttestationsBySubjectDigest",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -353,7 +350,7 @@ export function usersDeleteAttestationsById(
         method: "DELETE",
         path: `/users/${encodePathSegment(username, "username")}/attestations/${encodePathSegment(attestationId, "attestation_id")}`,
         operationId: "usersDeleteAttestationsById",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -390,20 +387,17 @@ export interface UsersListAttestationsParams {
  * @param subjectDigest - Subject Digest
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param predicateType - Optional filter for fetching attestations with a given
  *   predicate type. This option accepts `provenance`, `sbom`, `release`, or
  *   freeform text for custom predicate types.
@@ -455,7 +449,7 @@ export function usersListAttestations(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/attestations/${encodePathSegment(subjectDigest, "subject_digest")}`,
         operationId: "usersListAttestations",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -466,11 +460,11 @@ export function usersListAttestations(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
-          fromWire(_resp.data, "usersListAttestations response") as {
+          fromWire(response.data, "usersListAttestations response") as {
             attestations?: {
               /**
                * The attestation's Sigstore Bundle.

@@ -49,17 +49,17 @@ export function pullsListRequestedReviewers(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReviewRequest),
+              checkResponse(response.data, checkPullRequestReviewRequest),
               "PullRequestReviewRequest",
             ) as PullRequestReviewRequest,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -121,17 +121,17 @@ export function pullsRequestReviewers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestSimple),
+              checkResponse(response.data, checkPullRequestSimple),
               "PullRequestSimple",
             ) as PullRequestSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -176,7 +176,7 @@ export function pullsRemoveRequestedReviewers(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/pulls/${encodePathSegment(pullNumber, "pull_number")}/requested_reviewers`,
         operationId: "pullsRemoveRequestedReviewers",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -186,17 +186,17 @@ export function pullsRemoveRequestedReviewers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestSimple),
+              checkResponse(response.data, checkPullRequestSimple),
               "PullRequestSimple",
             ) as PullRequestSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -253,7 +253,7 @@ export function pullsRerequestReviewers(
           `/pulls/${encodePathSegment(pullNumber, "pull_number")}` +
           `/requested_reviewers/rerequest`,
         operationId: "pullsRerequestReviewers",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -263,17 +263,17 @@ export function pullsRerequestReviewers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestSimple),
+              checkResponse(response.data, checkPullRequestSimple),
               "PullRequestSimple",
             ) as PullRequestSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

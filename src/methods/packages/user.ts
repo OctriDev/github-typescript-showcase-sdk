@@ -25,19 +25,19 @@ export function packagesListDockerMigrationConflictingPackagesForAuthenticatedUs
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPackage);
               }),
               "Package",
             ) as Package[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

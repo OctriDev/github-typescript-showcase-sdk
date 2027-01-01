@@ -54,10 +54,13 @@ export function issuesAddAssignees(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkIssue), "Issue") as Issue),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkIssue), "Issue") as Issue,
+        ),
+        response.data,
       ),
   );
 }
@@ -105,10 +108,13 @@ export function issuesRemoveAssignees(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkIssue), "Issue") as Issue),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkIssue), "Issue") as Issue,
+        ),
+        response.data,
       ),
   );
 }
@@ -151,7 +157,7 @@ export function issuesCheckUserCanBeAssignedToIssue(
           `/issues/${encodePathSegment(issueNumber, "issue_number")}` +
           `/assignees/${encodePathSegment(assignee, "assignee")}`,
         operationId: "issuesCheckUserCanBeAssignedToIssue",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

@@ -12,16 +12,10 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksUser } from "./webhooks-user";
 
 /**
- * Typed representation of the `WebhookMemberAdded` API schema.
+ * member added event
  */
 export interface WebhookMemberAdded {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "added" | (string & {});
-  /**
-   * Optional object value serialized in the `changes` wire field.
-   */
   changes?: {
     /**
      * This field is included for legacy purposes; use the `role_name` field instead. The `maintain`
@@ -30,9 +24,6 @@ export interface WebhookMemberAdded {
      * role name, including custom roles.
      */
     permission?: {
-      /**
-       * Required enumerated value serialized in the `to` wire field.
-       */
       to: "write" | "admin" | "read" | (string & {});
       [key: string]: any;
     };
@@ -40,9 +31,6 @@ export interface WebhookMemberAdded {
      * The role assigned to the collaborator.
      */
     roleName?: {
-      /**
-       * Required `string` value serialized in the `to` wire field.
-       */
       to: string;
       [key: string]: any;
     };
@@ -61,7 +49,7 @@ export interface WebhookMemberAdded {
    */
   installation?: SimpleInstallation;
   /**
-   * Required object value serialized in the `member` wire field.
+   * User
    */
   member: WebhooksUser | null;
   /**

@@ -201,13 +201,7 @@ export interface CodeSecurityConfiguration {
    * The URL of the configuration
    */
   htmlUrl?: string;
-  /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt?: string;
-  /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt?: string;
   [key: string]: any;
 }

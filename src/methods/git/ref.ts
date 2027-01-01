@@ -50,18 +50,18 @@ export function gitGetRef(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/git/ref/${encodePathSegment(ref, "ref")}`,
         operationId: "gitGetRef",
-        errors: { "404": "BasicError", "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkGitRef), "GitRef") as GitRef,
+          response,
+          () => fromWire(checkResponse(response.data, checkGitRef), "GitRef") as GitRef,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -9,12 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksIssue } from "./webhooks-issue-shared";
+import type { WebhooksIssue } from "./webhooks-issue";
 
 import type { WebhooksUserMannequin } from "./webhooks-user";
 
 /**
- * Typed representation of the `WebhookIssuesUnassigned` API schema.
+ * issues unassigned event
  */
 export interface WebhookIssuesUnassigned {
   /**
@@ -22,7 +22,7 @@ export interface WebhookIssuesUnassigned {
    */
   action: "unassigned" | (string & {});
   /**
-   * Optional object value serialized in the `assignee` wire field.
+   * User
    */
   assignee?: WebhooksUserMannequin | null;
   /**

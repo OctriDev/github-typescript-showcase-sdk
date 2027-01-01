@@ -94,10 +94,12 @@ export function billingGetGithubBillingPremiumRequestUsageReportOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBillingPremiumRequestUsageReportOrg)),
-        _resp.data,
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkBillingPremiumRequestUsageReportOrg),
+        ),
+        response.data,
       ),
   );
 }
@@ -170,12 +172,12 @@ export function billingGetGithubBillingPremiumRequestUsageReportUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, checkBillingPremiumRequestUsageReportUser),
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkBillingPremiumRequestUsageReportUser),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

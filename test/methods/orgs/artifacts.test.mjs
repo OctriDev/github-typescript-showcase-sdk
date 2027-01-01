@@ -23,6 +23,7 @@ import {
   orgsSetClusterDeploymentRecords,
   orgsCreateClusterDeploymentRecordsJob,
   orgsGetClusterDeploymentRecordsJob,
+  orgsCreateArtifactStorageRecord,
 } from "../../../dist/methods/orgs/artifacts.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
@@ -98,6 +99,26 @@ const CALL = {
         org: bag["org"],
         cluster: bag["cluster"],
         jobId: bag["job_id"],
+      }),
+  },
+  orgsCreateArtifactStorageRecord: {
+    route: "orgsCreateArtifactStorageRecord",
+    endpoint: "POST /orgs/{org}/artifacts/metadata/storage-record",
+    mediaType: "application/json",
+    renamedKeys: ["total_count", "storage_records"],
+    invoke: (bag) =>
+      orgsCreateArtifactStorageRecord(config, {
+        name: bag.__body?.["name"],
+        digest: bag.__body?.["digest"],
+        registryUrl: bag.__body?.["registry_url"],
+        version: bag.__body?.["version"],
+        artifactUrl: bag.__body?.["artifact_url"],
+        path: bag.__body?.["path"],
+        repository: bag.__body?.["repository"],
+        status: bag.__body?.["status"],
+        githubRepository: bag.__body?.["github_repository"],
+        returnRecords: bag.__body?.["return_records"],
+        org: bag["org"],
       }),
   },
 };

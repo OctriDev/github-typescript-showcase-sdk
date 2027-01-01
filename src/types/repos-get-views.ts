@@ -12,20 +12,13 @@ import { checkTraffic } from "./repos-shared";
  */
 export interface ViewTraffic {
   /**
-   * Required `integer` value serialized in the `count` wire field.
-   *
    * @example 14850
    */
   count: number;
   /**
-   * Required `integer` value serialized in the `uniques` wire field.
-   *
    * @example 3782
    */
   uniques: number;
-  /**
-   * Required array value serialized in the `views` wire field.
-   */
   views: Traffic[];
   [key: string]: any;
 }

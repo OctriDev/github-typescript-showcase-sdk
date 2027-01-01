@@ -30,15 +30,16 @@ export function appsGetBySlug(
         method: "GET",
         path: `/apps/${encodePathSegment(appSlug, "app_slug")}`,
         operationId: "appsGetBySlug",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
-        () => fromWire(checkResponse(_resp.data, checkIntegration), "Integration") as Integration,
+        response,
+        () =>
+          fromWire(checkResponse(response.data, checkIntegration), "Integration") as Integration,
       ),
   );
 }

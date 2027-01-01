@@ -4,7 +4,7 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `PagesDeploymentStatus` API schema.
+ * GitHub Pages deployment status
  */
 export interface PagesDeploymentStatus {
   /**
@@ -30,239 +30,65 @@ export interface PagesDeploymentStatus {
  * Pages Health Check Status
  */
 export interface PagesHealthCheck {
-  /**
-   * Optional object value serialized in the `domain` wire field.
-   */
   domain?: {
-    /**
-     * Optional `string` value serialized in the `host` wire field.
-     */
     host?: string;
-    /**
-     * Optional `string` value serialized in the `uri` wire field.
-     */
     uri?: string;
-    /**
-     * Optional `string` value serialized in the `nameservers` wire field.
-     */
     nameservers?: string;
-    /**
-     * Optional `boolean` value serialized in the `dns_resolves` wire field.
-     */
     dnsResolves?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `is_proxied` wire field.
-     */
     isProxied?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_cloudflare_ip` wire field.
-     */
     isCloudflareIp?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_fastly_ip` wire field.
-     */
     isFastlyIp?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_old_ip_address` wire field.
-     */
     isOldIpAddress?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_a_record` wire field.
-     */
     isARecord?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `has_cname_record` wire field.
-     */
     hasCnameRecord?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `has_mx_records_present` wire field.
-     */
     hasMxRecordsPresent?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_valid_domain` wire field.
-     */
     isValidDomain?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `is_apex_domain` wire field.
-     */
     isApexDomain?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `should_be_a_record` wire field.
-     */
     shouldBeARecord?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_cname_to_github_user_domain` wire field.
-     */
     isCnameToGithubUserDomain?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_cname_to_pages_dot_github_dot_com` wire field.
-     */
     isCnameToPagesDotGithubDotCom?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_cname_to_fastly` wire field.
-     */
     isCnameToFastly?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_pointed_to_github_pages_ip` wire field.
-     */
     isPointedToGithubPagesIp?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_non_github_pages_ip_present` wire field.
-     */
     isNonGithubPagesIpPresent?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_pages_domain` wire field.
-     */
     isPagesDomain?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `is_served_by_pages` wire field.
-     */
     isServedByPages?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_valid` wire field.
-     */
     isValid?: boolean;
-    /**
-     * Optional `string` value serialized in the `reason` wire field.
-     */
     reason?: string | null;
-    /**
-     * Optional `boolean` value serialized in the `responds_to_https` wire field.
-     */
     respondsToHttps?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `enforces_https` wire field.
-     */
     enforcesHttps?: boolean;
-    /**
-     * Optional `string` value serialized in the `https_error` wire field.
-     */
     httpsError?: string | null;
-    /**
-     * Optional `boolean` value serialized in the `is_https_eligible` wire field.
-     */
     isHttpsEligible?: boolean | null;
-    /**
-     * Optional `string` value serialized in the `caa_error` wire field.
-     */
     caaError?: string | null;
     [key: string]: any;
   };
-  /**
-   * Optional object value serialized in the `alt_domain` wire field.
-   */
   altDomain?: {
-    /**
-     * Optional `string` value serialized in the `host` wire field.
-     */
     host?: string;
-    /**
-     * Optional `string` value serialized in the `uri` wire field.
-     */
     uri?: string;
-    /**
-     * Optional `string` value serialized in the `nameservers` wire field.
-     */
     nameservers?: string;
-    /**
-     * Optional `boolean` value serialized in the `dns_resolves` wire field.
-     */
     dnsResolves?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `is_proxied` wire field.
-     */
     isProxied?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_cloudflare_ip` wire field.
-     */
     isCloudflareIp?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_fastly_ip` wire field.
-     */
     isFastlyIp?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_old_ip_address` wire field.
-     */
     isOldIpAddress?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_a_record` wire field.
-     */
     isARecord?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `has_cname_record` wire field.
-     */
     hasCnameRecord?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `has_mx_records_present` wire field.
-     */
     hasMxRecordsPresent?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_valid_domain` wire field.
-     */
     isValidDomain?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `is_apex_domain` wire field.
-     */
     isApexDomain?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `should_be_a_record` wire field.
-     */
     shouldBeARecord?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_cname_to_github_user_domain` wire field.
-     */
     isCnameToGithubUserDomain?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_cname_to_pages_dot_github_dot_com` wire field.
-     */
     isCnameToPagesDotGithubDotCom?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_cname_to_fastly` wire field.
-     */
     isCnameToFastly?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_pointed_to_github_pages_ip` wire field.
-     */
     isPointedToGithubPagesIp?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_non_github_pages_ip_present` wire field.
-     */
     isNonGithubPagesIpPresent?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_pages_domain` wire field.
-     */
     isPagesDomain?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `is_served_by_pages` wire field.
-     */
     isServedByPages?: boolean | null;
-    /**
-     * Optional `boolean` value serialized in the `is_valid` wire field.
-     */
     isValid?: boolean;
-    /**
-     * Optional `string` value serialized in the `reason` wire field.
-     */
     reason?: string | null;
-    /**
-     * Optional `boolean` value serialized in the `responds_to_https` wire field.
-     */
     respondsToHttps?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `enforces_https` wire field.
-     */
     enforcesHttps?: boolean;
-    /**
-     * Optional `string` value serialized in the `https_error` wire field.
-     */
     httpsError?: string | null;
-    /**
-     * Optional `boolean` value serialized in the `is_https_eligible` wire field.
-     */
     isHttpsEligible?: boolean | null;
-    /**
-     * Optional `string` value serialized in the `caa_error` wire field.
-     */
     caaError?: string | null;
     [key: string]: any;
   } | null;
@@ -270,12 +96,10 @@ export interface PagesHealthCheck {
 }
 
 /**
- * Typed representation of the `PagesHttpsCertificate` API schema.
+ * Pages Https Certificate
  */
 export interface PagesHttpsCertificate {
   /**
-   * Required enumerated value serialized in the `state` wire field.
-   *
    * @example "approved"
    */
   state:
@@ -293,8 +117,6 @@ export interface PagesHttpsCertificate {
     | "dns_changed"
     | (string & {});
   /**
-   * Required `string` value serialized in the `description` wire field.
-   *
    * @example "Certificate is approved"
    */
   description: string;
@@ -304,9 +126,6 @@ export interface PagesHttpsCertificate {
    * @example ["example.com","www.example.com"]
    */
   domains: string[];
-  /**
-   * Optional `date`-formatted value serialized in the `expires_at` wire field.
-   */
   expiresAt?: string;
   [key: string]: any;
 }
@@ -317,16 +136,10 @@ export const checkPagesHttpsCertificate: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `PagesSourceHash` API schema.
+ * Pages Source Hash
  */
 export interface PagesSourceHash {
-  /**
-   * Required `string` value serialized in the `branch` wire field.
-   */
   branch: string;
-  /**
-   * Required `string` value serialized in the `path` wire field.
-   */
   path: string;
   [key: string]: any;
 }

@@ -57,12 +57,12 @@ export function interactionsGetRestrictionsForRepo(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               if (typeof value === "object") {
                 checkFirstFit(value, path, [checkInteractionLimitResponse, acceptAny]);
               }
@@ -114,17 +114,17 @@ export function interactionsSetRestrictionsForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkInteractionLimitResponse),
+              checkResponse(response.data, checkInteractionLimitResponse),
               "InteractionLimitResponse",
             ) as InteractionLimitResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -192,24 +192,24 @@ export function interactionsGetPullRequestBypassListForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/interaction-limits/pulls/bypass-list`,
         operationId: "interactionsGetPullRequestBypassListForRepo",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -357,17 +357,17 @@ export function interactionsGetPullRequestCreationCapForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/interaction-limits/pulls/creation-cap`,
         operationId: "interactionsGetPullRequestCreationCapForRepo",
-        errors: { "403": "BasicError", "404": "BasicError", "405": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["enabled", "max_open_pull_requests"]);
             }),
             "interactionsGetPullRequestCreationCapForRepo response",
@@ -444,7 +444,7 @@ export function interactionsUpdatePullRequestCreationCapForRepo(
 }> {
   return sdkPromise(
     async () => {
-      if (maxOpenPullRequests != null) {
+      if (maxOpenPullRequests !== undefined) {
         validateRange("max_open_pull_requests", maxOpenPullRequests, { min: 1, max: 1000 });
       }
 
@@ -483,12 +483,12 @@ export function interactionsUpdatePullRequestCreationCapForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["enabled", "max_open_pull_requests"]);
             }),
             "interactionsUpdatePullRequestCreationCapForRepo response",

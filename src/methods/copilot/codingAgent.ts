@@ -60,22 +60,17 @@ export function copilotGetCopilotCodingAgentPermissionsOrganization(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/coding-agent/permissions`,
         operationId: "copilotGetCopilotCodingAgentPermissionsOrganization",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["enabled_repositories"]);
             }),
             "copilotGetCopilotCodingAgentPermissionsOrganization response",
@@ -165,12 +160,10 @@ export interface CopilotListCopilotCodingAgentSelectedRepositoriesForOrganizatio
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function copilotListCopilotCodingAgentSelectedRepositoriesForOrganization(
   config: ClientConfig,
@@ -191,13 +184,7 @@ export function copilotListCopilotCodingAgentSelectedRepositoriesForOrganization
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/coding-agent/permissions/repositories`,
         operationId: "copilotListCopilotCodingAgentSelectedRepositoriesForOrganization",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "409": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -206,12 +193,12 @@ export function copilotListCopilotCodingAgentSelectedRepositoriesForOrganization
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", checkMinimalRepository);
             }),
@@ -352,13 +339,7 @@ export function copilotDisableCopilotCodingAgentForRepositoryInOrganization(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot/coding-agent/permissions/repositories/${encodePathSegment(repositoryId, "repository_id")}`,
         operationId: "copilotDisableCopilotCodingAgentForRepositoryInOrganization",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "409": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

@@ -32,6 +32,7 @@ import {
   reactionsCreateForPullRequestReviewComment,
   reactionsDeleteForPullRequestComment,
   reactionsListForRelease,
+  reactionsCreateForRelease,
 } from "../../../dist/methods/reactions/reactions.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
@@ -212,6 +213,19 @@ const CALL = {
         content: bag["content"],
         perPage: bag["per_page"],
         page: bag["page"],
+      }),
+  },
+  reactionsCreateForRelease: {
+    route: "reactionsCreateForRelease",
+    endpoint: "POST /repos/{owner}/{repo}/releases/{release_id}/reactions",
+    mediaType: "application/json",
+    renamedKeys: ["node_id", "created_at"],
+    invoke: (bag) =>
+      reactionsCreateForRelease(config, {
+        content: bag.__body?.["content"],
+        owner: bag["owner"],
+        repo: bag["repo"],
+        releaseId: bag["release_id"],
       }),
   },
 };

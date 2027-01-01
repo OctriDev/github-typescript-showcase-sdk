@@ -83,12 +83,10 @@ export interface ReposListCommitsParams {
  *   1970-01-01 and 2099-12-31 (inclusive) or unexpected results may be returned.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListCommits(
   config: ClientConfig,
@@ -108,11 +106,11 @@ export function reposListCommits(
 ): SdkPromise<SdkResource<Commit>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
-      if (until != null) {
+      if (until !== undefined) {
         validateDateTime("until", until);
       }
 
@@ -143,19 +141,19 @@ export function reposListCommits(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCommit);
               }),
               "Commit",
             ) as Commit[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -198,14 +196,14 @@ export function reposListBranchesForHeadCommit(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkBranchShort);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -238,12 +236,10 @@ export interface ReposListCommentsForCommitParams {
  * @param commitSha - The SHA of the commit.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListCommentsForCommit(
   config: ClientConfig,
@@ -264,19 +260,19 @@ export function reposListCommentsForCommit(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkCommitComment);
               }),
               "CommitComment",
             ) as CommitComment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -359,17 +355,17 @@ export function reposCreateCommitComment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCommitComment),
+              checkResponse(response.data, checkCommitComment),
               "CommitComment",
             ) as CommitComment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -397,12 +393,10 @@ export interface ReposListPullRequestsAssociatedWithCommitParams {
  * @param commitSha - The SHA of the commit.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListPullRequestsAssociatedWithCommit(
   config: ClientConfig,
@@ -415,7 +409,7 @@ export function reposListPullRequestsAssociatedWithCommit(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/commits/${encodePathSegment(commitSha, "commit_sha")}/pulls`,
         operationId: "reposListPullRequestsAssociatedWithCommit",
-        errors: { "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -424,19 +418,19 @@ export function reposListPullRequestsAssociatedWithCommit(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPullRequestSimple);
               }),
               "PullRequestSimple",
             ) as PullRequestSimple[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -486,12 +480,10 @@ export interface ReposGetCommitParams {
  *   the Git documentation.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposGetCommit(
   config: ClientConfig,
@@ -520,13 +512,13 @@ export function reposGetCommit(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCommit), "Commit") as Commit,
+          response,
+          () => fromWire(checkResponse(response.data, checkCommit), "Commit") as Commit,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -559,12 +551,10 @@ export interface ReposGetCombinedStatusForRefParams {
  *   the Git documentation.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposGetCombinedStatusForRef(
   config: ClientConfig,
@@ -577,7 +567,7 @@ export function reposGetCombinedStatusForRef(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/commits/${encodePathSegment(ref, "ref")}/status`,
         operationId: "reposGetCombinedStatusForRef",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -586,17 +576,17 @@ export function reposGetCombinedStatusForRef(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCombinedCommitStatus),
+              checkResponse(response.data, checkCombinedCommitStatus),
               "CombinedCommitStatus",
             ) as CombinedCommitStatus,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -628,12 +618,10 @@ export interface ReposListCommitStatusesForRefParams {
  *   the Git documentation.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListCommitStatusesForRef(
   config: ClientConfig,
@@ -646,7 +634,7 @@ export function reposListCommitStatusesForRef(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/commits/${encodePathSegment(ref, "ref")}/statuses`,
         operationId: "reposListCommitStatusesForRef",
-        errors: { "301": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -655,19 +643,19 @@ export function reposListCommitStatusesForRef(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkStatus);
               }),
               "Status",
             ) as Status[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

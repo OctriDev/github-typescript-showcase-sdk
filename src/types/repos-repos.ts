@@ -3,7 +3,7 @@
 
 import type { BasicError } from "./shared-app-permissions";
 
-import type { RepositoryRuleViolationError } from "./shared-repository-ruleset-conditions-repository-id-target";
+import type { RepositoryRuleViolationError } from "./shared-repository";
 
 export type ReposCreateDeploymentRequestPayload = { [key: string]: unknown } | string;
 
@@ -11,17 +11,8 @@ export type ReposCreateOrUpdateFileContentsConflictError =
   | BasicError
   | RepositoryRuleViolationError;
 
-/**
- * Typed representation of the `ReposDeletePermissionDeniedError` API schema.
- */
 export interface ReposDeletePermissionDeniedError {
-  /**
-   * Optional `string` value serialized in the `message` wire field.
-   */
   message?: string;
-  /**
-   * Optional `string` value serialized in the `documentation_url` wire field.
-   */
   documentationUrl?: string;
   [key: string]: any;
 }

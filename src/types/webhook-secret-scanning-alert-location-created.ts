@@ -14,16 +14,10 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookSecretScanningAlertLocationCreated` API schema.
+ * Secret Scanning Alert Location Created Event
  */
 export interface WebhookSecretScanningAlertLocationCreated {
-  /**
-   * Optional enumerated value serialized in the `action` wire field.
-   */
   action?: "created" | (string & {});
-  /**
-   * Required object value serialized in the `alert` wire field.
-   */
   alert: SecretScanningAlertWebhook;
   /**
    * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
@@ -31,9 +25,6 @@ export interface WebhookSecretScanningAlertLocationCreated {
    * see "[Using webhooks with GitHub Apps](https://docs.github.com/apps/creating-github-apps/registering-a-github-app/using-webhooks-with-github-apps)."
    */
   installation?: SimpleInstallation;
-  /**
-   * Required object value serialized in the `location` wire field.
-   */
   location: SecretScanningLocation;
   /**
    * A GitHub organization. Webhook payloads contain the `organization` property when the webhook is configured for an

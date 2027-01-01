@@ -32,12 +32,10 @@ export interface MigrationsListForOrgParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param exclude - Exclude attributes from the API response to improve
  *   performance
  */
@@ -61,19 +59,19 @@ export function migrationsListForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMigration);
               }),
               "Migration",
             ) as Migration[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -163,13 +161,13 @@ export function migrationsStartForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkMigration), "Migration") as Migration,
+          response,
+          () => fromWire(checkResponse(response.data, checkMigration), "Migration") as Migration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -204,7 +202,7 @@ export function migrationsGetStatusForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/migrations/${encodePathSegment(migrationId, "migration_id")}`,
         operationId: "migrationsGetStatusForOrg",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -212,13 +210,13 @@ export function migrationsGetStatusForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkMigration), "Migration") as Migration,
+          response,
+          () => fromWire(checkResponse(response.data, checkMigration), "Migration") as Migration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -239,12 +237,10 @@ export interface MigrationsListForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function migrationsListForAuthenticatedUser(
   config: ClientConfig,
@@ -257,7 +253,7 @@ export function migrationsListForAuthenticatedUser(
         method: "GET",
         path: `/user/migrations`,
         operationId: "migrationsListForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -266,19 +262,19 @@ export function migrationsListForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMigration);
               }),
               "Migration",
             ) as Migration[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -360,13 +356,13 @@ export function migrationsStartForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkMigration), "Migration") as Migration,
+          response,
+          () => fromWire(checkResponse(response.data, checkMigration), "Migration") as Migration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -402,7 +398,7 @@ export function migrationsGetStatusForAuthenticatedUser(
         method: "GET",
         path: `/user/migrations/${encodePathSegment(migrationId, "migration_id")}`,
         operationId: "migrationsGetStatusForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -410,13 +406,13 @@ export function migrationsGetStatusForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkMigration), "Migration") as Migration,
+          response,
+          () => fromWire(checkResponse(response.data, checkMigration), "Migration") as Migration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

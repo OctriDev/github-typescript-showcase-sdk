@@ -71,16 +71,14 @@ export interface SecretScanningListAlertsForOrgParams {
  * @param secretType - A comma-separated list of secret types to return. All
  *   default secret patterns are returned. To return generic patterns, pass the
  *   token name(s) in the parameter. See "[Supported secret scanning
- *   patterns](https://docs.github.com/code-security/secret-scanning/introduction/s
- *   upported-secret-scanning-patterns#supported-secrets)" for a complete list of
- *   secret types.
+ *   patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)"
+ *   for a complete list of secret types.
  * @param excludeSecretTypes - A comma-separated list of secret types to exclude
  *   from the results. All default secret patterns are returned except those
  *   matching the specified types. Cannot be combined with the `secret_type`
  *   parameter. See "[Supported secret scanning
- *   patterns](https://docs.github.com/code-security/secret-scanning/introduction/s
- *   upported-secret-scanning-patterns#supported-secrets)" for a complete list of
- *   secret types.
+ *   patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)"
+ *   for a complete list of secret types.
  * @param excludeProviders - A comma-separated list of provider slugs to exclude
  *   from the results. Provider slugs use lowercase with underscores (e.g.,
  *   `github_secret_scanning`, `clojars`). You can find the provider slug in the
@@ -102,22 +100,20 @@ export interface SecretScanningListAlertsForOrgParams {
  * @param direction - The direction to sort the results by.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for events before
- *   this cursor. To receive an initial cursor on your first request, include an
- *   empty "before" query string.
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for events before this cursor. To
+ *   receive an initial cursor on your first request, include an empty "before"
+ *   query string.
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for events after
- *   this cursor. To receive an initial cursor on your first request, include an
- *   empty "after" query string.
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for events after this cursor. To receive
+ *   an initial cursor on your first request, include an empty "after" query
+ *   string.
  * @param validity - A comma-separated list of validities that, when present,
  *   will return alerts that match the validities in this list. Valid options are
  *   `active`, `inactive`, and `unknown`.
@@ -209,19 +205,19 @@ export function secretScanningListAlertsForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOrganizationSecretScanningAlert);
               }),
               "OrganizationSecretScanningAlert",
             ) as OrganizationSecretScanningAlert[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -269,16 +265,14 @@ export interface SecretScanningListAlertsForRepoParams {
  * @param secretType - A comma-separated list of secret types to return. All
  *   default secret patterns are returned. To return generic patterns, pass the
  *   token name(s) in the parameter. See "[Supported secret scanning
- *   patterns](https://docs.github.com/code-security/secret-scanning/introduction/s
- *   upported-secret-scanning-patterns#supported-secrets)" for a complete list of
- *   secret types.
+ *   patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)"
+ *   for a complete list of secret types.
  * @param excludeSecretTypes - A comma-separated list of secret types to exclude
  *   from the results. All default secret patterns are returned except those
  *   matching the specified types. Cannot be combined with the `secret_type`
  *   parameter. See "[Supported secret scanning
- *   patterns](https://docs.github.com/code-security/secret-scanning/introduction/s
- *   upported-secret-scanning-patterns#supported-secrets)" for a complete list of
- *   secret types.
+ *   patterns](https://docs.github.com/code-security/secret-scanning/introduction/supported-secret-scanning-patterns#supported-secrets)"
+ *   for a complete list of secret types.
  * @param excludeProviders - A comma-separated list of provider slugs to exclude
  *   from the results. Provider slugs use lowercase with underscores (e.g.,
  *   `github_secret_scanning`, `clojars`). You can find the provider slug in the
@@ -300,22 +294,20 @@ export interface SecretScanningListAlertsForRepoParams {
  * @param direction - The direction to sort the results by.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for events before
- *   this cursor. To receive an initial cursor on your first request, include an
- *   empty "before" query string.
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for events before this cursor. To
+ *   receive an initial cursor on your first request, include an empty "before"
+ *   query string.
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for events after
- *   this cursor. To receive an initial cursor on your first request, include an
- *   empty "after" query string.
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for events after this cursor. To receive
+ *   an initial cursor on your first request, include an empty "after" query
+ *   string.
  * @param validity - A comma-separated list of validities that, when present,
  *   will return alerts that match the validities in this list. Valid options are
  *   `active`, `inactive`, and `unknown`.
@@ -376,7 +368,7 @@ export function secretScanningListAlertsForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/secret-scanning/alerts`,
         operationId: "secretScanningListAlertsForRepo",
-        errors: { "503": "ServiceUnavailable" },
+        errors: "ServiceUnavailable",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -408,19 +400,19 @@ export function secretScanningListAlertsForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSecretScanningAlert);
               }),
               "SecretScanningAlert",
             ) as SecretScanningAlert[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -463,7 +455,7 @@ export function secretScanningGetAlert(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/secret-scanning/alerts/${encodePathSegment(alertNumber, "alert_number")}`,
         operationId: "secretScanningGetAlert",
-        errors: { "503": "ServiceUnavailable" },
+        errors: "ServiceUnavailable",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -471,17 +463,17 @@ export function secretScanningGetAlert(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSecretScanningAlertWithMetadata),
+              checkResponse(response.data, checkSecretScanningAlertWithMetadata),
               "SecretScanningAlertWithMetadata",
             ) as SecretScanningAlertWithMetadata,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -548,7 +540,7 @@ export function secretScanningUpdateAlert(
         method: "PATCH",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/secret-scanning/alerts/${encodePathSegment(alertNumber, "alert_number")}`,
         operationId: "secretScanningUpdateAlert",
-        errors: { "503": "ServiceUnavailable" },
+        errors: "ServiceUnavailable",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -561,17 +553,17 @@ export function secretScanningUpdateAlert(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSecretScanningAlertWithMetadata),
+              checkResponse(response.data, checkSecretScanningAlertWithMetadata),
               "SecretScanningAlertWithMetadata",
             ) as SecretScanningAlertWithMetadata,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -603,12 +595,10 @@ export interface SecretScanningListLocationsForAlertParams {
  *   /repos/{owner}/{repo}/code-scanning/alerts` operation.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function secretScanningListLocationsForAlert(
   config: ClientConfig,
@@ -624,7 +614,7 @@ export function secretScanningListLocationsForAlert(
           `/secret-scanning/alerts/${encodePathSegment(alertNumber, "alert_number")}` +
           `/locations`,
         operationId: "secretScanningListLocationsForAlert",
-        errors: { "503": "ServiceUnavailable" },
+        errors: "ServiceUnavailable",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -633,19 +623,19 @@ export function secretScanningListLocationsForAlert(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSecretScanningLocation);
               }),
               "SecretScanningLocation",
             ) as SecretScanningLocation[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

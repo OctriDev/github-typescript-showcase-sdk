@@ -2,96 +2,33 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `WebhooksMarketplacePurchase` API schema.
+ * Marketplace Purchase
  */
 export interface WebhooksMarketplacePurchase {
-  /**
-   * Required object value serialized in the `account` wire field.
-   */
   account: {
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `string` value serialized in the `login` wire field.
-     */
     login: string;
-    /**
-     * Required `string` value serialized in the `node_id` wire field.
-     */
     nodeId: string;
-    /**
-     * Required `string` value serialized in the `organization_billing_email` wire field.
-     */
     organizationBillingEmail: string | null;
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     type: string;
     [key: string]: any;
   };
-  /**
-   * Required `string` value serialized in the `billing_cycle` wire field.
-   */
   billingCycle: string;
-  /**
-   * Required `string` value serialized in the `free_trial_ends_on` wire field.
-   */
   freeTrialEndsOn: string | null;
-  /**
-   * Required `string` value serialized in the `next_billing_date` wire field.
-   */
   nextBillingDate: string | null;
-  /**
-   * Required `boolean` value serialized in the `on_free_trial` wire field.
-   */
   onFreeTrial: boolean;
-  /**
-   * Required object value serialized in the `plan` wire field.
-   */
   plan: {
-    /**
-     * Required array value serialized in the `bullets` wire field.
-     */
     bullets: (string | null)[];
-    /**
-     * Required `string` value serialized in the `description` wire field.
-     */
     description: string;
-    /**
-     * Required `boolean` value serialized in the `has_free_trial` wire field.
-     */
     hasFreeTrial: boolean;
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `integer` value serialized in the `monthly_price_in_cents` wire field.
-     */
     monthlyPriceInCents: number;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required enumerated value serialized in the `price_model` wire field.
-     */
     priceModel: "FREE" | "FLAT_RATE" | "PER_UNIT" | (string & {});
-    /**
-     * Required `string` value serialized in the `unit_name` wire field.
-     */
     unitName: string | null;
-    /**
-     * Required `integer` value serialized in the `yearly_price_in_cents` wire field.
-     */
     yearlyPriceInCents: number;
     [key: string]: any;
   };
-  /**
-   * Required `integer` value serialized in the `unit_count` wire field.
-   */
   unitCount: number;
   [key: string]: any;
 }
@@ -100,13 +37,7 @@ export interface WebhooksMarketplacePurchase {
  * The membership between the user and the organization. Not present when the action is `member_invited`.
  */
 export interface WebhooksMembership {
-  /**
-   * Required `uri`-formatted value serialized in the `organization_url` wire field.
-   */
   organizationUrl: string;
-  /**
-   * Required `string` value serialized in the `role` wire field.
-   */
   role: string;
   /**
    * Whether the user has direct membership in the organization.
@@ -121,105 +52,33 @@ export interface WebhooksMembership {
    * @example ["ent:team-one","ent:team-two"]
    */
   enterpriseTeamsProvidingIndirectMembership?: string[];
-  /**
-   * Required `string` value serialized in the `state` wire field.
-   */
   state: string;
-  /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   */
   url: string;
   /**
-   * Required object value serialized in the `user` wire field.
+   * User
    */
   user: {
-    /**
-     * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-     */
     avatarUrl?: string;
-    /**
-     * Optional `boolean` value serialized in the `deleted` wire field.
-     */
     deleted?: boolean;
-    /**
-     * Optional `string` value serialized in the `email` wire field.
-     */
     email?: string | null;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-     */
     eventsUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `followers_url` wire field.
-     */
     followersUrl?: string;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-     */
     followingUrl?: string;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-     */
     gistsUrl?: string;
-    /**
-     * Optional `string` value serialized in the `gravatar_id` wire field.
-     */
     gravatarId?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `html_url` wire field.
-     */
     htmlUrl?: string;
-    /**
-     * Required `int64`-formatted value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `string` value serialized in the `login` wire field.
-     */
     login: string;
-    /**
-     * Optional `string` value serialized in the `name` wire field.
-     */
     name?: string;
-    /**
-     * Optional `string` value serialized in the `node_id` wire field.
-     */
     nodeId?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-     */
     organizationsUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-     */
     receivedEventsUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `repos_url` wire field.
-     */
     reposUrl?: string;
-    /**
-     * Optional `boolean` value serialized in the `site_admin` wire field.
-     */
     siteAdmin?: boolean;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-     */
     starredUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-     */
     subscriptionsUrl?: string;
-    /**
-     * Optional enumerated value serialized in the `type` wire field.
-     */
     type?: "Bot" | "User" | "Organization" | (string & {});
-    /**
-     * Optional `uri`-formatted value serialized in the `url` wire field.
-     */
     url?: string;
-    /**
-     * Optional `string` value serialized in the `user_view_type` wire field.
-     */
     userViewType?: string;
     [key: string]: any;
   } | null;
@@ -230,143 +89,47 @@ export interface WebhooksMembership {
  * A collection of related issues and pull requests.
  */
 export interface WebhooksMilestone {
-  /**
-   * Required `date-time`-formatted value serialized in the `closed_at` wire field.
-   */
   closedAt: string | null;
-  /**
-   * Required `integer` value serialized in the `closed_issues` wire field.
-   */
   closedIssues: number;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
-   * Required object value serialized in the `creator` wire field.
+   * User
    */
   creator: {
-    /**
-     * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-     */
     avatarUrl?: string;
-    /**
-     * Optional `boolean` value serialized in the `deleted` wire field.
-     */
     deleted?: boolean;
-    /**
-     * Optional `string` value serialized in the `email` wire field.
-     */
     email?: string | null;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-     */
     eventsUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `followers_url` wire field.
-     */
     followersUrl?: string;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-     */
     followingUrl?: string;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-     */
     gistsUrl?: string;
-    /**
-     * Optional `string` value serialized in the `gravatar_id` wire field.
-     */
     gravatarId?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `html_url` wire field.
-     */
     htmlUrl?: string;
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `string` value serialized in the `login` wire field.
-     */
     login: string;
-    /**
-     * Optional `string` value serialized in the `name` wire field.
-     */
     name?: string;
-    /**
-     * Optional `string` value serialized in the `node_id` wire field.
-     */
     nodeId?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-     */
     organizationsUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-     */
     receivedEventsUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `repos_url` wire field.
-     */
     reposUrl?: string;
-    /**
-     * Optional `boolean` value serialized in the `site_admin` wire field.
-     */
     siteAdmin?: boolean;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-     */
     starredUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-     */
     subscriptionsUrl?: string;
-    /**
-     * Optional enumerated value serialized in the `type` wire field.
-     */
     type?: "Bot" | "User" | "Organization" | "Mannequin" | (string & {});
-    /**
-     * Optional `uri`-formatted value serialized in the `url` wire field.
-     */
     url?: string;
-    /**
-     * Optional `string` value serialized in the `user_view_type` wire field.
-     */
     userViewType?: string;
     [key: string]: any;
   } | null;
-  /**
-   * Required `string` value serialized in the `description` wire field.
-   */
   description: string | null;
-  /**
-   * Required `date-time`-formatted value serialized in the `due_on` wire field.
-   */
   dueOn: string | null;
-  /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl: string;
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `uri`-formatted value serialized in the `labels_url` wire field.
-   */
   labelsUrl: string;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   /**
    * The number of the milestone.
    */
   number: number;
-  /**
-   * Required `integer` value serialized in the `open_issues` wire field.
-   */
   openIssues: number;
   /**
    * The state of the milestone.
@@ -376,13 +139,7 @@ export interface WebhooksMilestone {
    * The title of the milestone.
    */
   title: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
-  /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   */
   url: string;
   [key: string]: any;
 }
@@ -391,143 +148,47 @@ export interface WebhooksMilestone {
  * A collection of related issues and pull requests.
  */
 export interface WebhooksMilestone3 {
-  /**
-   * Required `date-time`-formatted value serialized in the `closed_at` wire field.
-   */
   closedAt: string | null;
-  /**
-   * Required `integer` value serialized in the `closed_issues` wire field.
-   */
   closedIssues: number;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
-   * Required object value serialized in the `creator` wire field.
+   * User
    */
   creator: {
-    /**
-     * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-     */
     avatarUrl?: string;
-    /**
-     * Optional `boolean` value serialized in the `deleted` wire field.
-     */
     deleted?: boolean;
-    /**
-     * Optional `string` value serialized in the `email` wire field.
-     */
     email?: string | null;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-     */
     eventsUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `followers_url` wire field.
-     */
     followersUrl?: string;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-     */
     followingUrl?: string;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-     */
     gistsUrl?: string;
-    /**
-     * Optional `string` value serialized in the `gravatar_id` wire field.
-     */
     gravatarId?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `html_url` wire field.
-     */
     htmlUrl?: string;
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `string` value serialized in the `login` wire field.
-     */
     login: string;
-    /**
-     * Optional `string` value serialized in the `name` wire field.
-     */
     name?: string;
-    /**
-     * Optional `string` value serialized in the `node_id` wire field.
-     */
     nodeId?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-     */
     organizationsUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-     */
     receivedEventsUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `repos_url` wire field.
-     */
     reposUrl?: string;
-    /**
-     * Optional `boolean` value serialized in the `site_admin` wire field.
-     */
     siteAdmin?: boolean;
-    /**
-     * Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-     */
     starredUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-     */
     subscriptionsUrl?: string;
-    /**
-     * Optional enumerated value serialized in the `type` wire field.
-     */
     type?: "Bot" | "User" | "Organization" | (string & {});
-    /**
-     * Optional `uri`-formatted value serialized in the `url` wire field.
-     */
     url?: string;
-    /**
-     * Optional `string` value serialized in the `user_view_type` wire field.
-     */
     userViewType?: string;
     [key: string]: any;
   } | null;
-  /**
-   * Required `string` value serialized in the `description` wire field.
-   */
   description: string | null;
-  /**
-   * Required `date-time`-formatted value serialized in the `due_on` wire field.
-   */
   dueOn: string | null;
-  /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl: string;
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `uri`-formatted value serialized in the `labels_url` wire field.
-   */
   labelsUrl: string;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
   /**
    * The number of the milestone.
    */
   number: number;
-  /**
-   * Required `integer` value serialized in the `open_issues` wire field.
-   */
   openIssues: number;
   /**
    * The state of the milestone.
@@ -537,13 +198,7 @@ export interface WebhooksMilestone3 {
    * The title of the milestone.
    */
   title: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
-  /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   */
   url: string;
   [key: string]: any;
 }
@@ -551,3 +206,339 @@ export interface WebhooksMilestone3 {
 export type WebhooksNullableString = string | null;
 
 export type WebhooksNumber = number;
+
+/**
+ * Marketplace Purchase
+ */
+export interface WebhooksPreviousMarketplacePurchase {
+  account: {
+    id: number;
+    login: string;
+    nodeId: string;
+    organizationBillingEmail: string | null;
+    type: string;
+    [key: string]: any;
+  };
+  billingCycle: string;
+  freeTrialEndsOn: unknown | null;
+  nextBillingDate?: string | null;
+  onFreeTrial: boolean;
+  plan: {
+    bullets: string[];
+    description: string;
+    hasFreeTrial: boolean;
+    id: number;
+    monthlyPriceInCents: number;
+    name: string;
+    priceModel: "FREE" | "FLAT_RATE" | "PER_UNIT" | (string & {});
+    unitName: string | null;
+    yearlyPriceInCents: number;
+    [key: string]: any;
+  };
+  unitCount: number;
+  [key: string]: any;
+}
+
+export type WebhooksRef0 = string;
+
+/**
+ * The [release](https://docs.github.com/rest/releases/releases/#get-a-release) object.
+ */
+export interface WebhooksRelease {
+  assets: {
+    browserDownloadUrl: string;
+    contentType: string;
+    createdAt: string;
+    downloadCount: number;
+    id: number;
+    label: string | null;
+    /**
+     * The file name of the asset.
+     */
+    name: string;
+    nodeId: string;
+    size: number;
+    digest: string | null;
+    /**
+     * State of the release asset.
+     */
+    state: "uploaded" | (string & {});
+    updatedAt: string;
+    /**
+     * User
+     */
+    uploader?: {
+      avatarUrl?: string;
+      deleted?: boolean;
+      email?: string | null;
+      eventsUrl?: string;
+      followersUrl?: string;
+      followingUrl?: string;
+      gistsUrl?: string;
+      gravatarId?: string;
+      htmlUrl?: string;
+      id: number;
+      login: string;
+      name?: string;
+      nodeId?: string;
+      organizationsUrl?: string;
+      receivedEventsUrl?: string;
+      reposUrl?: string;
+      siteAdmin?: boolean;
+      starredUrl?: string;
+      subscriptionsUrl?: string;
+      type?: "Bot" | "User" | "Organization" | (string & {});
+      url?: string;
+      [key: string]: any;
+    } | null;
+    url: string;
+    [key: string]: any;
+  }[];
+  assetsUrl: string;
+  /**
+   * User
+   */
+  author: {
+    avatarUrl?: string;
+    deleted?: boolean;
+    email?: string | null;
+    eventsUrl?: string;
+    followersUrl?: string;
+    followingUrl?: string;
+    gistsUrl?: string;
+    gravatarId?: string;
+    htmlUrl?: string;
+    id: number;
+    login: string;
+    name?: string;
+    nodeId?: string;
+    organizationsUrl?: string;
+    receivedEventsUrl?: string;
+    reposUrl?: string;
+    siteAdmin?: boolean;
+    starredUrl?: string;
+    subscriptionsUrl?: string;
+    type?: "Bot" | "User" | "Organization" | (string & {});
+    url?: string;
+    userViewType?: string;
+    [key: string]: any;
+  } | null;
+  body: string | null;
+  createdAt: string | null;
+  updatedAt: string | null;
+  discussionUrl?: string;
+  /**
+   * Whether the release is a draft or published
+   */
+  draft: boolean;
+  htmlUrl: string;
+  id: number;
+  /**
+   * Whether or not the release is immutable.
+   */
+  immutable: boolean;
+  name: string | null;
+  nodeId: string;
+  /**
+   * Whether the release is identified as a prerelease or a full release.
+   */
+  prerelease: boolean;
+  publishedAt: string | null;
+  /**
+   * Reactions
+   */
+  reactions?: {
+    "+1": number;
+    "-1": number;
+    confused: number;
+    eyes: number;
+    heart: number;
+    hooray: number;
+    laugh: number;
+    rocket: number;
+    totalCount: number;
+    url: string;
+    [key: string]: any;
+  };
+  /**
+   * The name of the tag.
+   */
+  tagName: string;
+  tarballUrl: string | null;
+  /**
+   * Specifies the commitish value that determines where the Git tag is created from.
+   */
+  targetCommitish: string;
+  uploadUrl: string;
+  url: string;
+  zipballUrl: string | null;
+  [key: string]: any;
+}
+
+/**
+ * The [release](https://docs.github.com/rest/releases/releases/#get-a-release) object.
+ */
+export interface WebhooksRelease1 {
+  assets: ({
+    browserDownloadUrl: string;
+    contentType: string;
+    createdAt: string;
+    downloadCount: number;
+    id: number;
+    label: string | null;
+    /**
+     * The file name of the asset.
+     */
+    name: string;
+    nodeId: string;
+    size: number;
+    digest: string | null;
+    /**
+     * State of the release asset.
+     */
+    state: "uploaded" | (string & {});
+    updatedAt: string;
+    /**
+     * User
+     */
+    uploader?: {
+      avatarUrl?: string;
+      deleted?: boolean;
+      email?: string | null;
+      eventsUrl?: string;
+      followersUrl?: string;
+      followingUrl?: string;
+      gistsUrl?: string;
+      gravatarId?: string;
+      htmlUrl?: string;
+      id: number;
+      login: string;
+      name?: string;
+      nodeId?: string;
+      organizationsUrl?: string;
+      receivedEventsUrl?: string;
+      reposUrl?: string;
+      siteAdmin?: boolean;
+      starredUrl?: string;
+      subscriptionsUrl?: string;
+      type?: "Bot" | "User" | "Organization" | (string & {});
+      url?: string;
+      [key: string]: any;
+    } | null;
+    url: string;
+    [key: string]: any;
+  } | null)[];
+  assetsUrl: string;
+  /**
+   * User
+   */
+  author: {
+    avatarUrl?: string;
+    deleted?: boolean;
+    email?: string | null;
+    eventsUrl?: string;
+    followersUrl?: string;
+    followingUrl?: string;
+    gistsUrl?: string;
+    gravatarId?: string;
+    htmlUrl?: string;
+    id: number;
+    login: string;
+    name?: string;
+    nodeId?: string;
+    organizationsUrl?: string;
+    receivedEventsUrl?: string;
+    reposUrl?: string;
+    siteAdmin?: boolean;
+    starredUrl?: string;
+    subscriptionsUrl?: string;
+    type?: "Bot" | "User" | "Organization" | (string & {});
+    url?: string;
+    userViewType?: string;
+    [key: string]: any;
+  } | null;
+  body: string | null;
+  createdAt: string | null;
+  discussionUrl?: string;
+  /**
+   * Whether the release is a draft or published
+   */
+  draft: boolean;
+  htmlUrl: string;
+  id: number;
+  /**
+   * Whether or not the release is immutable.
+   */
+  immutable: boolean;
+  name: string | null;
+  nodeId: string;
+  /**
+   * Whether the release is identified as a prerelease or a full release.
+   */
+  prerelease: boolean;
+  publishedAt: string | null;
+  /**
+   * Reactions
+   */
+  reactions?: {
+    "+1": number;
+    "-1": number;
+    confused: number;
+    eyes: number;
+    heart: number;
+    hooray: number;
+    laugh: number;
+    rocket: number;
+    totalCount: number;
+    url: string;
+    [key: string]: any;
+  };
+  /**
+   * The name of the tag.
+   */
+  tagName: string;
+  tarballUrl: string | null;
+  /**
+   * Specifies the commitish value that determines where the Git tag is created from.
+   */
+  targetCommitish: string;
+  updatedAt: string | null;
+  uploadUrl: string;
+  url: string;
+  zipballUrl: string | null;
+  [key: string]: any;
+}
+
+export type WebhooksRepositorySelection = "all" | "selected" | (string & {});
+
+export type WebhooksReviewers = {
+  /**
+   * User
+   */
+  reviewer?: {
+    avatarUrl?: string;
+    deleted?: boolean;
+    email?: string | null;
+    eventsUrl?: string;
+    followersUrl?: string;
+    followingUrl?: string;
+    gistsUrl?: string;
+    gravatarId?: string;
+    htmlUrl?: string;
+    id: number;
+    login: string;
+    name?: string;
+    nodeId?: string;
+    organizationsUrl?: string;
+    receivedEventsUrl?: string;
+    reposUrl?: string;
+    siteAdmin?: boolean;
+    starredUrl?: string;
+    subscriptionsUrl?: string;
+    type?: "Bot" | "User" | "Organization" | (string & {});
+    url?: string;
+    [key: string]: any;
+  } | null;
+  type?: "User" | (string & {});
+  [key: string]: any;
+}[];

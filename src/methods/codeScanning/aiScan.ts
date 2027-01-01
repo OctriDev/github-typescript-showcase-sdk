@@ -48,22 +48,22 @@ export function codeScanningGetAiScanEnablementForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/code-scanning/ai-scan`,
         operationId: "codeScanningGetAiScanEnablementForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAiScanOrgSettings),
+              checkResponse(response.data, checkCodeScanningAiScanOrgSettings),
               "CodeScanningAiScanOrgSettings",
             ) as CodeScanningAiScanOrgSettings,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -106,17 +106,17 @@ export function codeScanningUpdateAiScanEnablementForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAiScanOrgSettings),
+              checkResponse(response.data, checkCodeScanningAiScanOrgSettings),
               "CodeScanningAiScanOrgSettings",
             ) as CodeScanningAiScanOrgSettings,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -149,22 +149,22 @@ export function codeScanningGetAiScanEnablement(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/code-scanning/ai-scan`,
         operationId: "codeScanningGetAiScanEnablement",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAiScanEnablement),
+              checkResponse(response.data, checkCodeScanningAiScanEnablement),
               "CodeScanningAiScanEnablement",
             ) as CodeScanningAiScanEnablement,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -206,17 +206,17 @@ export function codeScanningUpdateAiScanEnablement(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeScanningAiScanEnablement),
+              checkResponse(response.data, checkCodeScanningAiScanEnablement),
               "CodeScanningAiScanEnablement",
             ) as CodeScanningAiScanEnablement,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

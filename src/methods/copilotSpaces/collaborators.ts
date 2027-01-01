@@ -54,17 +54,17 @@ export function copilotSpacesListCollaboratorsForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}/collaborators`,
         operationId: "copilotSpacesListCollaboratorsForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["collaborators"]);
               checkItems(value, path, "collaborators", checkCopilotSpaceCollaborator);
             }),
@@ -137,12 +137,12 @@ export function copilotSpacesAddCollaboratorForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkCopilotSpaceCollaborator),
+            checkResponse(response.data, checkCopilotSpaceCollaborator),
             "CopilotSpaceCollaborator",
           ) as CopilotSpaceCollaborator,
       ),
@@ -207,12 +207,12 @@ export function copilotSpacesUpdateCollaboratorForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkCopilotSpaceCollaborator),
+            checkResponse(response.data, checkCopilotSpaceCollaborator),
             "CopilotSpaceCollaborator",
           ) as CopilotSpaceCollaborator,
       ),
@@ -257,7 +257,7 @@ export function copilotSpacesRemoveCollaboratorForOrg(
           `/collaborators/${encodePathSegment(actorType, "actor_type")}` +
           `/${encodePathSegment(actorIdentifier, "actor_identifier")}`,
         operationId: "copilotSpacesRemoveCollaboratorForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -306,17 +306,17 @@ export function copilotSpacesListCollaboratorsForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}/collaborators`,
         operationId: "copilotSpacesListCollaboratorsForUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["collaborators"]);
               checkItems(value, path, "collaborators", checkCopilotSpaceCollaborator);
             }),
@@ -386,12 +386,12 @@ export function copilotSpacesAddCollaboratorForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkCopilotSpaceCollaborator),
+            checkResponse(response.data, checkCopilotSpaceCollaborator),
             "CopilotSpaceCollaborator",
           ) as CopilotSpaceCollaborator,
       ),
@@ -454,12 +454,12 @@ export function copilotSpacesUpdateCollaboratorForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkCopilotSpaceCollaborator),
+            checkResponse(response.data, checkCopilotSpaceCollaborator),
             "CopilotSpaceCollaborator",
           ) as CopilotSpaceCollaborator,
       ),
@@ -507,7 +507,7 @@ export function copilotSpacesRemoveCollaboratorForUser(
           `/collaborators/${encodePathSegment(actorType, "actor_type")}` +
           `/${encodePathSegment(actorIdentifier, "actor_identifier")}`,
         operationId: "copilotSpacesRemoveCollaboratorForUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

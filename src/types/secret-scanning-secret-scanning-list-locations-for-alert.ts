@@ -41,9 +41,6 @@ import {
   checkSecretScanningLocationWikiCommit,
 } from "./secret-scanning-secret-scanning-location-issue-body";
 
-/**
- * Typed representation of the `SecretScanningLocation` API schema.
- */
 export interface SecretScanningLocation {
   /**
    * The location type. Because secrets may be found in different types of resources (ie. code,
@@ -67,9 +64,6 @@ export interface SecretScanningLocation {
     | "pull_request_review"
     | "pull_request_review_comment"
     | (string & {});
-  /**
-   * Optional API value serialized in the `details` wire field.
-   */
   details?: SecretScanningLocationDetails;
   [key: string]: any;
 }

@@ -49,17 +49,17 @@ export function actionsGetGithubActionsDefaultWorkflowPermissionsRepository(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsGetDefaultWorkflowPermissions),
+              checkResponse(response.data, checkActionsGetDefaultWorkflowPermissions),
               "ActionsGetDefaultWorkflowPermissions",
             ) as ActionsGetDefaultWorkflowPermissions,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

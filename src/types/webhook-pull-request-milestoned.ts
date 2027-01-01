@@ -16,12 +16,9 @@ import type { WebhooksNumber } from "./webhooks-marketplace-purchase";
 import type { WebhooksPullRequest5 } from "./webhooks-pull-request5-shared";
 
 /**
- * Typed representation of the `WebhookPullRequestMilestoned` API schema.
+ * pull_request milestoned event
  */
 export interface WebhookPullRequestMilestoned {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "milestoned" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -49,7 +46,7 @@ export interface WebhookPullRequestMilestoned {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Required object value serialized in the `pull_request` wire field.
+   * Pull Request
    */
   pullRequest: WebhooksPullRequest5;
   /**

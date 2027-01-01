@@ -44,17 +44,17 @@ export function reposCheckImmutableReleases(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCheckImmutableReleases),
+              checkResponse(response.data, checkCheckImmutableReleases),
               "CheckImmutableReleases",
             ) as CheckImmutableReleases,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -85,7 +85,7 @@ export function reposEnableImmutableReleases(
         method: "PUT",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/immutable-releases`,
         operationId: "reposEnableImmutableReleases",
-        errors: { "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -120,7 +120,7 @@ export function reposDisableImmutableReleases(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/immutable-releases`,
         operationId: "reposDisableImmutableReleases",
-        errors: { "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

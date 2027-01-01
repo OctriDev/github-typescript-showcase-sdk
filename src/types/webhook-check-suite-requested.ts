@@ -10,20 +10,14 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookCheckSuiteRequested` API schema.
+ * check_suite requested event
  */
 export interface WebhookCheckSuiteRequested {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "requested" | (string & {});
   /**
    * The [check_suite](https://docs.github.com/rest/checks/suites#get-a-check-suite).
    */
   checkSuite: {
-    /**
-     * Required `string` value serialized in the `after` wire field.
-     */
     after: string | null;
     /**
      * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations
@@ -31,13 +25,7 @@ export interface WebhookCheckSuiteRequested {
      * permissions and built-in webhooks. GitHub apps are first class actors within GitHub.
      */
     app: {
-      /**
-       * Required `date-time`-formatted value serialized in the `created_at` wire field.
-       */
       createdAt: string | null;
-      /**
-       * Required `string` value serialized in the `description` wire field.
-       */
       description: string | null;
       /**
        * The list of events for the GitHub app
@@ -98,13 +86,7 @@ export interface WebhookCheckSuiteRequested {
         | "repository_import"
         | (string & {})
       )[];
-      /**
-       * Required `uri`-formatted value serialized in the `external_url` wire field.
-       */
       externalUrl: string | null;
-      /**
-       * Required `uri`-formatted value serialized in the `html_url` wire field.
-       */
       htmlUrl: string;
       /**
        * Unique identifier of the GitHub app
@@ -118,101 +100,32 @@ export interface WebhookCheckSuiteRequested {
        * The name of the GitHub app
        */
       name: string;
-      /**
-       * Required `string` value serialized in the `node_id` wire field.
-       */
       nodeId: string;
       /**
-       * Required object value serialized in the `owner` wire field.
+       * User
        */
       owner: {
-        /**
-         * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-         */
         avatarUrl?: string;
-        /**
-         * Optional `boolean` value serialized in the `deleted` wire field.
-         */
         deleted?: boolean;
-        /**
-         * Optional `string` value serialized in the `email` wire field.
-         */
         email?: string | null;
-        /**
-         * Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-         */
         eventsUrl?: string;
-        /**
-         * Optional `uri`-formatted value serialized in the `followers_url` wire field.
-         */
         followersUrl?: string;
-        /**
-         * Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-         */
         followingUrl?: string;
-        /**
-         * Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-         */
         gistsUrl?: string;
-        /**
-         * Optional `string` value serialized in the `gravatar_id` wire field.
-         */
         gravatarId?: string;
-        /**
-         * Optional `uri`-formatted value serialized in the `html_url` wire field.
-         */
         htmlUrl?: string;
-        /**
-         * Required `integer` value serialized in the `id` wire field.
-         */
         id: number;
-        /**
-         * Required `string` value serialized in the `login` wire field.
-         */
         login: string;
-        /**
-         * Optional `string` value serialized in the `name` wire field.
-         */
         name?: string;
-        /**
-         * Optional `string` value serialized in the `node_id` wire field.
-         */
         nodeId?: string;
-        /**
-         * Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-         */
         organizationsUrl?: string;
-        /**
-         * Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-         */
         receivedEventsUrl?: string;
-        /**
-         * Optional `uri`-formatted value serialized in the `repos_url` wire field.
-         */
         reposUrl?: string;
-        /**
-         * Optional `boolean` value serialized in the `site_admin` wire field.
-         */
         siteAdmin?: boolean;
-        /**
-         * Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-         */
         starredUrl?: string;
-        /**
-         * Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-         */
         subscriptionsUrl?: string;
-        /**
-         * Optional enumerated value serialized in the `type` wire field.
-         */
         type?: "Bot" | "User" | "Organization" | (string & {});
-        /**
-         * Optional `uri`-formatted value serialized in the `url` wire field.
-         */
         url?: string;
-        /**
-         * Optional `string` value serialized in the `user_view_type` wire field.
-         */
         userViewType?: string;
         [key: string]: any;
       } | null;
@@ -220,169 +133,46 @@ export interface WebhookCheckSuiteRequested {
        * The set of permissions for the GitHub app
        */
       permissions?: {
-        /**
-         * Optional enumerated value serialized in the `actions` wire field.
-         */
         actions?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `administration` wire field.
-         */
         administration?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `artifact_metadata` wire field.
-         */
         artifactMetadata?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `attestations` wire field.
-         */
         attestations?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `checks` wire field.
-         */
         checks?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `code_quality` wire field.
-         */
         codeQuality?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `content_references` wire field.
-         */
         contentReferences?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `contents` wire field.
-         */
         contents?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `copilot_requests` wire field.
-         */
         copilotRequests?: "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `deployments` wire field.
-         */
         deployments?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `discussions` wire field.
-         */
         discussions?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `drives` wire field.
-         */
         drives?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `emails` wire field.
-         */
         emails?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `environments` wire field.
-         */
         environments?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `issues` wire field.
-         */
         issues?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `keys` wire field.
-         */
         keys?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `members` wire field.
-         */
         members?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `merge_queues` wire field.
-         */
         mergeQueues?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `metadata` wire field.
-         */
         metadata?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `models` wire field.
-         */
         models?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `organization_administration` wire field.
-         */
         organizationAdministration?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `organization_hooks` wire field.
-         */
         organizationHooks?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `organization_packages` wire field.
-         */
         organizationPackages?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `organization_plan` wire field.
-         */
         organizationPlan?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `organization_projects` wire field.
-         */
         organizationProjects?: "read" | "write" | "admin" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `organization_secrets` wire field.
-         */
         organizationSecrets?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `organization_self_hosted_runners` wire field.
-         */
         organizationSelfHostedRunners?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `organization_user_blocking` wire field.
-         */
         organizationUserBlocking?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `packages` wire field.
-         */
         packages?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `pages` wire field.
-         */
         pages?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `pull_requests` wire field.
-         */
         pullRequests?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `repository_hooks` wire field.
-         */
         repositoryHooks?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `repository_projects` wire field.
-         */
         repositoryProjects?: "read" | "write" | "admin" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `secret_scanning_alerts` wire field.
-         */
         secretScanningAlerts?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `secrets` wire field.
-         */
         secrets?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `security_events` wire field.
-         */
         securityEvents?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `security_scanning_alert` wire field.
-         */
         securityScanningAlert?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `single_file` wire field.
-         */
         singleFile?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `statuses` wire field.
-         */
         statuses?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `vulnerability_alerts` wire field.
-         */
         vulnerabilityAlerts?: "read" | "write" | (string & {});
-        /**
-         * Optional enumerated value serialized in the `workflows` wire field.
-         */
         workflows?: "read" | "write" | (string & {});
         [key: string]: any;
       };
@@ -390,19 +180,10 @@ export interface WebhookCheckSuiteRequested {
        * The slug name of the GitHub app
        */
       slug?: string;
-      /**
-       * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-       */
       updatedAt: string | null;
       [key: string]: any;
     };
-    /**
-     * Required `string` value serialized in the `before` wire field.
-     */
     before: string | null;
-    /**
-     * Required `uri`-formatted value serialized in the `check_runs_url` wire field.
-     */
     checkRunsUrl: string;
     /**
      * The summary conclusion for all check runs that are part of the check suite. This value will be `null` until the check run has completed.
@@ -418,37 +199,25 @@ export interface WebhookCheckSuiteRequested {
       | null
       | "skipped"
       | (string & {});
-    /**
-     * Required `date-time`-formatted value serialized in the `created_at` wire field.
-     */
     createdAt: string;
     /**
      * The head branch name the changes are on.
      */
     headBranch: string | null;
     /**
-     * Required object value serialized in the `head_commit` wire field.
+     * SimpleCommit
      */
     headCommit: {
       /**
        * Metaproperties for Git author/committer information.
        */
       author: {
-        /**
-         * Optional `date-time`-formatted value serialized in the `date` wire field.
-         */
         date?: string;
-        /**
-         * Required `email`-formatted value serialized in the `email` wire field.
-         */
         email: string | null;
         /**
          * The git author's name.
          */
         name: string;
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
@@ -456,39 +225,18 @@ export interface WebhookCheckSuiteRequested {
        * Metaproperties for Git author/committer information.
        */
       committer: {
-        /**
-         * Optional `date-time`-formatted value serialized in the `date` wire field.
-         */
         date?: string;
-        /**
-         * Required `email`-formatted value serialized in the `email` wire field.
-         */
         email: string | null;
         /**
          * The git author's name.
          */
         name: string;
-        /**
-         * Optional `string` value serialized in the `username` wire field.
-         */
         username?: string;
         [key: string]: any;
       };
-      /**
-       * Required `string` value serialized in the `id` wire field.
-       */
       id: string;
-      /**
-       * Required `string` value serialized in the `message` wire field.
-       */
       message: string;
-      /**
-       * Required `string` value serialized in the `timestamp` wire field.
-       */
       timestamp: string;
-      /**
-       * Required `string` value serialized in the `tree_id` wire field.
-       */
       treeId: string;
       [key: string]: any;
     };
@@ -496,17 +244,8 @@ export interface WebhookCheckSuiteRequested {
      * The SHA of the head commit that is being checked.
      */
     headSha: string;
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `integer` value serialized in the `latest_check_runs_count` wire field.
-     */
     latestCheckRunsCount: number;
-    /**
-     * Required `string` value serialized in the `node_id` wire field.
-     */
     nodeId: string;
     /**
      * An array of pull requests that match this check suite. A pull request matches a check suite
@@ -514,99 +253,45 @@ export interface WebhookCheckSuiteRequested {
      * in a forked repository it will be `null` and the `pull_requests` array will be empty.
      */
     pullRequests: {
-      /**
-       * Required object value serialized in the `base` wire field.
-       */
       base: {
-        /**
-         * Required `string` value serialized in the `ref` wire field.
-         */
         ref: string;
         /**
-         * Required object value serialized in the `repo` wire field.
+         * Repo Ref
          */
         repo: {
-          /**
-           * Required `integer` value serialized in the `id` wire field.
-           */
           id: number;
-          /**
-           * Required `string` value serialized in the `name` wire field.
-           */
           name: string;
-          /**
-           * Required `uri`-formatted value serialized in the `url` wire field.
-           */
           url: string;
           [key: string]: any;
         };
-        /**
-         * Required `string` value serialized in the `sha` wire field.
-         */
         sha: string;
         [key: string]: any;
       };
-      /**
-       * Required object value serialized in the `head` wire field.
-       */
       head: {
-        /**
-         * Required `string` value serialized in the `ref` wire field.
-         */
         ref: string;
         /**
-         * Required object value serialized in the `repo` wire field.
+         * Repo Ref
          */
         repo: {
-          /**
-           * Required `integer` value serialized in the `id` wire field.
-           */
           id: number;
-          /**
-           * Required `string` value serialized in the `name` wire field.
-           */
           name: string;
-          /**
-           * Required `uri`-formatted value serialized in the `url` wire field.
-           */
           url: string;
           [key: string]: any;
         };
-        /**
-         * Required `string` value serialized in the `sha` wire field.
-         */
         sha: string;
         [key: string]: any;
       };
-      /**
-       * Required `integer` value serialized in the `id` wire field.
-       */
       id: number;
-      /**
-       * Required `integer` value serialized in the `number` wire field.
-       */
       number: number;
-      /**
-       * Required `uri`-formatted value serialized in the `url` wire field.
-       */
       url: string;
       [key: string]: any;
     }[];
-    /**
-     * Optional `boolean` value serialized in the `rerequestable` wire field.
-     */
     rerequestable?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `runs_rerequestable` wire field.
-     */
     runsRerequestable?: boolean;
     /**
      * The summary status for all check runs that are part of the check suite. Can be `requested`, `in_progress`, or `completed`.
      */
     status: "requested" | "in_progress" | "completed" | "queued" | null | (string & {});
-    /**
-     * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-     */
     updatedAt: string;
     /**
      * URL that points to the check suite API resource.

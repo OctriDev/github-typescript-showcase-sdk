@@ -24,10 +24,13 @@ export function metaRoot(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkRoot), "Root") as Root),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkRoot), "Root") as Root,
+        ),
+        response.data,
       ),
   );
 }
@@ -56,13 +59,14 @@ export function metaGet(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkApiOverview), "ApiOverview") as ApiOverview,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkApiOverview), "ApiOverview") as ApiOverview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -96,7 +100,7 @@ export function metaGetOctocat(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -117,12 +121,12 @@ export function metaGetAllVersions(
         method: "GET",
         path: `/versions`,
         operationId: "metaGetAllVersions",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -145,7 +149,7 @@ export function metaGetZen(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

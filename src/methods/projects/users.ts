@@ -54,8 +54,8 @@ export interface ProjectsCreateViewForUserParams {
  * @param name - The name of the view.
  * @param layout - The layout of the view.
  * @param filter - The filter query for the view. See [Filtering
- *   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/c
- *   ustomizing-views-in-your-project/filtering-projects) for more information.
+ *   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)
+ *   for more information.
  * @param visibleFields - `visible_fields` is not applicable to `roadmap` layout
  *   views. For `table` and `board` layouts, this represents the field IDs that
  *   should be visible in the view. If not provided, the default visible fields
@@ -89,11 +89,11 @@ export function projectsCreateViewForUser(
 ): SdkPromise<SdkResource<ProjectsV2View>> {
   return sdkPromise(
     async () => {
-      if (groupBy != null) {
+      if (groupBy !== undefined) {
         validateItems("group_by", groupBy, { max: 1 });
       }
 
-      if (verticalGroupBy != null) {
+      if (verticalGroupBy !== undefined) {
         validateItems("vertical_group_by", verticalGroupBy, { max: 1 });
       }
 
@@ -122,17 +122,17 @@ export function projectsCreateViewForUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2View),
+              checkResponse(response.data, checkProjectsV2View),
               "ProjectsV2View",
             ) as ProjectsV2View,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -153,21 +153,18 @@ export interface ProjectsListForUserParams {
  * @param username - The handle for the GitHub user account.
  * @param q - Limit results to projects of the specified type.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function projectsListForUser(
   config: ClientConfig,
@@ -180,7 +177,7 @@ export function projectsListForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/projectsV2`,
         operationId: "projectsListForUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -191,19 +188,19 @@ export function projectsListForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkProjectsV2);
               }),
               "ProjectsV2",
             ) as ProjectsV2[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -236,18 +233,18 @@ export function projectsGetForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}`,
         operationId: "projectsGetForUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkProjectsV2), "ProjectsV2") as ProjectsV2,
+          response,
+          () => fromWire(checkResponse(response.data, checkProjectsV2), "ProjectsV2") as ProjectsV2,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -269,20 +266,17 @@ export interface ProjectsListFieldsForUserParams {
  * @param username - The handle for the GitHub user account.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function projectsListFieldsForUser(
   config: ClientConfig,
@@ -295,7 +289,7 @@ export function projectsListFieldsForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/fields`,
         operationId: "projectsListFieldsForUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -305,19 +299,19 @@ export function projectsListFieldsForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkProjectsV2Field);
               }),
               "ProjectsV2Field",
             ) as ProjectsV2Field[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -395,17 +389,17 @@ export function projectsAddFieldForUser(
         body: toWire(body, "projectsAddFieldForUser body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2Field),
+              checkResponse(response.data, checkProjectsV2Field),
               "ProjectsV2Field",
             ) as ProjectsV2Field,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -443,22 +437,22 @@ export function projectsGetFieldForUser(
           `/projectsV2/${encodePathSegment(projectNumber, "project_number")}` +
           `/fields/${encodePathSegment(fieldId, "field_id")}`,
         operationId: "projectsGetFieldForUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2Field),
+              checkResponse(response.data, checkProjectsV2Field),
               "ProjectsV2Field",
             ) as ProjectsV2Field,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -481,24 +475,21 @@ export interface ProjectsListItemsForUserParams {
  * @param projectNumber - The project's number.
  * @param username - The handle for the GitHub user account.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param q - Search query to filter items, see [Filtering
- *   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/c
- *   ustomizing-views-in-your-project/filtering-projects) for more information.
+ *   projects](https://docs.github.com/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects)
+ *   for more information.
  * @param fields - Limit results to specific fields, by their IDs. If not
  *   specified, the title field will be returned. Example:
  *   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
@@ -514,7 +505,7 @@ export function projectsListItemsForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/items`,
         operationId: "projectsListItemsForUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -526,19 +517,19 @@ export function projectsListItemsForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkProjectsV2ItemWithContent);
               }),
               "ProjectsV2ItemWithContent",
             ) as ProjectsV2ItemWithContent[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -579,7 +570,7 @@ export function projectsAddItemForUser(
         method: "POST",
         path: `/users/${encodePathSegment(username, "username")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/items`,
         operationId: "projectsAddItemForUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -591,17 +582,17 @@ export function projectsAddItemForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2ItemSimple),
+              checkResponse(response.data, checkProjectsV2ItemSimple),
               "ProjectsV2ItemSimple",
             ) as ProjectsV2ItemSimple,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -640,7 +631,7 @@ export function projectsGetUserItem(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/items/${encodePathSegment(itemId, "item_id")}`,
         operationId: "projectsGetUserItem",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -648,17 +639,17 @@ export function projectsGetUserItem(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2ItemWithContent),
+              checkResponse(response.data, checkProjectsV2ItemWithContent),
               "ProjectsV2ItemWithContent",
             ) as ProjectsV2ItemWithContent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -723,17 +714,17 @@ export function projectsUpdateItemForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProjectsV2ItemWithContent),
+              checkResponse(response.data, checkProjectsV2ItemWithContent),
               "ProjectsV2ItemWithContent",
             ) as ProjectsV2ItemWithContent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -768,7 +759,7 @@ export function projectsDeleteItemForUser(
         method: "DELETE",
         path: `/users/${encodePathSegment(username, "username")}/projectsV2/${encodePathSegment(projectNumber, "project_number")}/items/${encodePathSegment(itemId, "item_id")}`,
         operationId: "projectsDeleteItemForUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -799,21 +790,18 @@ export interface ProjectsListViewItemsForUserParams {
  *   specified, the title field will be returned. Example:
  *   `fields[]=123&fields[]=456&fields[]=789` or `fields=123,456,789`
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function projectsListViewItemsForUser(
   config: ClientConfig,
@@ -837,7 +825,7 @@ export function projectsListViewItemsForUser(
           `/projectsV2/${encodePathSegment(projectNumber, "project_number")}` +
           `/views/${encodePathSegment(viewNumber, "view_number")}/items`,
         operationId: "projectsListViewItemsForUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -848,19 +836,19 @@ export function projectsListViewItemsForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkProjectsV2ItemWithContent);
               }),
               "ProjectsV2ItemWithContent",
             ) as ProjectsV2ItemWithContent[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

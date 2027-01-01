@@ -49,12 +49,10 @@ export interface OrgsListWebhooksParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function orgsListWebhooks(
   config: ClientConfig,
@@ -67,7 +65,7 @@ export function orgsListWebhooks(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/hooks`,
         operationId: "orgsListWebhooks",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -76,19 +74,19 @@ export function orgsListWebhooks(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOrgHook);
               }),
               "OrgHook",
             ) as OrgHook[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -121,12 +119,10 @@ export interface OrgsCreateWebhookParams {
     secret?: WebhookConfigSecret;
     insecureSsl?: WebhookConfigInsecureSsl;
     /**
-     *
      * @example "\"kdaigle\""
      */
     username?: string;
     /**
-     *
      * @example "\"password\""
      */
     password?: string;
@@ -175,13 +171,13 @@ export function orgsCreateWebhook(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkOrgHook), "OrgHook") as OrgHook,
+          response,
+          () => fromWire(checkResponse(response.data, checkOrgHook), "OrgHook") as OrgHook,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -215,18 +211,18 @@ export function orgsGetWebhook(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/hooks/${encodePathSegment(hookId, "hook_id")}`,
         operationId: "orgsGetWebhook",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkOrgHook), "OrgHook") as OrgHook,
+          response,
+          () => fromWire(checkResponse(response.data, checkOrgHook), "OrgHook") as OrgHook,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -313,13 +309,13 @@ export function orgsUpdateWebhook(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkOrgHook), "OrgHook") as OrgHook,
+          response,
+          () => fromWire(checkResponse(response.data, checkOrgHook), "OrgHook") as OrgHook,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -352,7 +348,7 @@ export function orgsDeleteWebhook(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/hooks/${encodePathSegment(hookId, "hook_id")}`,
         operationId: "orgsDeleteWebhook",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -392,10 +388,10 @@ export function orgsGetWebhookConfigForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "WebhookConfig") as WebhookConfig),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "WebhookConfig") as WebhookConfig),
+        response.data,
       ),
   );
 }
@@ -447,7 +443,7 @@ export function orgsUpdateWebhookConfigForOrg(
 ): SdkPromise<SdkResource<WebhookConfig>> {
   return sdkPromise(
     async () => {
-      if (url != null) {
+      if (url !== undefined) {
         validateUri("url", url);
       }
 
@@ -467,10 +463,10 @@ export function orgsUpdateWebhookConfigForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "WebhookConfig") as WebhookConfig),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "WebhookConfig") as WebhookConfig),
+        response.data,
       ),
   );
 }
@@ -496,8 +492,7 @@ export interface OrgsListWebhookDeliveriesParams {
  *   the `X-GitHub-Hook-ID` header of a webhook delivery.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param cursor - Used for pagination: the starting delivery from which the page
  *   of deliveries is fetched. Refer to the `link` header for the next and previous
  *   page cursors.
@@ -528,19 +523,19 @@ export function orgsListWebhookDeliveries(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkHookDeliveryItem);
               }),
               "HookDeliveryItem",
             ) as HookDeliveryItem[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -583,14 +578,17 @@ export function orgsGetWebhookDelivery(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkHookDelivery), "HookDelivery") as HookDelivery,
+            fromWire(
+              checkResponse(response.data, checkHookDelivery),
+              "HookDelivery",
+            ) as HookDelivery,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -634,7 +632,7 @@ export function orgsRedeliverWebhookDelivery(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -667,7 +665,7 @@ export function orgsPingWebhook(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/hooks/${encodePathSegment(hookId, "hook_id")}/pings`,
         operationId: "orgsPingWebhook",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

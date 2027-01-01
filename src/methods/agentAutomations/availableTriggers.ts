@@ -128,17 +128,17 @@ export function agentAutomationsListAvailableAutomationTriggers(
         method: "GET",
         path: `/agents/automations/available-triggers`,
         operationId: "agentAutomationsListAvailableAutomationTriggers",
-        errors: { "401": "AgentAutomationsListAvailableAutomationTriggersUnauthorizedError" },
+        errors: "AgentAutomationsListAvailableAutomationTriggersUnauthorizedError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, (value, path) => {
                 requireFields(value, path, ["id", "title", "description", "fields"]);
                 checkItems(value, path, "fields", (value, path) => {

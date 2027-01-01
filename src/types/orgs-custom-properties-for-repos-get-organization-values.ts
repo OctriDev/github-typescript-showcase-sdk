@@ -12,20 +12,14 @@ import { checkCustomPropertyValue } from "./shared-app-permissions";
  */
 export interface OrgRepoCustomPropertyValues {
   /**
-   * Required `integer` value serialized in the `repository_id` wire field.
-   *
    * @example 1296269
    */
   repositoryId: number;
   /**
-   * Required `string` value serialized in the `repository_name` wire field.
-   *
    * @example "Hello-World"
    */
   repositoryName: string;
   /**
-   * Required `string` value serialized in the `repository_full_name` wire field.
-   *
    * @example "octocat/Hello-World"
    */
   repositoryFullName: string;

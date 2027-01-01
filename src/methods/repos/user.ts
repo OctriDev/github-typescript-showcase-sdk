@@ -27,12 +27,10 @@ export interface ReposListInvitationsForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListInvitationsForAuthenticatedUser(
   config: ClientConfig,
@@ -45,7 +43,7 @@ export function reposListInvitationsForAuthenticatedUser(
         method: "GET",
         path: `/user/repository_invitations`,
         operationId: "reposListInvitationsForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -54,19 +52,19 @@ export function reposListInvitationsForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRepositoryInvitation);
               }),
               "RepositoryInvitation",
             ) as RepositoryInvitation[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -94,7 +92,7 @@ export function reposAcceptInvitationForAuthenticatedUser(
         method: "PATCH",
         path: `/user/repository_invitations/${encodePathSegment(invitationId, "invitation_id")}`,
         operationId: "reposAcceptInvitationForAuthenticatedUser",
-        errors: { "403": "BasicError", "404": "BasicError", "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -127,7 +125,7 @@ export function reposDeclineInvitationForAuthenticatedUser(
         method: "DELETE",
         path: `/user/repository_invitations/${encodePathSegment(invitationId, "invitation_id")}`,
         operationId: "reposDeclineInvitationForAuthenticatedUser",
-        errors: { "403": "BasicError", "404": "BasicError", "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

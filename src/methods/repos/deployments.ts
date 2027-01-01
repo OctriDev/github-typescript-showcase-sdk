@@ -45,12 +45,10 @@ export interface ReposListDeploymentsParams {
  *   `staging` or `production`).
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListDeployments(
   config: ClientConfig,
@@ -75,19 +73,19 @@ export function reposListDeployments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkDeployment);
               }),
               "Deployment",
             ) as Deployment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -152,8 +150,6 @@ export interface ReposCreateDeploymentParams {
  *   against commit status checks. If you omit this parameter, GitHub verifies all
  *   unique contexts before creating a deployment. To bypass checking entirely,
  *   pass an empty array. Defaults to all unique contexts.
- * @param payload - Typed representation of the
- *   `ReposCreateDeploymentRequestPayload` API schema.
  * @param environment - Name for the target deployment environment (e.g.,
  *   `production`, `staging`, `qa`).
  * @param description - Short description of the deployment.
@@ -188,7 +184,7 @@ export function reposCreateDeployment(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/deployments`,
         operationId: "reposCreateDeployment",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -205,13 +201,13 @@ export function reposCreateDeployment(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkDeployment), "Deployment") as Deployment,
+          response,
+          () => fromWire(checkResponse(response.data, checkDeployment), "Deployment") as Deployment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -244,18 +240,18 @@ export function reposGetDeployment(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/deployments/${encodePathSegment(deploymentId, "deployment_id")}`,
         operationId: "reposGetDeployment",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkDeployment), "Deployment") as Deployment,
+          response,
+          () => fromWire(checkResponse(response.data, checkDeployment), "Deployment") as Deployment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -328,12 +324,10 @@ export interface ReposListDeploymentStatusesParams {
  * @param deploymentId - deployment_id parameter
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListDeploymentStatuses(
   config: ClientConfig,
@@ -346,7 +340,7 @@ export function reposListDeploymentStatuses(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/deployments/${encodePathSegment(deploymentId, "deployment_id")}/statuses`,
         operationId: "reposListDeploymentStatuses",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -355,19 +349,19 @@ export function reposListDeploymentStatuses(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkDeploymentStatus);
               }),
               "DeploymentStatus",
             ) as DeploymentStatus[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -453,7 +447,7 @@ export function reposCreateDeploymentStatus(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/deployments/${encodePathSegment(deploymentId, "deployment_id")}/statuses`,
         operationId: "reposCreateDeploymentStatus",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -468,17 +462,17 @@ export function reposCreateDeploymentStatus(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDeploymentStatus),
+              checkResponse(response.data, checkDeploymentStatus),
               "DeploymentStatus",
             ) as DeploymentStatus,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -517,22 +511,22 @@ export function reposGetDeploymentStatus(
           `/deployments/${encodePathSegment(deploymentId, "deployment_id")}` +
           `/statuses/${encodePathSegment(statusId, "status_id")}`,
         operationId: "reposGetDeploymentStatus",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDeploymentStatus),
+              checkResponse(response.data, checkDeploymentStatus),
               "DeploymentStatus",
             ) as DeploymentStatus,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

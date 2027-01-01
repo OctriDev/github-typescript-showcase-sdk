@@ -40,12 +40,10 @@ export interface AgentsListOrgSecretsParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function agentsListOrgSecrets(
   config: ClientConfig,
@@ -74,12 +72,12 @@ export function agentsListOrgSecrets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "secrets"]);
               checkItems(value, path, "secrets", checkOrganizationActionsSecret);
             }),
@@ -121,17 +119,17 @@ export function agentsGetOrgPublicKey(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsPublicKey),
+              checkResponse(response.data, checkActionsPublicKey),
               "ActionsPublicKey",
             ) as ActionsPublicKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -166,17 +164,17 @@ export function agentsGetOrgSecret(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrganizationActionsSecret),
+              checkResponse(response.data, checkOrganizationActionsSecret),
               "OrganizationActionsSecret",
             ) as OrganizationActionsSecret,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -206,8 +204,8 @@ export interface AgentsCreateOrUpdateOrgSecretParams {
  * @param encryptedValue - Value for your secret, encrypted with
  *   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
  *   using the public key retrieved from the [Get an organization public
- *   key](https://docs.github.com/rest/agents/secrets#get-an-organization-public-ke
- *   y) endpoint.
+ *   key](https://docs.github.com/rest/agents/secrets#get-an-organization-public-key)
+ *   endpoint.
  * @param keyId - ID of the key you used to encrypt the secret.
  * @param visibility - Which type of organization repositories have access to the
  *   organization secret. `selected` means only the repositories specified by
@@ -216,13 +214,12 @@ export interface AgentsCreateOrUpdateOrgSecretParams {
  *   organization secret. You can only provide a list of repository ids when the
  *   `visibility` is set to `selected`. You can manage the list of selected
  *   repositories using the [List selected repositories for an organization
- *   secret](https://docs.github.com/rest/agents/secrets#list-selected-repositories
- *   -for-an-organization-secret), [Set selected repositories for an organization
- *   secret](https://docs.github.com/rest/agents/secrets#set-selected-repositories-
- *   for-an-organization-secret), and [Remove selected repository from an
- *   organization
- *   secret](https://docs.github.com/rest/agents/secrets#remove-selected-repository
- *   -from-an-organization-secret) endpoints.
+ *   secret](https://docs.github.com/rest/agents/secrets#list-selected-repositories-for-an-organization-secret),
+ *   [Set selected repositories for an organization
+ *   secret](https://docs.github.com/rest/agents/secrets#set-selected-repositories-for-an-organization-secret),
+ *   and [Remove selected repository from an organization
+ *   secret](https://docs.github.com/rest/agents/secrets#remove-selected-repository-from-an-organization-secret)
+ *   endpoints.
  */
 export function agentsCreateOrUpdateOrgSecret(
   config: ClientConfig,
@@ -261,7 +258,7 @@ export function agentsCreateOrUpdateOrgSecret(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -317,12 +314,10 @@ export interface AgentsListSelectedReposForOrgSecretParams {
  * @param secretName - The name of the secret.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function agentsListSelectedReposForOrgSecret(
   config: ClientConfig,
@@ -351,12 +346,12 @@ export function agentsListSelectedReposForOrgSecret(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", checkMinimalRepository);
             }),
@@ -391,10 +386,10 @@ export interface AgentsSetSelectedReposForOrgSecretParams {
  *   organization secret. You can only provide a list of repository ids when the
  *   `visibility` is set to `selected`. You can add and remove individual
  *   repositories using the [Add selected repository to an organization
- *   secret](https://docs.github.com/rest/agents/secrets#add-selected-repository-to
- *   -an-organization-secret) and [Remove selected repository from an organization
- *   secret](https://docs.github.com/rest/agents/secrets#remove-selected-repository
- *   -from-an-organization-secret) endpoints.
+ *   secret](https://docs.github.com/rest/agents/secrets#add-selected-repository-to-an-organization-secret)
+ *   and [Remove selected repository from an organization
+ *   secret](https://docs.github.com/rest/agents/secrets#remove-selected-repository-from-an-organization-secret)
+ *   endpoints.
  */
 export function agentsSetSelectedReposForOrgSecret(
   config: ClientConfig,
@@ -533,12 +528,10 @@ export interface AgentsListRepoSecretsParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function agentsListRepoSecrets(
   config: ClientConfig,
@@ -567,12 +560,12 @@ export function agentsListRepoSecrets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "secrets"]);
               checkItems(value, path, "secrets", checkActionsSecret);
             }),
@@ -617,17 +610,17 @@ export function agentsGetRepoPublicKey(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsPublicKey),
+              checkResponse(response.data, checkActionsPublicKey),
               "ActionsPublicKey",
             ) as ActionsPublicKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -664,17 +657,17 @@ export function agentsGetRepoSecret(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsSecret),
+              checkResponse(response.data, checkActionsSecret),
               "ActionsSecret",
             ) as ActionsSecret,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -742,7 +735,7 @@ export function agentsCreateOrUpdateRepoSecret(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

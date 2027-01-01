@@ -27,9 +27,6 @@ export interface WebhookFork {
      * Whether to allow auto-merge for pull requests.
      */
     allowAutoMerge?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `allow_forking` wire field.
-     */
     allowForking?: boolean;
     /**
      * Whether to allow merge commits for pull requests.
@@ -43,437 +40,119 @@ export interface WebhookFork {
      * Whether to allow squash merges for pull requests.
      */
     allowSquashMerge?: boolean;
-    /**
-     * Optional `boolean` value serialized in the `allow_update_branch` wire field.
-     */
     allowUpdateBranch?: boolean;
-    /**
-     * Required `string` value serialized in the `archive_url` wire field.
-     */
     archiveUrl: string;
-    /**
-     * Required `boolean` value serialized in the `archived` wire field.
-     */
     archived: boolean;
-    /**
-     * Required `string` value serialized in the `assignees_url` wire field.
-     */
     assigneesUrl: string;
-    /**
-     * Required `string` value serialized in the `blobs_url` wire field.
-     */
     blobsUrl: string;
-    /**
-     * Required `string` value serialized in the `branches_url` wire field.
-     */
     branchesUrl: string;
-    /**
-     * Required `string` value serialized in the `clone_url` wire field.
-     */
     cloneUrl: string;
-    /**
-     * Required `string` value serialized in the `collaborators_url` wire field.
-     */
     collaboratorsUrl: string;
-    /**
-     * Required `string` value serialized in the `comments_url` wire field.
-     */
     commentsUrl: string;
-    /**
-     * Required `string` value serialized in the `commits_url` wire field.
-     */
     commitsUrl: string;
-    /**
-     * Required `string` value serialized in the `compare_url` wire field.
-     */
     compareUrl: string;
-    /**
-     * Required `string` value serialized in the `contents_url` wire field.
-     */
     contentsUrl: string;
-    /**
-     * Required `string` value serialized in the `contributors_url` wire field.
-     */
     contributorsUrl: string;
-    /**
-     * Required `string` value serialized in the `created_at` wire field.
-     */
     createdAt: string;
-    /**
-     * Required `string` value serialized in the `default_branch` wire field.
-     */
     defaultBranch: string;
     /**
      * Whether to delete head branches when pull requests are merged
      */
     deleteBranchOnMerge?: boolean;
-    /**
-     * Required `string` value serialized in the `deployments_url` wire field.
-     */
     deploymentsUrl: string;
-    /**
-     * Required `string` value serialized in the `description` wire field.
-     */
     description: string | null;
-    /**
-     * Optional `boolean` value serialized in the `disabled` wire field.
-     */
     disabled?: boolean;
-    /**
-     * Required `string` value serialized in the `downloads_url` wire field.
-     */
     downloadsUrl: string;
-    /**
-     * Required `string` value serialized in the `events_url` wire field.
-     */
     eventsUrl: string;
-    /**
-     * Required enumerated value serialized in the `fork` wire field.
-     */
     fork: boolean;
-    /**
-     * Required `integer` value serialized in the `forks` wire field.
-     */
     forks: number;
-    /**
-     * Required `integer` value serialized in the `forks_count` wire field.
-     */
     forksCount: number;
-    /**
-     * Required `string` value serialized in the `forks_url` wire field.
-     */
     forksUrl: string;
-    /**
-     * Required `string` value serialized in the `full_name` wire field.
-     */
     fullName: string;
-    /**
-     * Required `string` value serialized in the `git_commits_url` wire field.
-     */
     gitCommitsUrl: string;
-    /**
-     * Required `string` value serialized in the `git_refs_url` wire field.
-     */
     gitRefsUrl: string;
-    /**
-     * Required `string` value serialized in the `git_tags_url` wire field.
-     */
     gitTagsUrl: string;
-    /**
-     * Required `string` value serialized in the `git_url` wire field.
-     */
     gitUrl: string;
-    /**
-     * Required `boolean` value serialized in the `has_downloads` wire field.
-     */
     hasDownloads: boolean;
-    /**
-     * Required `boolean` value serialized in the `has_issues` wire field.
-     */
     hasIssues: boolean;
-    /**
-     * Required `boolean` value serialized in the `has_pages` wire field.
-     */
     hasPages: boolean;
-    /**
-     * Required `boolean` value serialized in the `has_projects` wire field.
-     */
     hasProjects: boolean;
-    /**
-     * Required `boolean` value serialized in the `has_wiki` wire field.
-     */
     hasWiki: boolean;
-    /**
-     * Required `string` value serialized in the `homepage` wire field.
-     */
     homepage: string | null;
-    /**
-     * Required `string` value serialized in the `hooks_url` wire field.
-     */
     hooksUrl: string;
-    /**
-     * Required `string` value serialized in the `html_url` wire field.
-     */
     htmlUrl: string;
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Optional `boolean` value serialized in the `is_template` wire field.
-     */
     isTemplate?: boolean;
-    /**
-     * Required `string` value serialized in the `issue_comment_url` wire field.
-     */
     issueCommentUrl: string;
-    /**
-     * Required `string` value serialized in the `issue_events_url` wire field.
-     */
     issueEventsUrl: string;
-    /**
-     * Required `string` value serialized in the `issues_url` wire field.
-     */
     issuesUrl: string;
-    /**
-     * Required `string` value serialized in the `keys_url` wire field.
-     */
     keysUrl: string;
-    /**
-     * Required `string` value serialized in the `labels_url` wire field.
-     */
     labelsUrl: string;
-    /**
-     * Required API value serialized in the `language` wire field.
-     */
     language: unknown | null;
-    /**
-     * Required `string` value serialized in the `languages_url` wire field.
-     */
     languagesUrl: string;
-    /**
-     * Required object value serialized in the `license` wire field.
-     */
     license: { [key: string]: unknown } | null;
-    /**
-     * Optional `string` value serialized in the `master_branch` wire field.
-     */
     masterBranch?: string;
-    /**
-     * Required `string` value serialized in the `merges_url` wire field.
-     */
     mergesUrl: string;
-    /**
-     * Required `string` value serialized in the `milestones_url` wire field.
-     */
     milestonesUrl: string;
-    /**
-     * Required API value serialized in the `mirror_url` wire field.
-     */
     mirrorUrl: unknown | null;
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `node_id` wire field.
-     */
     nodeId: string;
-    /**
-     * Required `string` value serialized in the `notifications_url` wire field.
-     */
     notificationsUrl: string;
-    /**
-     * Required `integer` value serialized in the `open_issues` wire field.
-     */
     openIssues: number;
-    /**
-     * Required `integer` value serialized in the `open_issues_count` wire field.
-     */
     openIssuesCount: number;
-    /**
-     * Optional `string` value serialized in the `organization` wire field.
-     */
     organization?: string;
-    /**
-     * Required object value serialized in the `owner` wire field.
-     */
     owner: {
-      /**
-       * Optional `string` value serialized in the `avatar_url` wire field.
-       */
       avatarUrl?: string;
-      /**
-       * Optional `string` value serialized in the `events_url` wire field.
-       */
       eventsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `followers_url` wire field.
-       */
       followersUrl?: string;
-      /**
-       * Optional `string` value serialized in the `following_url` wire field.
-       */
       followingUrl?: string;
-      /**
-       * Optional `string` value serialized in the `gists_url` wire field.
-       */
       gistsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `gravatar_id` wire field.
-       */
       gravatarId?: string;
-      /**
-       * Optional `string` value serialized in the `html_url` wire field.
-       */
       htmlUrl?: string;
-      /**
-       * Optional `integer` value serialized in the `id` wire field.
-       */
       id?: number;
-      /**
-       * Optional `string` value serialized in the `login` wire field.
-       */
       login?: string;
-      /**
-       * Optional `string` value serialized in the `node_id` wire field.
-       */
       nodeId?: string;
-      /**
-       * Optional `string` value serialized in the `organizations_url` wire field.
-       */
       organizationsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `received_events_url` wire field.
-       */
       receivedEventsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `repos_url` wire field.
-       */
       reposUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `site_admin` wire field.
-       */
       siteAdmin?: boolean;
-      /**
-       * Optional `string` value serialized in the `starred_url` wire field.
-       */
       starredUrl?: string;
-      /**
-       * Optional `string` value serialized in the `subscriptions_url` wire field.
-       */
       subscriptionsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `type` wire field.
-       */
       type?: string;
-      /**
-       * Optional `string` value serialized in the `url` wire field.
-       */
       url?: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `permissions` wire field.
-     */
     permissions?: {
-      /**
-       * Required `boolean` value serialized in the `admin` wire field.
-       */
       admin: boolean;
-      /**
-       * Optional `boolean` value serialized in the `maintain` wire field.
-       */
       maintain?: boolean;
-      /**
-       * Required `boolean` value serialized in the `pull` wire field.
-       */
       pull: boolean;
-      /**
-       * Required `boolean` value serialized in the `push` wire field.
-       */
       push: boolean;
-      /**
-       * Optional `boolean` value serialized in the `triage` wire field.
-       */
       triage?: boolean;
       [key: string]: any;
     };
-    /**
-     * Required `boolean` value serialized in the `private` wire field.
-     */
     private: boolean;
-    /**
-     * Optional `boolean` value serialized in the `public` wire field.
-     */
     public?: boolean;
-    /**
-     * Required `string` value serialized in the `pulls_url` wire field.
-     */
     pullsUrl: string;
-    /**
-     * Required `string` value serialized in the `pushed_at` wire field.
-     */
     pushedAt: string;
-    /**
-     * Required `string` value serialized in the `releases_url` wire field.
-     */
     releasesUrl: string;
-    /**
-     * Optional `string` value serialized in the `role_name` wire field.
-     */
     roleName?: string | null;
-    /**
-     * Required `integer` value serialized in the `size` wire field.
-     */
     size: number;
-    /**
-     * Required `string` value serialized in the `ssh_url` wire field.
-     */
     sshUrl: string;
-    /**
-     * Optional `integer` value serialized in the `stargazers` wire field.
-     */
     stargazers?: number;
-    /**
-     * Required `integer` value serialized in the `stargazers_count` wire field.
-     */
     stargazersCount: number;
-    /**
-     * Required `string` value serialized in the `stargazers_url` wire field.
-     */
     stargazersUrl: string;
-    /**
-     * Required `string` value serialized in the `statuses_url` wire field.
-     */
     statusesUrl: string;
-    /**
-     * Required `string` value serialized in the `subscribers_url` wire field.
-     */
     subscribersUrl: string;
-    /**
-     * Required `string` value serialized in the `subscription_url` wire field.
-     */
     subscriptionUrl: string;
-    /**
-     * Required `string` value serialized in the `svn_url` wire field.
-     */
     svnUrl: string;
-    /**
-     * Required `string` value serialized in the `tags_url` wire field.
-     */
     tagsUrl: string;
-    /**
-     * Required `string` value serialized in the `teams_url` wire field.
-     */
     teamsUrl: string;
-    /**
-     * Required array value serialized in the `topics` wire field.
-     */
     topics: (unknown | null)[];
-    /**
-     * Required `string` value serialized in the `trees_url` wire field.
-     */
     treesUrl: string;
-    /**
-     * Required `string` value serialized in the `updated_at` wire field.
-     */
     updatedAt: string;
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     url: string;
-    /**
-     * Required `string` value serialized in the `visibility` wire field.
-     */
     visibility: string;
-    /**
-     * Required `integer` value serialized in the `watchers` wire field.
-     */
     watchers: number;
-    /**
-     * Required `integer` value serialized in the `watchers_count` wire field.
-     */
     watchersCount: number;
     /**
      * Whether to require contributors to sign off on web-based commits

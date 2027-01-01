@@ -16,20 +16,14 @@ import { checkDiffEntry } from "./shared-app-permissions";
  */
 export interface CommitActivity {
   /**
-   * Required array value serialized in the `days` wire field.
-   *
    * @example [0,3,26,20,39,1,0]
    */
   days: number[];
   /**
-   * Required `integer` value serialized in the `total` wire field.
-   *
    * @example 89
    */
   total: number;
   /**
-   * Required `integer` value serialized in the `week` wire field.
-   *
    * @example 1336280400
    */
   week: number;
@@ -46,32 +40,22 @@ export const checkCommitActivity: ResponseCheck = (value, path) => {
  */
 export interface CommitComparison {
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/compare/master...topic"
    */
   url: string;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/compare/master...topic"
    */
   htmlUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `permalink_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/compare/octocat:bbcd538c8e72b8c175046e27cc8f907076331401...octocat:0328041d1152db8ae77652d1618a02e57f745f17"
    */
   permalinkUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `diff_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/compare/master...topic.diff"
    */
   diffUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `patch_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/compare/master...topic.patch"
    */
   patchUrl: string;
@@ -84,36 +68,22 @@ export interface CommitComparison {
    */
   mergeBaseCommit: Commit;
   /**
-   * Required enumerated value serialized in the `status` wire field.
-   *
    * @example "ahead"
    */
   status: "diverged" | "ahead" | "behind" | "identical" | (string & {});
   /**
-   * Required `integer` value serialized in the `ahead_by` wire field.
-   *
    * @example 4
    */
   aheadBy: number;
   /**
-   * Required `integer` value serialized in the `behind_by` wire field.
-   *
    * @example 5
    */
   behindBy: number;
   /**
-   * Required `integer` value serialized in the `total_commits` wire field.
-   *
    * @example 6
    */
   totalCommits: number;
-  /**
-   * Required array value serialized in the `commits` wire field.
-   */
   commits: Commit[];
-  /**
-   * Optional array value serialized in the `files` wire field.
-   */
   files?: DiffEntry[];
   [key: string]: any;
 }

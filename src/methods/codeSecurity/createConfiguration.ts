@@ -173,7 +173,7 @@ export function codeSecurityCreateConfiguration(
 ): SdkPromise<SdkResource<CodeSecurityConfiguration>> {
   return sdkPromise(
     async () => {
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 255 });
       }
 
@@ -229,17 +229,17 @@ export function codeSecurityCreateConfiguration(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeSecurityConfiguration),
+              checkResponse(response.data, checkCodeSecurityConfiguration),
               "CodeSecurityConfiguration",
             ) as CodeSecurityConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -268,17 +268,17 @@ export function codeSecurityGetDefaultConfigurations(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/code-security/configurations/defaults`,
         operationId: "codeSecurityGetDefaultConfigurations",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkCodeSecurityDefaultConfigurations),
+            checkResponse(response.data, checkCodeSecurityDefaultConfigurations),
             "CodeSecurityDefaultConfigurations",
           ) as CodeSecurityDefaultConfigurations,
       ),
@@ -320,12 +320,7 @@ export function codeSecurityDetachConfiguration(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/code-security/configurations/detach`,
         operationId: "codeSecurityDetachConfiguration",
-        errors: {
-          "400": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "409": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -365,22 +360,22 @@ export function codeSecurityGetConfiguration(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/code-security/configurations/${encodePathSegment(configurationId, "configuration_id")}`,
         operationId: "codeSecurityGetConfiguration",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeSecurityConfiguration),
+              checkResponse(response.data, checkCodeSecurityConfiguration),
               "CodeSecurityConfiguration",
             ) as CodeSecurityConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -538,7 +533,7 @@ export function codeSecurityUpdateConfiguration(
 ): SdkPromise<SdkResource<CodeSecurityConfiguration>> {
   return sdkPromise(
     async () => {
-      if (description != null) {
+      if (description !== undefined) {
         validateLength("description", description, { max: 255 });
       }
 
@@ -595,17 +590,17 @@ export function codeSecurityUpdateConfiguration(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCodeSecurityConfiguration),
+              checkResponse(response.data, checkCodeSecurityConfiguration),
               "CodeSecurityConfiguration",
             ) as CodeSecurityConfiguration,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -639,12 +634,7 @@ export function codeSecurityDeleteConfiguration(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/code-security/configurations/${encodePathSegment(configurationId, "configuration_id")}`,
         operationId: "codeSecurityDeleteConfiguration",
-        errors: {
-          "400": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "409": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -719,7 +709,7 @@ export function codeSecurityAttachConfiguration(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -796,12 +786,12 @@ export function codeSecuritySetConfigurationAsDefault(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkField(value, path, "configuration", checkCodeSecurityConfiguration);
             }),
             "codeSecuritySetConfigurationAsDefault response",

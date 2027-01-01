@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookProjectsV2ItemDeleted` API schema.
+ * Projects v2 Item Deleted Event
  */
 export interface WebhookProjectsV2ItemDeleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "deleted" | (string & {});
   /**
    * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured

@@ -43,22 +43,22 @@ export function reposGetHashAlgorithm(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/hash-algorithm`,
         operationId: "reposGetHashAlgorithm",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryHashAlgorithm),
+              checkResponse(response.data, checkRepositoryHashAlgorithm),
               "RepositoryHashAlgorithm",
             ) as RepositoryHashAlgorithm,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

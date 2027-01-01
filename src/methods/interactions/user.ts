@@ -28,12 +28,12 @@ export function interactionsGetRestrictionsForAuthenticatedUser(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               if (typeof value === "object") {
                 checkFirstFit(value, path, [checkInteractionLimitResponse, acceptAny]);
               }
@@ -69,7 +69,7 @@ export function interactionsSetRestrictionsForAuthenticatedUser(
         method: "PUT",
         path: `/user/interaction-limits`,
         operationId: "interactionsSetRestrictionsForAuthenticatedUser",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -79,17 +79,17 @@ export function interactionsSetRestrictionsForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkInteractionLimitResponse),
+              checkResponse(response.data, checkInteractionLimitResponse),
               "InteractionLimitResponse",
             ) as InteractionLimitResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

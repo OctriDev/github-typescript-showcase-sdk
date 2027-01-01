@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { WebhooksRepositories } from "./webhooks-repositories";
 
 /**
- * Typed representation of the `WebhookInstallationDeleted` API schema.
+ * installation deleted event
  */
 export interface WebhookInstallationDeleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "deleted" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -43,9 +40,6 @@ export interface WebhookInstallationDeleted {
    * when the event occurs from activity in a repository.
    */
   repository?: RepositoryWebhooks;
-  /**
-   * Optional API value serialized in the `requester` wire field.
-   */
   requester?: unknown | null;
   /**
    * A GitHub user.

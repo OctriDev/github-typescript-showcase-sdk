@@ -69,7 +69,7 @@ export function codespacesPreFlightWithRepoForAuthenticatedUser(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/codespaces/new`,
         operationId: "codespacesPreFlightWithRepoForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -78,12 +78,12 @@ export function codespacesPreFlightWithRepoForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkField(value, path, "billable_owner", checkSimpleUser);
               checkField(value, path, "defaults", (value, path) => {
                 requireFields(value, path, ["location"]);

@@ -3,7 +3,7 @@
 
 import type { AppPermissions, Enterprise } from "./shared-app-permissions";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -17,7 +17,7 @@ import {
 
 import { checkEnterprise } from "./shared-app-permissions";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 import { checkSimpleUser } from "./shared-simple";
 
@@ -31,41 +31,28 @@ export interface Installation {
    * @example 1
    */
   id: number;
-  /**
-   * Required API value serialized in the `account` wire field.
-   */
   account: InstallationAccount | null;
   /**
    * Describe whether all repositories have been selected or there's a selection involved
    */
   repositorySelection: "all" | "selected" | (string & {});
   /**
-   * Required `uri`-formatted value serialized in the `access_tokens_url` wire field.
-   *
    * @example "https://api.github.com/app/installations/1/access_tokens"
    */
   accessTokensUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `repositories_url` wire field.
-   *
    * @example "https://api.github.com/installation/repositories"
    */
   repositoriesUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/organizations/github/settings/installations/1"
    */
   htmlUrl: string;
   /**
-   * Required `integer` value serialized in the `app_id` wire field.
-   *
    * @example 1
    */
   appId: number;
   /**
-   * Optional `string` value serialized in the `client_id` wire field.
-   *
    * @example "Iv1.ab1112223334445c"
    */
   clientId?: string;
@@ -74,8 +61,6 @@ export interface Installation {
    */
   targetId: number;
   /**
-   * Required `string` value serialized in the `target_type` wire field.
-   *
    * @example "Organization"
    */
   targetType: string;
@@ -85,39 +70,22 @@ export interface Installation {
    * @example {"contents":"read","issues":"read","deployments":"write","single_file":"read"}
    */
   permissions: AppPermissions;
-  /**
-   * Required array value serialized in the `events` wire field.
-   */
   events: string[];
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   /**
-   * Required `string` value serialized in the `single_file_name` wire field.
-   *
    * @example "config.yaml"
    */
   singleFileName: string | null;
   /**
-   * Optional `boolean` value serialized in the `has_multiple_single_files` wire field.
-   *
    * @example true
    */
   hasMultipleSingleFiles?: boolean;
   /**
-   * Optional array value serialized in the `single_file_paths` wire field.
-   *
    * @example ["config.yml",".github/issue_TEMPLATE.md"]
    */
   singleFilePaths?: string[];
   /**
-   * Required `string` value serialized in the `app_slug` wire field.
-   *
    * @example "github-actions"
    */
   appSlug: string;
@@ -125,13 +93,8 @@ export interface Installation {
    * A GitHub user.
    */
   suspendedBy: NullableSimpleUser | null;
-  /**
-   * Required `date-time`-formatted value serialized in the `suspended_at` wire field.
-   */
   suspendedAt: string | null;
   /**
-   * Optional `string` value serialized in the `contact_email` wire field.
-   *
    * @example "\"test_13f1e99741e3e004@d7e1eb0bc0a1ba12.com\""
    */
   contactEmail?: string | null;

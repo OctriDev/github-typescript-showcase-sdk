@@ -2,7 +2,6 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./copilotSpaces/copilotSpaces";
-export * from "./copilotSpaces/deleteForUser";
 export * from "./copilotSpaces/collaborators";
 export * from "./copilotSpaces/resources";
 import type { ClientConfig, RequestOptions } from "../client";
@@ -11,6 +10,7 @@ import type {
   CopilotSpacesCreateForOrgParams,
   CopilotSpacesCreateForUserParams,
   CopilotSpacesDeleteForOrgParams,
+  CopilotSpacesDeleteForUserParams,
   CopilotSpacesGetForOrgParams,
   CopilotSpacesGetForUserParams,
   CopilotSpacesListForOrgParams,
@@ -22,6 +22,7 @@ import {
   copilotSpacesCreateForOrg,
   copilotSpacesCreateForUser,
   copilotSpacesDeleteForOrg,
+  copilotSpacesDeleteForUser,
   copilotSpacesGetForOrg,
   copilotSpacesGetForUser,
   copilotSpacesListForOrg,
@@ -29,8 +30,6 @@ import {
   copilotSpacesUpdateForOrg,
   copilotSpacesUpdateForUser,
 } from "./copilotSpaces/copilotSpaces";
-import type { CopilotSpacesDeleteForUserParams } from "./copilotSpaces/deleteForUser";
-import { copilotSpacesDeleteForUser } from "./copilotSpaces/deleteForUser";
 import type {
   CopilotSpacesAddCollaboratorForOrgParams,
   CopilotSpacesAddCollaboratorForUserParams,

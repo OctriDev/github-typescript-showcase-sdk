@@ -14,12 +14,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookCheckRunCreated` API schema.
+ * Check Run Created Event
  */
 export interface WebhookCheckRunCreated {
-  /**
-   * Optional enumerated value serialized in the `action` wire field.
-   */
   action?: "created" | (string & {});
   /**
    * A check performed on the code of a given code change

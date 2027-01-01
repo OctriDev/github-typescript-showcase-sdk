@@ -10,7 +10,7 @@ import type {
   RepositoryRuleTagNamePattern,
   RepositoryRuleUpdate,
   RepositoryRuleWorkflows,
-} from "./repos-repository-rule-params-code-scanning-tool";
+} from "./repos-repository-rule-params-reviewer";
 
 import type {
   RepositoryRuleBranchNamePattern,
@@ -63,7 +63,7 @@ import {
   checkRepositoryRuleTagNamePattern,
   checkRepositoryRuleUpdate,
   checkRepositoryRuleWorkflows,
-} from "./repos-repository-rule-params-code-scanning-tool";
+} from "./repos-repository-rule-params-reviewer";
 
 export type RepositoryRuleDetailed =
   | (RepositoryRuleCreation & RepositoryRuleRulesetInfo)

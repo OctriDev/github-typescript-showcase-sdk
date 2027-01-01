@@ -20,8 +20,6 @@ import { checkSimpleUser } from "./shared-simple";
  */
 export interface CodespaceWithFullRepository {
   /**
-   * Required `int64`-formatted value serialized in the `id` wire field.
-   *
    * @example 1
    */
   id: number;
@@ -70,14 +68,10 @@ export interface CodespaceWithFullRepository {
    */
   prebuild: boolean | null;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-01-26T19:01:12Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2011-01-26T19:01:12Z"
    */
   updatedAt: string;
@@ -179,13 +173,7 @@ export interface CodespaceWithFullRepository {
    * API URL for the Pull Request associated with this codespace, if any.
    */
   pullsUrl: string | null;
-  /**
-   * Required array value serialized in the `recent_folders` wire field.
-   */
   recentFolders: string[];
-  /**
-   * Optional object value serialized in the `runtime_constraints` wire field.
-   */
   runtimeConstraints?: {
     /**
      * The privacy settings a user can select from when forwarding a port.

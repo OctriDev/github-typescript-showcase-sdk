@@ -10,7 +10,7 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookRepositoryImport` API schema.
+ * repository_import event
  */
 export interface WebhookRepositoryImport {
   /**
@@ -39,9 +39,6 @@ export interface WebhookRepositoryImport {
    * A GitHub user.
    */
   sender: SimpleUser;
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: "success" | "cancelled" | "failure" | (string & {});
   [key: string]: any;
 }

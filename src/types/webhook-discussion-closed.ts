@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDiscussionClosed` API schema.
+ * discussion closed event
  */
 export interface WebhookDiscussionClosed {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "closed" | (string & {});
   /**
    * A Discussion in a repository.

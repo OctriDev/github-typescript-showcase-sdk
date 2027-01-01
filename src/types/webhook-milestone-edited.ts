@@ -12,20 +12,14 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksMilestone } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookMilestoneEdited` API schema.
+ * milestone edited event
  */
 export interface WebhookMilestoneEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
   /**
    * The changes to the milestone if the action was `edited`.
    */
   changes: {
-    /**
-     * Optional object value serialized in the `description` wire field.
-     */
     description?: {
       /**
        * The previous version of the description if the action was `edited`.
@@ -33,9 +27,6 @@ export interface WebhookMilestoneEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `due_on` wire field.
-     */
     dueOn?: {
       /**
        * The previous version of the due date if the action was `edited`.
@@ -43,9 +34,6 @@ export interface WebhookMilestoneEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `title` wire field.
-     */
     title?: {
       /**
        * The previous version of the title if the action was `edited`.

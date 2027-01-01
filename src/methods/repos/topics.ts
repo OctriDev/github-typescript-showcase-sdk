@@ -33,12 +33,10 @@ export interface ReposGetAllTopicsParams {
  *   name is not case sensitive.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposGetAllTopics(
   config: ClientConfig,
@@ -51,7 +49,7 @@ export function reposGetAllTopics(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/topics`,
         operationId: "reposGetAllTopics",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -60,10 +58,10 @@ export function reposGetAllTopics(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkTopic)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkTopic)),
+        response.data,
       ),
   );
 }
@@ -110,10 +108,10 @@ export function reposReplaceAllTopics(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkTopic)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkTopic)),
+        response.data,
       ),
   );
 }

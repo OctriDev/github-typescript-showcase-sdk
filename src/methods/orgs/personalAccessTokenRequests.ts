@@ -42,12 +42,10 @@ export interface OrgsListPatGrantRequestsParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param sort - The property by which to sort the results.
  * @param direction - The direction to sort the results by.
  * @param owner - A list of owner usernames to use to filter the results.
@@ -80,19 +78,19 @@ export function orgsListPatGrantRequests(
 ): SdkPromise<SdkResource<OrganizationProgrammaticAccessGrantRequest>[]> {
   return sdkPromise(
     async () => {
-      if (owner != null) {
+      if (owner !== undefined) {
         validateItems("owner", owner, { max: 10 });
       }
 
-      if (lastUsedBefore != null) {
+      if (lastUsedBefore !== undefined) {
         validateDateTime("last_used_before", lastUsedBefore);
       }
 
-      if (lastUsedAfter != null) {
+      if (lastUsedAfter !== undefined) {
         validateDateTime("last_used_after", lastUsedAfter);
       }
 
-      if (tokenId != null) {
+      if (tokenId !== undefined) {
         validateItems("token_id", tokenId, { max: 50 });
       }
 
@@ -129,19 +127,19 @@ export function orgsListPatGrantRequests(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOrganizationProgrammaticAccessGrantRequest);
               }),
               "OrganizationProgrammaticAccessGrantRequest",
             ) as OrganizationProgrammaticAccessGrantRequest[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -174,11 +172,11 @@ export function orgsReviewPatGrantRequestsInBulk(
 ): SdkPromise<{ [key: string]: unknown }> {
   return sdkPromise(
     async () => {
-      if (patRequestIds != null) {
+      if (patRequestIds !== undefined) {
         validateItems("pat_request_ids", patRequestIds, { min: 1, max: 100 });
       }
 
-      if (reason != null) {
+      if (reason !== undefined && reason !== null) {
         validateLength("reason", reason, { max: 1024 });
       }
 
@@ -203,7 +201,7 @@ export function orgsReviewPatGrantRequestsInBulk(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -234,7 +232,7 @@ export function orgsReviewPatGrantRequest(
 ): SdkPromise<void> {
   return sdkPromise(
     async () => {
-      if (reason != null) {
+      if (reason !== undefined && reason !== null) {
         validateLength("reason", reason, { max: 1024 });
       }
 
@@ -279,12 +277,10 @@ export interface OrgsListPatGrantRequestRepositoriesParams {
  *   fine-grained personal access token.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function orgsListPatGrantRequestRepositories(
   config: ClientConfig,
@@ -297,7 +293,7 @@ export function orgsListPatGrantRequestRepositories(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/personal-access-token-requests/${encodePathSegment(patRequestId, "pat_request_id")}/repositories`,
         operationId: "orgsListPatGrantRequestRepositories",
-        errors: { "403": "BasicError", "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -306,19 +302,19 @@ export function orgsListPatGrantRequestRepositories(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMinimalRepository);
               }),
               "MinimalRepository",
             ) as MinimalRepository[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

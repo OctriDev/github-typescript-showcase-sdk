@@ -9,13 +9,7 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-/**
- * Typed representation of the `WebhookMergeGroupChecksRequested` API schema.
- */
 export interface WebhookMergeGroupChecksRequested {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "checks_requested" | (string & {});
   /**
    * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured

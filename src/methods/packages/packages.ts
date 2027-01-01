@@ -45,17 +45,13 @@ export interface PackagesListPackagesForOrganizationParams {
  *   permissions. For other ecosystems `internal` is synonymous with `private`. For
  *   the list of GitHub Packages registries that support granular permissions, see
  *   "[About permissions for GitHub
- *   Packages](https://docs.github.com/packages/learn-github-packages/about-permiss
- *   ions-for-github-packages#granular-permissions-for-userorganization-scoped-pack
- *   ages)."
+ *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function packagesListPackagesForOrganization(
   config: ClientConfig,
@@ -68,7 +64,7 @@ export function packagesListPackagesForOrganization(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/packages`,
         operationId: "packagesListPackagesForOrganization",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -79,19 +75,19 @@ export function packagesListPackagesForOrganization(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPackage);
               }),
               "Package",
             ) as Package[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -132,13 +128,13 @@ export function packagesGetPackageForOrganization(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkPackage), "Package") as Package,
+          response,
+          () => fromWire(checkResponse(response.data, checkPackage), "Package") as Package,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -184,7 +180,7 @@ export function packagesDeletePackageForOrg(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/packages/${encodePathSegment(packageType, "package_type")}/${encodePathSegment(packageName, "package_name")}`,
         operationId: "packagesDeletePackageForOrg",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -218,17 +214,13 @@ export interface PackagesListPackagesForAuthenticatedUserParams {
  *   permissions. For other ecosystems `internal` is synonymous with `private`. For
  *   the list of GitHub Packages registries that support granular permissions, see
  *   "[About permissions for GitHub
- *   Packages](https://docs.github.com/packages/learn-github-packages/about-permiss
- *   ions-for-github-packages#granular-permissions-for-userorganization-scoped-pack
- *   ages)."
+ *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function packagesListPackagesForAuthenticatedUser(
   config: ClientConfig,
@@ -251,19 +243,19 @@ export function packagesListPackagesForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPackage);
               }),
               "Package",
             ) as Package[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -302,13 +294,13 @@ export function packagesGetPackageForAuthenticatedUser(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkPackage), "Package") as Package,
+          response,
+          () => fromWire(checkResponse(response.data, checkPackage), "Package") as Package,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -347,7 +339,7 @@ export function packagesDeletePackageForAuthenticatedUser(
         method: "DELETE",
         path: `/user/packages/${encodePathSegment(packageType, "package_type")}/${encodePathSegment(packageName, "package_name")}`,
         operationId: "packagesDeletePackageForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -385,17 +377,13 @@ export interface PackagesListPackagesForUserParams {
  *   permissions. For other ecosystems `internal` is synonymous with `private`. For
  *   the list of GitHub Packages registries that support granular permissions, see
  *   "[About permissions for GitHub
- *   Packages](https://docs.github.com/packages/learn-github-packages/about-permiss
- *   ions-for-github-packages#granular-permissions-for-userorganization-scoped-pack
- *   ages)."
+ *   Packages](https://docs.github.com/packages/learn-github-packages/about-permissions-for-github-packages#granular-permissions-for-userorganization-scoped-packages)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function packagesListPackagesForUser(
   config: ClientConfig,
@@ -408,7 +396,7 @@ export function packagesListPackagesForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/packages`,
         operationId: "packagesListPackagesForUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -419,19 +407,19 @@ export function packagesListPackagesForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPackage);
               }),
               "Package",
             ) as Package[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -472,13 +460,13 @@ export function packagesGetPackageForUser(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkPackage), "Package") as Package,
+          response,
+          () => fromWire(checkResponse(response.data, checkPackage), "Package") as Package,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -523,7 +511,7 @@ export function packagesDeletePackageForUser(
         method: "DELETE",
         path: `/users/${encodePathSegment(username, "username")}/packages/${encodePathSegment(packageType, "package_type")}/${encodePathSegment(packageName, "package_name")}`,
         operationId: "packagesDeletePackageForUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

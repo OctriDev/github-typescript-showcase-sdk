@@ -36,8 +36,6 @@ export interface Environment {
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDExOkVudmlyb25tZW50NTY3ODA0Mjg="
    */
   nodeId: string;
@@ -48,14 +46,10 @@ export interface Environment {
    */
   name: string;
   /**
-   * Required `string` value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/github/hello-world/environments/staging"
    */
   url: string;
   /**
-   * Required `string` value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/github/hello-world/deployments/activity_log?environments_filter=staging"
    */
   htmlUrl: string;
@@ -100,20 +94,14 @@ export const checkEnvironment: ResponseCheck = (value, path) => {
 export type EnvironmentProtectionRulesItem =
   | {
       /**
-       * Required `integer` value serialized in the `id` wire field.
-       *
        * @example 3515
        */
       id: number;
       /**
-       * Required `string` value serialized in the `node_id` wire field.
-       *
        * @example "MDQ6R2F0ZTM1MTU="
        */
       nodeId: string;
       /**
-       * Required `string` value serialized in the `type` wire field.
-       *
        * @example "wait_timer"
        */
       type: string;
@@ -127,14 +115,10 @@ export type EnvironmentProtectionRulesItem =
     }
   | {
       /**
-       * Required `integer` value serialized in the `id` wire field.
-       *
        * @example 3755
        */
       id: number;
       /**
-       * Required `string` value serialized in the `node_id` wire field.
-       *
        * @example "MDQ6R2F0ZTM3NTU="
        */
       nodeId: string;
@@ -143,8 +127,6 @@ export type EnvironmentProtectionRulesItem =
        */
       preventSelfReview?: boolean;
       /**
-       * Required `string` value serialized in the `type` wire field.
-       *
        * @example "required_reviewers"
        */
       type: string;
@@ -160,9 +142,6 @@ export type EnvironmentProtectionRulesItem =
          * @example "User"
          */
         type?: DeploymentReviewerType;
-        /**
-         * Optional API value serialized in the `reviewer` wire field.
-         */
         reviewer?: SimpleUser | Team;
         [key: string]: any;
       }[];
@@ -170,20 +149,14 @@ export type EnvironmentProtectionRulesItem =
     }
   | {
       /**
-       * Required `integer` value serialized in the `id` wire field.
-       *
        * @example 3515
        */
       id: number;
       /**
-       * Required `string` value serialized in the `node_id` wire field.
-       *
        * @example "MDQ6R2F0ZTM1MTU="
        */
       nodeId: string;
       /**
-       * Required `string` value serialized in the `type` wire field.
-       *
        * @example "branch_policy"
        */
       type: string;

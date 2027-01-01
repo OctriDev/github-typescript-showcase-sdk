@@ -17,20 +17,14 @@ import type {
 } from "./webhooks-code-scanning";
 
 /**
- * Typed representation of the `WebhookCodeScanningAlertReopenedByUser` API schema.
+ * code_scanning_alert reopened_by_user event
  */
 export interface WebhookCodeScanningAlertReopenedByUser {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "reopened_by_user" | (string & {});
   /**
    * The code scanning alert involved in the event.
    */
   alert: {
-    /**
-     * Optional array value serialized in the `assignees` wire field.
-     */
     assignees?: SimpleUser[];
     /**
      * The time that the alert was created in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ.`
@@ -40,9 +34,6 @@ export interface WebhookCodeScanningAlertReopenedByUser {
      * The time that the alert was dismissed in ISO 8601 format: `YYYY-MM-DDTHH:MM:SSZ`.
      */
     dismissedAt: unknown | null;
-    /**
-     * Required API value serialized in the `dismissed_by` wire field.
-     */
     dismissedBy: unknown | null;
     /**
      * The dismissal comment associated with the dismissal of the alert.
@@ -61,7 +52,7 @@ export interface WebhookCodeScanningAlertReopenedByUser {
      */
     htmlUrl: string;
     /**
-     * Optional object value serialized in the `most_recent_instance` wire field.
+     * Alert Instance
      */
     mostRecentInstance?: {
       /**
@@ -72,52 +63,22 @@ export interface WebhookCodeScanningAlertReopenedByUser {
        * Identifies the configuration under which the analysis was executed.
        */
       category?: string;
-      /**
-       * Optional array value serialized in the `classifications` wire field.
-       */
       classifications?: string[];
-      /**
-       * Optional `string` value serialized in the `commit_sha` wire field.
-       */
       commitSha?: string;
       /**
        * Identifies the variable values associated with the environment in which the analysis that
        * generated this alert instance was performed, such as the language that was analyzed.
        */
       environment: string;
-      /**
-       * Optional object value serialized in the `location` wire field.
-       */
       location?: {
-        /**
-         * Optional `integer` value serialized in the `end_column` wire field.
-         */
         endColumn?: number;
-        /**
-         * Optional `integer` value serialized in the `end_line` wire field.
-         */
         endLine?: number;
-        /**
-         * Optional `string` value serialized in the `path` wire field.
-         */
         path?: string;
-        /**
-         * Optional `integer` value serialized in the `start_column` wire field.
-         */
         startColumn?: number;
-        /**
-         * Optional `integer` value serialized in the `start_line` wire field.
-         */
         startLine?: number;
         [key: string]: any;
       };
-      /**
-       * Optional object value serialized in the `message` wire field.
-       */
       message?: {
-        /**
-         * Optional `string` value serialized in the `text` wire field.
-         */
         text?: string;
         [key: string]: any;
       };
@@ -135,9 +96,6 @@ export interface WebhookCodeScanningAlertReopenedByUser {
      * The code scanning alert number.
      */
     number: number;
-    /**
-     * Required object value serialized in the `rule` wire field.
-     */
     rule: {
       /**
        * A short description of the rule used to detect the alert.
@@ -157,9 +115,6 @@ export interface WebhookCodeScanningAlertReopenedByUser {
      * State of a code scanning alert. Events for alerts found outside the default branch will return a `null` value until they are dismissed or fixed.
      */
     state: "open" | "fixed" | (string & {}) | null;
-    /**
-     * Required object value serialized in the `tool` wire field.
-     */
     tool: {
       /**
        * The name of the tool used to generate the code scanning analysis alert.
@@ -171,9 +126,6 @@ export interface WebhookCodeScanningAlertReopenedByUser {
       version: string | null;
       [key: string]: any;
     };
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string;
     [key: string]: any;
   };

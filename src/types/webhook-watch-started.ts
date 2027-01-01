@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookWatchStarted` API schema.
+ * watch started event
  */
 export interface WebhookWatchStarted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "started" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

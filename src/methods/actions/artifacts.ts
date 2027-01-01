@@ -34,12 +34,10 @@ export interface ActionsListArtifactsForRepoParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param name - The name field of an artifact. When specified, only artifacts
  *   with this name will be returned.
  */
@@ -71,12 +69,12 @@ export function actionsListArtifactsForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "artifacts"]);
               checkItems(value, path, "artifacts", checkArtifact);
             }),
@@ -122,13 +120,13 @@ export function actionsGetArtifact(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkArtifact), "Artifact") as Artifact,
+          response,
+          () => fromWire(checkResponse(response.data, checkArtifact), "Artifact") as Artifact,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -207,11 +205,11 @@ export function actionsDownloadArtifact(
           `/actions/artifacts/${encodePathSegment(artifactId, "artifact_id")}` +
           `/${encodePathSegment(archiveFormat, "archive_format")}`,
         operationId: "actionsDownloadArtifact",
-        errors: { "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "auto",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

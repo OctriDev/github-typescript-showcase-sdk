@@ -48,10 +48,10 @@ export function reposMergeUpstream(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(_resp.data, "MergedUpstream") as MergedUpstream),
-        _resp.data,
+        sdkDecode(response, () => fromWire(response.data, "MergedUpstream") as MergedUpstream),
+        response.data,
       ),
   );
 }

@@ -49,12 +49,10 @@ export interface ActionsListSelfHostedRunnersForOrgParams {
  * @param name - The name of a self-hosted runner.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListSelfHostedRunnersForOrg(
   config: ClientConfig,
@@ -84,12 +82,12 @@ export function actionsListSelfHostedRunnersForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "runners"]);
               checkItems(value, path, "runners", checkRunner);
             }),
@@ -172,12 +170,12 @@ export function actionsGetRunnerVersionDeprecationForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["runner_version"]);
             }),
             "actionsGetRunnerVersionDeprecationForOrg response",
@@ -233,19 +231,19 @@ export function actionsListRunnerApplicationsForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRunnerApplication);
               }),
               "RunnerApplication",
             ) as RunnerApplication[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -308,17 +306,17 @@ export function actionsGenerateRunnerJitconfigForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerJitconfig),
+              checkResponse(response.data, checkActionsRunnerJitconfig),
               "ActionsRunnerJitconfig",
             ) as ActionsRunnerJitconfig,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -353,17 +351,17 @@ export function actionsCreateRegistrationTokenForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAuthenticationToken),
+              checkResponse(response.data, checkAuthenticationToken),
               "AuthenticationToken",
             ) as AuthenticationToken,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -399,17 +397,17 @@ export function actionsCreateRemoveTokenForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkAuthenticationToken),
+              checkResponse(response.data, checkAuthenticationToken),
               "AuthenticationToken",
             ) as AuthenticationToken,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -443,13 +441,13 @@ export function actionsGetSelfHostedRunnerForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkRunner), "Runner") as Runner,
+          response,
+          () => fromWire(checkResponse(response.data, checkRunner), "Runner") as Runner,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -483,7 +481,7 @@ export function actionsDeleteSelfHostedRunnerFromOrg(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/runners/${encodePathSegment(runnerId, "runner_id")}`,
         operationId: "actionsDeleteSelfHostedRunnerFromOrg",
-        errors: { "422": "ValidationErrorSimple" },
+        errors: "ValidationErrorSimple",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -519,22 +517,22 @@ export function actionsListLabelsForSelfHostedRunnerForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/runners/${encodePathSegment(runnerId, "runner_id")}/labels`,
         operationId: "actionsListLabelsForSelfHostedRunnerForOrg",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabels),
+              checkResponse(response.data, checkActionsRunnerLabels),
               "ActionsRunnerLabels",
             ) as ActionsRunnerLabels,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -582,17 +580,17 @@ export function actionsAddCustomLabelsToSelfHostedRunnerForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabels),
+              checkResponse(response.data, checkActionsRunnerLabels),
               "ActionsRunnerLabels",
             ) as ActionsRunnerLabels,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -642,17 +640,17 @@ export function actionsSetCustomLabelsForSelfHostedRunnerForOrg(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabels),
+              checkResponse(response.data, checkActionsRunnerLabels),
               "ActionsRunnerLabels",
             ) as ActionsRunnerLabels,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -685,22 +683,22 @@ export function actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/runners/${encodePathSegment(runnerId, "runner_id")}/labels`,
         operationId: "actionsRemoveAllCustomLabelsFromSelfHostedRunnerForOrg",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabelsReadonly),
+              checkResponse(response.data, checkActionsRunnerLabelsReadonly),
               "ActionsRunnerLabelsReadonly",
             ) as ActionsRunnerLabelsReadonly,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -743,17 +741,17 @@ export function actionsRemoveCustomLabelFromSelfHostedRunnerForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsRunnerLabels),
+              checkResponse(response.data, checkActionsRunnerLabels),
               "ActionsRunnerLabels",
             ) as ActionsRunnerLabels,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -778,12 +776,10 @@ export interface ActionsListSelfHostedRunnersForRepoParams {
  * @param name - The name of a self-hosted runner.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListSelfHostedRunnersForRepo(
   config: ClientConfig,
@@ -813,12 +809,12 @@ export function actionsListSelfHostedRunnersForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "runners"]);
               checkItems(value, path, "runners", checkRunner);
             }),

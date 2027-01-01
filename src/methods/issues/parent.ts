@@ -55,15 +55,18 @@ export function issuesGetParent(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/issues/${encodePathSegment(issueNumber, "issue_number")}/parent`,
         operationId: "issuesGetParent",
-        errors: { "301": "BasicError", "404": "BasicError", "410": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkIssue), "Issue") as Issue),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkIssue), "Issue") as Issue,
+        ),
+        response.data,
       ),
   );
 }

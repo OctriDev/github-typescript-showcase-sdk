@@ -56,12 +56,10 @@ export interface ReposListBranchesParams {
  *   are returned. Omitting this parameter returns all branches.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposListBranches(
   config: ClientConfig,
@@ -74,7 +72,7 @@ export function reposListBranches(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches`,
         operationId: "reposListBranches",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -84,19 +82,19 @@ export function reposListBranches(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkShortBranch);
               }),
               "ShortBranch",
             ) as ShortBranch[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -131,22 +129,22 @@ export function reposGetBranch(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}`,
         operationId: "reposGetBranch",
-        errors: { "301": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBranchWithProtection),
+              checkResponse(response.data, checkBranchWithProtection),
               "BranchWithProtection",
             ) as BranchWithProtection,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -185,22 +183,22 @@ export function reposGetBranchProtection(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection`,
         operationId: "reposGetBranchProtection",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBranchProtection),
+              checkResponse(response.data, checkBranchProtection),
               "BranchProtection",
             ) as BranchProtection,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -356,20 +354,20 @@ export interface ReposUpdateBranchProtectionParams {
  *   history. Your repository must allow squash merging or rebase merging before
  *   you can enable a linear commit history. Default: `false`. For more
  *   information, see "[Requiring a linear commit
- *   history](https://docs.github.com/github/administering-a-repository/requiring-a
- *   -linear-commit-history)" in the GitHub Help documentation.
+ *   history](https://docs.github.com/github/administering-a-repository/requiring-a-linear-commit-history)"
+ *   in the GitHub Help documentation.
  * @param allowForcePushes - Permits force pushes to the protected branch by
  *   anyone with write access to the repository. Set to `true` to allow force
  *   pushes. Set to `false` or `null` to block force pushes. Default: `false`. For
  *   more information, see "[Enabling force pushes to a protected
- *   branch](https://docs.github.com/github/administering-a-repository/enabling-for
- *   ce-pushes-to-a-protected-branch)" in the GitHub Help documentation."
+ *   branch](https://docs.github.com/github/administering-a-repository/enabling-force-pushes-to-a-protected-branch)"
+ *   in the GitHub Help documentation."
  * @param allowDeletions - Allows deletion of the protected branch by anyone with
  *   write access to the repository. Set to `false` to prevent deletion of the
  *   protected branch. Default: `false`. For more information, see "[Enabling force
  *   pushes to a protected
- *   branch](https://docs.github.com/github/administering-a-repository/enabling-for
- *   ce-pushes-to-a-protected-branch)" in the GitHub Help documentation.
+ *   branch](https://docs.github.com/github/administering-a-repository/enabling-force-pushes-to-a-protected-branch)"
+ *   in the GitHub Help documentation.
  * @param blockCreations - If set to `true`, the `restrictions` branch protection
  *   settings which limits who can push will also block pushes which create new
  *   branches, unless the push is initiated by a user, team, or app which has the
@@ -436,17 +434,17 @@ export function reposUpdateBranchProtection(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProtectedBranch),
+              checkResponse(response.data, checkProtectedBranch),
               "ProtectedBranch",
             ) as ProtectedBranch,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -485,7 +483,7 @@ export function reposDeleteBranchProtection(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection`,
         operationId: "reposDeleteBranchProtection",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -530,10 +528,10 @@ export function reposGetAdminBranchProtection(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkProtectedBranchAdminEnforced)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkProtectedBranchAdminEnforced)),
+        response.data,
       ),
   );
 }
@@ -575,10 +573,10 @@ export function reposSetAdminBranchProtection(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkProtectedBranchAdminEnforced)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkProtectedBranchAdminEnforced)),
+        response.data,
       ),
   );
 }
@@ -618,7 +616,7 @@ export function reposDeleteAdminBranchProtection(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/enforce_admins`,
         operationId: "reposDeleteAdminBranchProtection",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -666,17 +664,17 @@ export function reposGetPullRequestReviewProtection(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProtectedBranchPullRequestReview),
+              checkResponse(response.data, checkProtectedBranchPullRequestReview),
               "ProtectedBranchPullRequestReview",
             ) as ProtectedBranchPullRequestReview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -782,7 +780,7 @@ export function reposUpdatePullRequestReviewProtection(
           `/branches/${encodePathSegment(branch, "branch")}` +
           `/protection/required_pull_request_reviews`,
         operationId: "reposUpdatePullRequestReviewProtection",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -796,17 +794,17 @@ export function reposUpdatePullRequestReviewProtection(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkProtectedBranchPullRequestReview),
+              checkResponse(response.data, checkProtectedBranchPullRequestReview),
               "ProtectedBranchPullRequestReview",
             ) as ProtectedBranchPullRequestReview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

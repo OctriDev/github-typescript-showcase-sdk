@@ -20,26 +20,18 @@ export interface ActionsPublicKey {
    */
   key: string;
   /**
-   * Optional `integer` value serialized in the `id` wire field.
-   *
    * @example 2
    */
   id?: number;
   /**
-   * Optional `string` value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/user/keys/2"
    */
   url?: string;
   /**
-   * Optional `string` value serialized in the `title` wire field.
-   *
    * @example "ssh-rsa AAAAB3NzaC1yc2EAAA"
    */
   title?: string;
   /**
-   * Optional `string` value serialized in the `created_at` wire field.
-   *
    * @example "2011-01-26T19:01:12Z"
    */
   createdAt?: string;
@@ -61,13 +53,7 @@ export interface ActionsSecret {
    * @example "SECRET_TOKEN"
    */
   name: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   [key: string]: any;
 }
@@ -78,7 +64,7 @@ export const checkActionsSecret: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ActionsVariable` API schema.
+ * Actions Variable
  */
 export interface ActionsVariable {
   /**

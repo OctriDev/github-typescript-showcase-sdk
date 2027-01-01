@@ -10,7 +10,7 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookWorkflowDispatch` API schema.
+ * workflow_dispatch event
  */
 export interface WebhookWorkflowDispatch {
   /**
@@ -19,9 +19,6 @@ export interface WebhookWorkflowDispatch {
    * see "[About enterprise accounts](https://docs.github.com/admin/overview/about-enterprise-accounts)."
    */
   enterprise?: EnterpriseWebhooks;
-  /**
-   * Required object value serialized in the `inputs` wire field.
-   */
   inputs: { [key: string]: unknown } | null;
   /**
    * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured
@@ -34,9 +31,6 @@ export interface WebhookWorkflowDispatch {
    * organization, or when the event occurs from activity in a repository owned by an organization.
    */
   organization?: OrganizationSimpleWebhooks;
-  /**
-   * Required `string` value serialized in the `ref` wire field.
-   */
   ref: string;
   /**
    * The repository on GitHub where the event occurred. Webhook payloads contain the `repository` property
@@ -47,9 +41,6 @@ export interface WebhookWorkflowDispatch {
    * A GitHub user.
    */
   sender: SimpleUser;
-  /**
-   * Required `string` value serialized in the `workflow` wire field.
-   */
   workflow: string;
   [key: string]: any;
 }

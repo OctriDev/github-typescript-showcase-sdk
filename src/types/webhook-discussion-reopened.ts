@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDiscussionReopened` API schema.
+ * discussion reopened event
  */
 export interface WebhookDiscussionReopened {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "reopened" | (string & {});
   /**
    * A Discussion in a repository.

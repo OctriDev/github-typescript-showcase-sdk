@@ -59,7 +59,7 @@ export function reposDeletePullRequestReviewProtection(
           `/branches/${encodePathSegment(branch, "branch")}` +
           `/protection/required_pull_request_reviews`,
         operationId: "reposDeletePullRequestReviewProtection",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -106,15 +106,15 @@ export function reposGetCommitSignatureProtection(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/required_signatures`,
         operationId: "reposGetCommitSignatureProtection",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkProtectedBranchAdminEnforced)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkProtectedBranchAdminEnforced)),
+        response.data,
       ),
   );
 }
@@ -155,15 +155,15 @@ export function reposCreateCommitSignatureProtection(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/required_signatures`,
         operationId: "reposCreateCommitSignatureProtection",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkProtectedBranchAdminEnforced)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkProtectedBranchAdminEnforced)),
+        response.data,
       ),
   );
 }
@@ -204,7 +204,7 @@ export function reposDeleteCommitSignatureProtection(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/required_signatures`,
         operationId: "reposDeleteCommitSignatureProtection",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -247,22 +247,22 @@ export function reposGetStatusChecksProtection(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/required_status_checks`,
         operationId: "reposGetStatusChecksProtection",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkStatusCheckPolicy),
+              checkResponse(response.data, checkStatusCheckPolicy),
               "StatusCheckPolicy",
             ) as StatusCheckPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -345,17 +345,17 @@ export function reposUpdateStatusCheckProtection(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkStatusCheckPolicy),
+              checkResponse(response.data, checkStatusCheckPolicy),
               "StatusCheckPolicy",
             ) as StatusCheckPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -437,12 +437,12 @@ export function reposGetAllStatusCheckContexts(
           `/branches/${encodePathSegment(branch, "branch")}` +
           `/protection/required_status_checks/contexts`,
         operationId: "reposGetAllStatusCheckContexts",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -502,7 +502,7 @@ export function reposAddStatusCheckContexts(
         body,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -562,7 +562,7 @@ export function reposSetStatusCheckContexts(
         body,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -622,7 +622,7 @@ export function reposRemoveStatusCheckContexts(
         body,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -661,22 +661,22 @@ export function reposGetAccessRestrictions(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions`,
         operationId: "reposGetAccessRestrictions",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBranchRestrictionPolicy),
+              checkResponse(response.data, checkBranchRestrictionPolicy),
               "BranchRestrictionPolicy",
             ) as BranchRestrictionPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -757,17 +757,17 @@ export function reposGetAppsWithAccessToProtectedBranch(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/apps`,
         operationId: "reposGetAppsWithAccessToProtectedBranch",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, checkIntegration);
             }),
             "Integration",

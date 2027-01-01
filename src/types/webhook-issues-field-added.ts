@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksIssue } from "./webhooks-issue-shared";
+import type { WebhooksIssue } from "./webhooks-issue";
 
 /**
- * Typed representation of the `WebhookIssuesFieldAdded` API schema.
+ * issues field_added event
  */
 export interface WebhookIssuesFieldAdded {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "field_added" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -73,21 +70,9 @@ export interface WebhookIssuesFieldAdded {
      * The selected option details. Present for single_select field types.
      */
     option?: {
-      /**
-       * Optional `integer` value serialized in the `id` wire field.
-       */
       id?: number;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `color` wire field.
-       */
       color?: string;
-      /**
-       * Optional `string` value serialized in the `description` wire field.
-       */
       description?: string | null;
       [key: string]: any;
     };
@@ -99,21 +84,9 @@ export interface WebhookIssuesFieldAdded {
      * The selected option details. Present for multi_select field types.
      */
     options?: {
-      /**
-       * Optional `integer` value serialized in the `id` wire field.
-       */
       id?: number;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `color` wire field.
-       */
       color?: string;
-      /**
-       * Optional `string` value serialized in the `description` wire field.
-       */
       description?: string | null;
       [key: string]: any;
     }[];
@@ -147,21 +120,9 @@ export interface WebhookIssuesFieldAdded {
          * The previously selected option details. Present for single_select field types.
          */
         option?: {
-          /**
-           * Optional `integer` value serialized in the `id` wire field.
-           */
           id?: number;
-          /**
-           * Optional `string` value serialized in the `name` wire field.
-           */
           name?: string;
-          /**
-           * Optional `string` value serialized in the `color` wire field.
-           */
           color?: string;
-          /**
-           * Optional `string` value serialized in the `description` wire field.
-           */
           description?: string | null;
           [key: string]: any;
         };
@@ -173,21 +134,9 @@ export interface WebhookIssuesFieldAdded {
          * The previously selected option details. Present for multi_select field types.
          */
         options?: {
-          /**
-           * Optional `integer` value serialized in the `id` wire field.
-           */
           id?: number;
-          /**
-           * Optional `string` value serialized in the `name` wire field.
-           */
           name?: string;
-          /**
-           * Optional `string` value serialized in the `color` wire field.
-           */
           color?: string;
-          /**
-           * Optional `string` value serialized in the `description` wire field.
-           */
           description?: string | null;
           [key: string]: any;
         }[];

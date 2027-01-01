@@ -37,12 +37,10 @@ export interface IssuesListAssigneesParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListAssignees(
   config: ClientConfig,
@@ -55,7 +53,7 @@ export function issuesListAssignees(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/assignees`,
         operationId: "issuesListAssignees",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -64,19 +62,19 @@ export function issuesListAssignees(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -114,7 +112,7 @@ export function issuesCheckUserCanBeAssigned(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/assignees/${encodePathSegment(assignee, "assignee")}`,
         operationId: "issuesCheckUserCanBeAssigned",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -143,12 +141,10 @@ export interface IssuesListLabelsForRepoParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListLabelsForRepo(
   config: ClientConfig,
@@ -161,7 +157,7 @@ export function issuesListLabelsForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/labels`,
         operationId: "issuesListLabelsForRepo",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -170,19 +166,19 @@ export function issuesListLabelsForRepo(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkLabel);
               }),
               "Label",
             ) as Label[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -210,9 +206,9 @@ export interface IssuesCreateLabelParams {
  * @param name - The name of the label. Emoji can be added to label names, using
  *   either native emoji or colon-style markup. For example, typing `:strawberry:`
  *   will render the emoji
- *   ![:strawberry:](https://github.githubassets.com/images/icons/emoji/unicode/1f3
- *   53.png ":strawberry:"). For a full list of available emoji and codes, see
- *   "[Emoji cheat sheet](https://github.com/ikatyang/emoji-cheat-sheet)."
+ *   ![:strawberry:](https://github.githubassets.com/images/icons/emoji/unicode/1f353.png
+ *   ":strawberry:"). For a full list of available emoji and codes, see "[Emoji
+ *   cheat sheet](https://github.com/ikatyang/emoji-cheat-sheet)."
  * @param color - The [hexadecimal color code](http://www.color-hex.com/) for the
  *   label, without the leading `#`.
  * @param description - A short description of the label. Must be 100 characters
@@ -240,10 +236,13 @@ export function issuesCreateLabel(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkLabel), "Label") as Label),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkLabel), "Label") as Label,
+        ),
+        response.data,
       ),
   );
 }
@@ -277,15 +276,18 @@ export function issuesGetLabel(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/labels/${encodePathSegment(name, "name")}`,
         operationId: "issuesGetLabel",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkLabel), "Label") as Label),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkLabel), "Label") as Label,
+        ),
+        response.data,
       ),
   );
 }
@@ -315,9 +317,9 @@ export interface IssuesUpdateLabelParams {
  * @param newName - The new name of the label. Emoji can be added to label names,
  *   using either native emoji or colon-style markup. For example, typing
  *   `:strawberry:` will render the emoji
- *   ![:strawberry:](https://github.githubassets.com/images/icons/emoji/unicode/1f3
- *   53.png ":strawberry:"). For a full list of available emoji and codes, see
- *   "[Emoji cheat sheet](https://github.com/ikatyang/emoji-cheat-sheet)."
+ *   ![:strawberry:](https://github.githubassets.com/images/icons/emoji/unicode/1f353.png
+ *   ":strawberry:"). For a full list of available emoji and codes, see "[Emoji
+ *   cheat sheet](https://github.com/ikatyang/emoji-cheat-sheet)."
  * @param color - The [hexadecimal color code](http://www.color-hex.com/) for the
  *   label, without the leading `#`.
  * @param description - A short description of the label. Must be 100 characters
@@ -325,8 +327,7 @@ export interface IssuesUpdateLabelParams {
  * @param archived - Whether to archive or unarchive the label. Archived labels
  *   cannot be added to issues or pull requests. For more information, see
  *   "[Archiving
- *   labels](https://docs.github.com/issues/organizing-your-work-with-labels/managi
- *   ng-labels)."
+ *   labels](https://docs.github.com/issues/organizing-your-work-with-labels/managing-labels)."
  */
 export function issuesUpdateLabel(
   config: ClientConfig,
@@ -359,10 +360,13 @@ export function issuesUpdateLabel(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkLabel), "Label") as Label),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkLabel), "Label") as Label,
+        ),
+        response.data,
       ),
   );
 }
@@ -428,12 +432,10 @@ export interface IssuesListMilestonesParams {
  * @param direction - The direction of the sort. Either `asc` or `desc`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListMilestones(
   config: ClientConfig,
@@ -446,7 +448,7 @@ export function issuesListMilestones(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/milestones`,
         operationId: "issuesListMilestones",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -458,19 +460,19 @@ export function issuesListMilestones(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMilestone);
               }),
               "Milestone",
             ) as Milestone[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -511,7 +513,7 @@ export function issuesCreateMilestone(
 ): SdkPromise<SdkResource<Milestone>> {
   return sdkPromise(
     async () => {
-      if (dueOn != null) {
+      if (dueOn !== undefined) {
         validateDateTime("due_on", dueOn);
       }
 
@@ -532,13 +534,13 @@ export function issuesCreateMilestone(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkMilestone), "Milestone") as Milestone,
+          response,
+          () => fromWire(checkResponse(response.data, checkMilestone), "Milestone") as Milestone,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -571,18 +573,18 @@ export function issuesGetMilestone(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/milestones/${encodePathSegment(milestoneNumber, "milestone_number")}`,
         operationId: "issuesGetMilestone",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkMilestone), "Milestone") as Milestone,
+          response,
+          () => fromWire(checkResponse(response.data, checkMilestone), "Milestone") as Milestone,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -629,7 +631,7 @@ export function issuesUpdateMilestone(
 ): SdkPromise<SdkResource<Milestone>> {
   return sdkPromise(
     async () => {
-      if (dueOn != null) {
+      if (dueOn !== undefined) {
         validateDateTime("due_on", dueOn);
       }
 
@@ -649,13 +651,13 @@ export function issuesUpdateMilestone(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkMilestone), "Milestone") as Milestone,
+          response,
+          () => fromWire(checkResponse(response.data, checkMilestone), "Milestone") as Milestone,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -688,7 +690,7 @@ export function issuesDeleteMilestone(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/milestones/${encodePathSegment(milestoneNumber, "milestone_number")}`,
         operationId: "issuesDeleteMilestone",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -715,12 +717,10 @@ export interface IssuesListLabelsForMilestoneParams {
  * @param milestoneNumber - The number that identifies the milestone.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListLabelsForMilestone(
   config: ClientConfig,
@@ -741,19 +741,19 @@ export function issuesListLabelsForMilestone(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkLabel);
               }),
               "Label",
             ) as Label[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

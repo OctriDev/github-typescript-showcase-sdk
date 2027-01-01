@@ -5,9 +5,9 @@ import type { NullableIssueEventIntent } from "./issues-nullable";
 
 import type { Integration } from "./shared-integration";
 
-import type { NullableIntegration } from "./shared-nullable-shared";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableIntegration } from "./shared-nullable-shared";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -17,7 +17,7 @@ import { checkIntegration } from "./shared-integration";
 
 import { checkNullableIntegration } from "./shared-nullable-shared";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 import { checkSimpleUser } from "./shared-simple";
 
@@ -25,37 +25,16 @@ import { checkSimpleUser } from "./shared-simple";
  * Added to Project Issue Event
  */
 export interface AddedToProjectIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -63,33 +42,12 @@ export interface AddedToProjectIssueEvent {
    * and built-in webhooks. GitHub apps are first class actors within GitHub.
    */
   performedViaGithubApp: NullableIntegration | null;
-  /**
-   * Optional object value serialized in the `project_card` wire field.
-   */
   projectCard?: {
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string;
-    /**
-     * Required `integer` value serialized in the `project_id` wire field.
-     */
     projectId: number;
-    /**
-     * Required `uri`-formatted value serialized in the `project_url` wire field.
-     */
     projectUrl: string;
-    /**
-     * Required `string` value serialized in the `column_name` wire field.
-     */
     columnName: string;
-    /**
-     * Optional `string` value serialized in the `previous_column_name` wire field.
-     */
     previousColumnName?: string;
     [key: string]: any;
   };
@@ -111,37 +69,16 @@ export const checkAddedToProjectIssueEvent: ResponseCheck = (value, path) => {
  * Converted Note to Issue Issue Event
  */
 export interface ConvertedNoteToIssueIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -149,33 +86,12 @@ export interface ConvertedNoteToIssueIssueEvent {
    * and built-in webhooks. GitHub apps are first class actors within GitHub.
    */
   performedViaGithubApp: Integration | null;
-  /**
-   * Optional object value serialized in the `project_card` wire field.
-   */
   projectCard?: {
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `uri`-formatted value serialized in the `url` wire field.
-     */
     url: string;
-    /**
-     * Required `integer` value serialized in the `project_id` wire field.
-     */
     projectId: number;
-    /**
-     * Required `uri`-formatted value serialized in the `project_url` wire field.
-     */
     projectUrl: string;
-    /**
-     * Required `string` value serialized in the `column_name` wire field.
-     */
     columnName: string;
-    /**
-     * Optional `string` value serialized in the `previous_column_name` wire field.
-     */
     previousColumnName?: string;
     [key: string]: any;
   };
@@ -197,37 +113,16 @@ export const checkConvertedNoteToIssueIssueEvent: ResponseCheck = (value, path) 
  * Demilestoned Issue Event
  */
 export interface DemilestonedIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -235,13 +130,7 @@ export interface DemilestonedIssueEvent {
    * and built-in webhooks. GitHub apps are first class actors within GitHub.
    */
   performedViaGithubApp: NullableIntegration | null;
-  /**
-   * Required object value serialized in the `milestone` wire field.
-   */
   milestone: {
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
     title: string;
     [key: string]: any;
   };
@@ -263,37 +152,16 @@ export const checkDemilestonedIssueEvent: ResponseCheck = (value, path) => {
  * Labeled Issue Event
  */
 export interface LabeledIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -301,17 +169,8 @@ export interface LabeledIssueEvent {
    * and built-in webhooks. GitHub apps are first class actors within GitHub.
    */
   performedViaGithubApp: NullableIntegration | null;
-  /**
-   * Required object value serialized in the `label` wire field.
-   */
   label: {
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `color` wire field.
-     */
     color: string;
     [key: string]: any;
   };
@@ -340,37 +199,16 @@ export const checkLabeledIssueEvent: ResponseCheck = (value, path) => {
  * Locked Issue Event
  */
 export interface LockedIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -379,8 +217,6 @@ export interface LockedIssueEvent {
    */
   performedViaGithubApp: NullableIntegration | null;
   /**
-   * Required `string` value serialized in the `lock_reason` wire field.
-   *
    * @example "\"off-topic\""
    */
   lockReason: string | null;
@@ -400,32 +236,22 @@ export const checkLockedIssueEvent: ResponseCheck = (value, path) => {
  */
 export interface Milestone {
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/milestones/1"
    */
   url: string;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/octocat/Hello-World/milestones/v1.0"
    */
   htmlUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `labels_url` wire field.
-   *
    * @example "https://api.github.com/repos/octocat/Hello-World/milestones/1/labels"
    */
   labelsUrl: string;
   /**
-   * Required `integer` value serialized in the `id` wire field.
-   *
    * @example 1002604
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDk6TWlsZXN0b25lMTAwMjYwNA=="
    */
   nodeId: string;
@@ -448,8 +274,6 @@ export interface Milestone {
    */
   title: string;
   /**
-   * Required `string` value serialized in the `description` wire field.
-   *
    * @example "Tracking milestone for version 1.0"
    */
   description: string | null;
@@ -458,38 +282,26 @@ export interface Milestone {
    */
   creator: NullableSimpleUser | null;
   /**
-   * Required `integer` value serialized in the `open_issues` wire field.
-   *
    * @example 4
    */
   openIssues: number;
   /**
-   * Required `integer` value serialized in the `closed_issues` wire field.
-   *
    * @example 8
    */
   closedIssues: number;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2011-04-10T20:09:31Z"
    */
   createdAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2014-03-03T18:58:10Z"
    */
   updatedAt: string;
   /**
-   * Required `date-time`-formatted value serialized in the `closed_at` wire field.
-   *
    * @example "2013-02-12T13:22:01Z"
    */
   closedAt: string | null;
   /**
-   * Required `date-time`-formatted value serialized in the `due_on` wire field.
-   *
    * @example "2012-10-09T23:39:01Z"
    */
   dueOn: string | null;
@@ -520,37 +332,16 @@ export const checkMilestone: ResponseCheck = (value, path) => {
  * Milestoned Issue Event
  */
 export interface MilestonedIssueEvent {
-  /**
-   * Required `integer` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `node_id` wire field.
-   */
   nodeId: string;
-  /**
-   * Required `string` value serialized in the `url` wire field.
-   */
   url: string;
   /**
    * A GitHub user.
    */
   actor: SimpleUser;
-  /**
-   * Required `string` value serialized in the `event` wire field.
-   */
   event: string;
-  /**
-   * Required `string` value serialized in the `commit_id` wire field.
-   */
   commitId: string | null;
-  /**
-   * Required `string` value serialized in the `commit_url` wire field.
-   */
   commitUrl: string | null;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
   /**
    * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
@@ -558,13 +349,7 @@ export interface MilestonedIssueEvent {
    * and built-in webhooks. GitHub apps are first class actors within GitHub.
    */
   performedViaGithubApp: NullableIntegration | null;
-  /**
-   * Required object value serialized in the `milestone` wire field.
-   */
   milestone: {
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
     title: string;
     [key: string]: any;
   };
@@ -579,5 +364,180 @@ export const checkMilestonedIssueEvent: ResponseCheck = (value, path) => {
   checkField(value, path, "performed_via_github_app", checkNullableIntegration);
   checkField(value, path, "milestone", (value, path) => {
     requireFields(value, path, ["title"]);
+  });
+};
+
+/**
+ * Moved Column in Project Issue Event
+ */
+export interface MovedColumnInProjectIssueEvent {
+  id: number;
+  nodeId: string;
+  url: string;
+  /**
+   * A GitHub user.
+   */
+  actor: SimpleUser;
+  event: string;
+  commitId: string | null;
+  commitUrl: string | null;
+  createdAt: string;
+  /**
+   * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
+   * user accounts and granted access to specific repositories. They come with granular permissions
+   * and built-in webhooks. GitHub apps are first class actors within GitHub.
+   */
+  performedViaGithubApp: NullableIntegration | null;
+  projectCard?: {
+    id: number;
+    url: string;
+    projectId: number;
+    projectUrl: string;
+    columnName: string;
+    previousColumnName?: string;
+    [key: string]: any;
+  };
+  [key: string]: any;
+}
+
+/** Checks a {@link MovedColumnInProjectIssueEvent} as the API sent it. */
+export const checkMovedColumnInProjectIssueEvent: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["id", "node_id", "url", "actor", "event", "created_at"]);
+  nullWhenMissing(value, ["commit_id", "commit_url", "performed_via_github_app"]);
+  checkField(value, path, "actor", checkSimpleUser);
+  checkField(value, path, "performed_via_github_app", checkNullableIntegration);
+  checkField(value, path, "project_card", (value, path) => {
+    requireFields(value, path, ["id", "url", "project_id", "project_url", "column_name"]);
+  });
+};
+
+/**
+ * Removed from Project Issue Event
+ */
+export interface RemovedFromProjectIssueEvent {
+  id: number;
+  nodeId: string;
+  url: string;
+  /**
+   * A GitHub user.
+   */
+  actor: SimpleUser;
+  event: string;
+  commitId: string | null;
+  commitUrl: string | null;
+  createdAt: string;
+  /**
+   * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
+   * user accounts and granted access to specific repositories. They come with granular permissions
+   * and built-in webhooks. GitHub apps are first class actors within GitHub.
+   */
+  performedViaGithubApp: NullableIntegration | null;
+  projectCard?: {
+    id: number;
+    url: string;
+    projectId: number;
+    projectUrl: string;
+    columnName: string;
+    previousColumnName?: string;
+    [key: string]: any;
+  };
+  [key: string]: any;
+}
+
+/** Checks a {@link RemovedFromProjectIssueEvent} as the API sent it. */
+export const checkRemovedFromProjectIssueEvent: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["id", "node_id", "url", "actor", "event", "created_at"]);
+  nullWhenMissing(value, ["commit_id", "commit_url", "performed_via_github_app"]);
+  checkField(value, path, "actor", checkSimpleUser);
+  checkField(value, path, "performed_via_github_app", checkNullableIntegration);
+  checkField(value, path, "project_card", (value, path) => {
+    requireFields(value, path, ["id", "url", "project_id", "project_url", "column_name"]);
+  });
+};
+
+/**
+ * Renamed Issue Event
+ */
+export interface RenamedIssueEvent {
+  id: number;
+  nodeId: string;
+  url: string;
+  /**
+   * A GitHub user.
+   */
+  actor: SimpleUser;
+  event: string;
+  commitId: string | null;
+  commitUrl: string | null;
+  createdAt: string;
+  /**
+   * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
+   * user accounts and granted access to specific repositories. They come with granular permissions
+   * and built-in webhooks. GitHub apps are first class actors within GitHub.
+   */
+  performedViaGithubApp: NullableIntegration | null;
+  rename: {
+    from: string;
+    to: string;
+    [key: string]: any;
+  };
+  [key: string]: any;
+}
+
+/** Checks a {@link RenamedIssueEvent} as the API sent it. */
+export const checkRenamedIssueEvent: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["rename", "id", "node_id", "url", "actor", "event", "created_at"]);
+  nullWhenMissing(value, ["commit_id", "commit_url", "performed_via_github_app"]);
+  checkField(value, path, "actor", checkSimpleUser);
+  checkField(value, path, "performed_via_github_app", checkNullableIntegration);
+  checkField(value, path, "rename", (value, path) => {
+    requireFields(value, path, ["from", "to"]);
+  });
+};
+
+/**
+ * Unlabeled Issue Event
+ */
+export interface UnlabeledIssueEvent {
+  id: number;
+  nodeId: string;
+  url: string;
+  /**
+   * A GitHub user.
+   */
+  actor: SimpleUser;
+  event: string;
+  commitId: string | null;
+  commitUrl: string | null;
+  createdAt: string;
+  /**
+   * GitHub apps are a new way to extend GitHub. They can be installed directly on organizations and
+   * user accounts and granted access to specific repositories. They come with granular permissions
+   * and built-in webhooks. GitHub apps are first class actors within GitHub.
+   */
+  performedViaGithubApp: NullableIntegration | null;
+  label: {
+    name: string;
+    color: string;
+    [key: string]: any;
+  };
+  /**
+   * The intent behind an agent's action on an issue, including the rationale and confidence.
+   * Present (and `null` when the event carried no agent intent) on supported event types while the
+   * issue suggestions feature is enabled for the repository; the property is omitted entirely when
+   * the feature is disabled or the event type does not support intent.
+   */
+  intent?: NullableIssueEventIntent | null;
+  [key: string]: any;
+}
+
+/** Checks a {@link UnlabeledIssueEvent} as the API sent it. */
+export const checkUnlabeledIssueEvent: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["label", "id", "node_id", "url", "actor", "event", "created_at"]);
+  nullWhenMissing(value, ["commit_id", "commit_url", "performed_via_github_app"]);
+  checkField(value, path, "actor", checkSimpleUser);
+  checkField(value, path, "performed_via_github_app", checkNullableIntegration);
+  checkField(value, path, "label", (value, path) => {
+    requireFields(value, path, ["name", "color"]);
   });
 };

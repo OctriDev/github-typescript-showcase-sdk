@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksSponsorship } from "./webhooks-security-advisory";
+import type { WebhooksSponsorship } from "./webhooks-rule";
 
 /**
- * Typed representation of the `WebhookSponsorshipCancelled` API schema.
+ * sponsorship cancelled event
  */
 export interface WebhookSponsorshipCancelled {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "cancelled" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -45,9 +42,6 @@ export interface WebhookSponsorshipCancelled {
    * A GitHub user.
    */
   sender: SimpleUser;
-  /**
-   * Required object value serialized in the `sponsorship` wire field.
-   */
   sponsorship: WebhooksSponsorship;
   [key: string]: any;
 }

@@ -31,6 +31,7 @@ import {
   actionsCancelWorkflowRun,
   actionsListConcurrencyGroupsForWorkflowRun,
   actionsReviewCustomGatesForRun,
+  actionsForceCancelWorkflowRun,
 } from "../../../dist/methods/actions/runs.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
@@ -256,6 +257,17 @@ const CALL = {
     invoke: (bag) =>
       actionsReviewCustomGatesForRun(config, {
         ...bag.__body,
+        owner: bag["owner"],
+        repo: bag["repo"],
+        runId: bag["run_id"],
+      }),
+  },
+  actionsForceCancelWorkflowRun: {
+    route: "actionsForceCancelWorkflowRun",
+    endpoint: "POST /repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel",
+    mediaType: null,
+    invoke: (bag) =>
+      actionsForceCancelWorkflowRun(config, {
         owner: bag["owner"],
         repo: bag["repo"],
         runId: bag["run_id"],

@@ -38,24 +38,24 @@ export function packagesListDockerMigrationConflictingPackagesForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/docker/conflicts`,
         operationId: "packagesListDockerMigrationConflictingPackagesForUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPackage);
               }),
               "Package",
             ) as Package[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

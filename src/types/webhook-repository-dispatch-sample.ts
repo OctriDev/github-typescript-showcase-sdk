@@ -10,16 +10,13 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookRepositoryDispatchSample` API schema.
+ * repository_dispatch event
  */
 export interface WebhookRepositoryDispatchSample {
   /**
    * The `event_type` that was specified in the `POST /repos/{owner}/{repo}/dispatches` request body.
    */
   action: string;
-  /**
-   * Required `string` value serialized in the `branch` wire field.
-   */
   branch: string;
   /**
    * The `client_payload` that was specified in the `POST /repos/{owner}/{repo}/dispatches` request body.

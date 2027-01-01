@@ -44,19 +44,22 @@ export function appsGetRepoInstallation(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/installation`,
         operationId: "appsGetRepoInstallation",
-        errors: { "301": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkInstallation), "Installation") as Installation,
+            fromWire(
+              checkResponse(response.data, checkInstallation),
+              "Installation",
+            ) as Installation,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

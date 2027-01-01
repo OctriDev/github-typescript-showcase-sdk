@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksIssue2 } from "./webhooks-issue2";
+import type { WebhooksIssue2 } from "./webhooks-shared";
 
 /**
- * Typed representation of the `WebhookIssuesPinned` API schema.
+ * issues pinned event
  */
 export interface WebhookIssuesPinned {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "pinned" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

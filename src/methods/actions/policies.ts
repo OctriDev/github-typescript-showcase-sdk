@@ -43,12 +43,10 @@ export interface ActionsGetOrgActionsPoliciesParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param hasParents - Include policies configured at higher levels that apply to
  *   this organization
  */
@@ -83,7 +81,7 @@ export function actionsGetOrgActionsPolicies(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/policies`,
         operationId: "actionsGetOrgActionsPolicies",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -93,12 +91,12 @@ export function actionsGetOrgActionsPolicies(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "policies"]);
               checkItems(value, path, "policies", checkActionsPolicy);
             }),
@@ -172,17 +170,17 @@ export function actionsCreateOrgActionsPolicy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsPolicy),
+              checkResponse(response.data, checkActionsPolicy),
               "ActionsPolicy",
             ) as ActionsPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -211,22 +209,22 @@ export function actionsGetOrgActionsPolicy(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/policies/${encodePathSegment(policyId, "policy_id")}`,
         operationId: "actionsGetOrgActionsPolicy",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsPolicy),
+              checkResponse(response.data, checkActionsPolicy),
               "ActionsPolicy",
             ) as ActionsPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -288,17 +286,17 @@ export function actionsUpdateOrgActionsPolicy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsPolicy),
+              checkResponse(response.data, checkActionsPolicy),
               "ActionsPolicy",
             ) as ActionsPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -329,7 +327,7 @@ export function actionsDeleteOrgActionsPolicy(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/actions/policies/${encodePathSegment(policyId, "policy_id")}`,
         operationId: "actionsDeleteOrgActionsPolicy",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -359,12 +357,10 @@ export interface ActionsGetRepoActionsPoliciesParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param hasParents - Include policies configured at higher levels that apply to
  *   this repository
  */
@@ -399,7 +395,7 @@ export function actionsGetRepoActionsPolicies(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/policies`,
         operationId: "actionsGetRepoActionsPolicies",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -409,12 +405,12 @@ export function actionsGetRepoActionsPolicies(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "policies"]);
               checkItems(value, path, "policies", checkActionsPolicy);
             }),
@@ -493,17 +489,17 @@ export function actionsCreateRepoActionsPolicy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsPolicy),
+              checkResponse(response.data, checkActionsPolicy),
               "ActionsPolicy",
             ) as ActionsPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -538,22 +534,22 @@ export function actionsGetRepoActionsPolicy(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/policies/${encodePathSegment(policyId, "policy_id")}`,
         operationId: "actionsGetRepoActionsPolicy",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsPolicy),
+              checkResponse(response.data, checkActionsPolicy),
               "ActionsPolicy",
             ) as ActionsPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -620,17 +616,17 @@ export function actionsUpdateRepoActionsPolicy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsPolicy),
+              checkResponse(response.data, checkActionsPolicy),
               "ActionsPolicy",
             ) as ActionsPolicy,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -665,7 +661,7 @@ export function actionsDeleteRepoActionsPolicy(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/policies/${encodePathSegment(policyId, "policy_id")}`,
         operationId: "actionsDeleteRepoActionsPolicy",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

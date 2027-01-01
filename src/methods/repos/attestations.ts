@@ -41,8 +41,8 @@ export interface ReposCreateAttestationParams {
  *   name is not case sensitive.
  * @param bundle - The attestation's Sigstore Bundle. Refer to the [Sigstore
  *   Bundle
- *   Specification](https://github.com/sigstore/protobuf-specs/blob/main/protos/sig
- *   store_bundle.proto) for more information.
+ *   Specification](https://github.com/sigstore/protobuf-specs/blob/main/protos/sigstore_bundle.proto)
+ *   for more information.
  */
 export function reposCreateAttestation(
   config: ClientConfig,
@@ -76,7 +76,7 @@ export function reposCreateAttestation(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -109,20 +109,17 @@ export interface ReposListAttestationsParams {
  *   subject's SHA256 digest, in the form `sha256:HEX_DIGEST`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param predicateType - Optional filter for fetching attestations with a given
  *   predicate type. This option accepts `provenance`, `sbom`, `release`, or
  *   freeform text for custom predicate types.
@@ -192,11 +189,11 @@ export function reposListAttestations(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
-          fromWire(_resp.data, "reposListAttestations response") as {
+          fromWire(response.data, "reposListAttestations response") as {
             attestations?: {
               /**
                * The attestation's Sigstore Bundle.

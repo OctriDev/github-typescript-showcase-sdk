@@ -9,23 +9,14 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksSponsorship } from "./webhooks-security-advisory";
+import type { WebhooksSponsorship } from "./webhooks-rule";
 
 /**
- * Typed representation of the `WebhookSponsorshipEdited` API schema.
+ * sponsorship edited event
  */
 export interface WebhookSponsorshipEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Optional object value serialized in the `privacy_level` wire field.
-     */
     privacyLevel?: {
       /**
        * The `edited` event types include the details about the change when someone edits a sponsorship to change the privacy.
@@ -61,9 +52,6 @@ export interface WebhookSponsorshipEdited {
    * A GitHub user.
    */
   sender: SimpleUser;
-  /**
-   * Required object value serialized in the `sponsorship` wire field.
-   */
   sponsorship: WebhooksSponsorship;
   [key: string]: any;
 }

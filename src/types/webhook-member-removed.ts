@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksUser } from "./webhooks-user";
 
 /**
- * Typed representation of the `WebhookMemberRemoved` API schema.
+ * member removed event
  */
 export interface WebhookMemberRemoved {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "removed" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -32,7 +29,7 @@ export interface WebhookMemberRemoved {
    */
   installation?: SimpleInstallation;
   /**
-   * Required object value serialized in the `member` wire field.
+   * User
    */
   member: WebhooksUser | null;
   /**

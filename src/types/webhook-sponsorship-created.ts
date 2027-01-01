@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksSponsorship } from "./webhooks-security-advisory";
+import type { WebhooksSponsorship } from "./webhooks-rule";
 
 /**
- * Typed representation of the `WebhookSponsorshipCreated` API schema.
+ * sponsorship created event
  */
 export interface WebhookSponsorshipCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -45,9 +42,6 @@ export interface WebhookSponsorshipCreated {
    * A GitHub user.
    */
   sender: SimpleUser;
-  /**
-   * Required object value serialized in the `sponsorship` wire field.
-   */
   sponsorship: WebhooksSponsorship;
   [key: string]: any;
 }

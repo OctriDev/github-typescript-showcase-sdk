@@ -47,10 +47,10 @@ export function actionsGetJobForWorkflowRun(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkJob), "Job") as Job),
-        _resp.data,
+        sdkDecode(response, () => fromWire(checkResponse(response.data, checkJob), "Job") as Job),
+        response.data,
       ),
   );
 }
@@ -88,7 +88,7 @@ export function actionsDownloadJobLogsForWorkflowRun(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -133,7 +133,7 @@ export function actionsReRunJobForWorkflowRun(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/jobs/${encodePathSegment(jobId, "job_id")}/rerun`,
         operationId: "actionsReRunJobForWorkflowRun",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -143,7 +143,7 @@ export function actionsReRunJobForWorkflowRun(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -191,6 +191,6 @@ export function actionsDownloadStepLogsForWorkflowRunJob(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

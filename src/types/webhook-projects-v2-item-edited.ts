@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhookProjectsV2ItemEditedChanges } from "./webhook-projects-v2-item-edited-changes";
 
 /**
- * Typed representation of the `WebhookProjectsV2ItemEdited` API schema.
+ * Projects v2 Item Edited Event
  */
 export interface WebhookProjectsV2ItemEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
   /**
    * The changes made to the item may involve modifications in the item's fields and draft issue body.

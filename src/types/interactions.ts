@@ -60,14 +60,10 @@ export interface InteractionLimitResponse {
    */
   limit: InteractionGroup;
   /**
-   * Required `string` value serialized in the `origin` wire field.
-   *
    * @example "repository"
    */
   origin: string;
   /**
-   * Required `date-time`-formatted value serialized in the `expires_at` wire field.
-   *
    * @example "2018-08-17T04:18:39Z"
    */
   expiresAt: string;

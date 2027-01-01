@@ -22,9 +22,6 @@ export interface SecretScanningPatternConfiguration {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `SecretScanningPatternOverride` API schema.
- */
 export interface SecretScanningPatternOverride {
   /**
    * The ID of the pattern.

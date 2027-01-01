@@ -12,64 +12,22 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDiscussionCategoryChanged` API schema.
+ * discussion category changed event
  */
 export interface WebhookDiscussionCategoryChanged {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "category_changed" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Required object value serialized in the `category` wire field.
-     */
     category: {
-      /**
-       * Required object value serialized in the `from` wire field.
-       */
       from: {
-        /**
-         * Required `date-time`-formatted value serialized in the `created_at` wire field.
-         */
         createdAt: string;
-        /**
-         * Required `string` value serialized in the `description` wire field.
-         */
         description: string;
-        /**
-         * Required `string` value serialized in the `emoji` wire field.
-         */
         emoji: string;
-        /**
-         * Required `integer` value serialized in the `id` wire field.
-         */
         id: number;
-        /**
-         * Required `boolean` value serialized in the `is_answerable` wire field.
-         */
         isAnswerable: boolean;
-        /**
-         * Required `string` value serialized in the `name` wire field.
-         */
         name: string;
-        /**
-         * Optional `string` value serialized in the `node_id` wire field.
-         */
         nodeId?: string;
-        /**
-         * Required `integer` value serialized in the `repository_id` wire field.
-         */
         repositoryId: number;
-        /**
-         * Required `string` value serialized in the `slug` wire field.
-         */
         slug: string;
-        /**
-         * Required `string` value serialized in the `updated_at` wire field.
-         */
         updatedAt: string;
         [key: string]: any;
       };

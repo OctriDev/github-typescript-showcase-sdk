@@ -41,10 +41,10 @@ export function teamsGetMembershipForUserInOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkTeamMembership)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkTeamMembership)),
+        response.data,
       ),
   );
 }
@@ -103,10 +103,10 @@ export function teamsAddOrUpdateMembershipForUserInOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkTeamMembership)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkTeamMembership)),
+        response.data,
       ),
   );
 }
@@ -190,15 +190,15 @@ export function teamsGetMembershipForUserLegacy(
         method: "GET",
         path: `/teams/${encodePathSegment(teamId, "team_id")}/memberships/${encodePathSegment(username, "username")}`,
         operationId: "teamsGetMembershipForUserLegacy",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkTeamMembership)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkTeamMembership)),
+        response.data,
       ),
   );
 }
@@ -254,7 +254,7 @@ export function teamsAddOrUpdateMembershipForUserLegacy(
         method: "PUT",
         path: `/teams/${encodePathSegment(teamId, "team_id")}/memberships/${encodePathSegment(username, "username")}`,
         operationId: "teamsAddOrUpdateMembershipForUserLegacy",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -263,10 +263,10 @@ export function teamsAddOrUpdateMembershipForUserLegacy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkTeamMembership)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkTeamMembership)),
+        response.data,
       ),
   );
 }

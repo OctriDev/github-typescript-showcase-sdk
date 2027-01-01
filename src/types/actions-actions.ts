@@ -13,9 +13,6 @@ export type ActionsDefaultWorkflowPermissions = "read" | "write" | (string & {})
 
 export type ActionsEnabled = boolean;
 
-/**
- * Typed representation of the `ActionsGetDefaultWorkflowPermissions` API schema.
- */
 export interface ActionsGetDefaultWorkflowPermissions {
   /**
    * The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
@@ -33,9 +30,6 @@ export const checkActionsGetDefaultWorkflowPermissions: ResponseCheck = (value, 
   requireFields(value, path, ["default_workflow_permissions", "can_approve_pull_request_reviews"]);
 };
 
-/**
- * Typed representation of the `ActionsOrganizationPermissions` API schema.
- */
 export interface ActionsOrganizationPermissions {
   /**
    * The policy that controls the repositories in the organization that are allowed to run GitHub Actions.
@@ -65,9 +59,6 @@ export const checkActionsOrganizationPermissions: ResponseCheck = (value, path) 
   requireFields(value, path, ["enabled_repositories"]);
 };
 
-/**
- * Typed representation of the `ActionsRepositoryPermissions` API schema.
- */
 export interface ActionsRepositoryPermissions {
   /**
    * Whether GitHub Actions is enabled on the repository.
@@ -93,9 +84,6 @@ export const checkActionsRepositoryPermissions: ResponseCheck = (value, path) =>
   requireFields(value, path, ["enabled"]);
 };
 
-/**
- * Typed representation of the `ActionsSetDefaultWorkflowPermissions` API schema.
- */
 export interface ActionsSetDefaultWorkflowPermissions {
   /**
    * The default workflow permissions granted to the GITHUB_TOKEN when running workflows.
@@ -108,9 +96,6 @@ export interface ActionsSetDefaultWorkflowPermissions {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ActionsWorkflowAccessToRepository` API schema.
- */
 export interface ActionsWorkflowAccessToRepository {
   /**
    * Defines the level of access that workflows outside of the repository have to actions and reusable workflows within the

@@ -51,12 +51,10 @@ export interface PullsListReviewsParams {
  * @param pullNumber - The number that identifies the pull request.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function pullsListReviews(
   config: ClientConfig,
@@ -77,19 +75,19 @@ export function pullsListReviews(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPullRequestReview);
               }),
               "PullRequestReview",
             ) as PullRequestReview[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -121,22 +119,18 @@ export interface PullsCreateReviewParams {
      */
     body: string;
     /**
-     *
      * @example 28
      */
     line?: number;
     /**
-     *
      * @example "RIGHT"
      */
     side?: string;
     /**
-     *
      * @example 26
      */
     startLine?: number;
     /**
-     *
      * @example "LEFT"
      */
     startSide?: string;
@@ -186,8 +180,8 @@ export interface PullsCreateReviewParams {
  *   include: `APPROVE`, `REQUEST_CHANGES`, or `COMMENT`. By leaving this blank,
  *   you set the review action state to `PENDING`, which means you will need to
  *   [submit the pull request
- *   review](https://docs.github.com/rest/pulls/reviews#submit-a-review-for-a-pull-
- *   request) when you are ready.
+ *   review](https://docs.github.com/rest/pulls/reviews#submit-a-review-for-a-pull-request)
+ *   when you are ready.
  * @param comments - Use the following table to specify the location,
  *   destination, and contents of the draft review comment.
  */
@@ -223,17 +217,17 @@ export function pullsCreateReview(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReview),
+              checkResponse(response.data, checkPullRequestReview),
               "PullRequestReview",
             ) as PullRequestReview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -281,22 +275,22 @@ export function pullsGetReview(
           `/pulls/${encodePathSegment(pullNumber, "pull_number")}` +
           `/reviews/${encodePathSegment(reviewId, "review_id")}`,
         operationId: "pullsGetReview",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReview),
+              checkResponse(response.data, checkPullRequestReview),
               "PullRequestReview",
             ) as PullRequestReview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -347,7 +341,7 @@ export function pullsUpdateReview(
           `/pulls/${encodePathSegment(pullNumber, "pull_number")}` +
           `/reviews/${encodePathSegment(reviewId, "review_id")}`,
         operationId: "pullsUpdateReview",
-        errors: { "422": "ValidationErrorSimple" },
+        errors: "ValidationErrorSimple",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -356,17 +350,17 @@ export function pullsUpdateReview(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReview),
+              checkResponse(response.data, checkPullRequestReview),
               "PullRequestReview",
             ) as PullRequestReview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -419,17 +413,17 @@ export function pullsDeletePendingReview(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReview),
+              checkResponse(response.data, checkPullRequestReview),
               "PullRequestReview",
             ) as PullRequestReview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -466,12 +460,10 @@ export interface PullsListCommentsForReviewParams {
  * @param reviewId - The unique identifier of the review.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function pullsListCommentsForReview(
   config: ClientConfig,
@@ -487,7 +479,7 @@ export function pullsListCommentsForReview(
           `/pulls/${encodePathSegment(pullNumber, "pull_number")}` +
           `/reviews/${encodePathSegment(reviewId, "review_id")}/comments`,
         operationId: "pullsListCommentsForReview",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -496,19 +488,19 @@ export function pullsListCommentsForReview(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkReviewComment);
               }),
               "ReviewComment",
             ) as ReviewComment[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -578,17 +570,17 @@ export function pullsDismissReview(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReview),
+              checkResponse(response.data, checkPullRequestReview),
               "PullRequestReview",
             ) as PullRequestReview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -657,17 +649,17 @@ export function pullsSubmitReview(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkPullRequestReview),
+              checkResponse(response.data, checkPullRequestReview),
               "PullRequestReview",
             ) as PullRequestReview,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

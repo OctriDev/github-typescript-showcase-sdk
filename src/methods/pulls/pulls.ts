@@ -66,12 +66,10 @@ export interface PullsListParams {
  *   `created` or sort is not specified, otherwise `asc`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function pullsList(
   config: ClientConfig,
@@ -84,7 +82,7 @@ export function pullsList(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/pulls`,
         operationId: "pullsList",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -98,19 +96,19 @@ export function pullsList(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkPullRequestSimple);
               }),
               "PullRequestSimple",
             ) as PullRequestSimple[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -174,11 +172,11 @@ export interface PullsCreateParams {
  *   if both repositories are owned by the same organization.
  * @param body - The contents of the pull request.
  * @param maintainerCanModify - Indicates whether [maintainers can
- *   modify](https://docs.github.com/articles/allowing-changes-to-a-pull-request-br
- *   anch-created-from-a-fork/) the pull request.
+ *   modify](https://docs.github.com/articles/allowing-changes-to-a-pull-request-branch-created-from-a-fork/)
+ *   the pull request.
  * @param draft - Indicates whether the pull request is a draft. See "[Draft Pull
- *   Requests](https://docs.github.com/articles/about-pull-requests#draft-pull-requ
- *   ests)" in the GitHub Help documentation to learn more.
+ *   Requests](https://docs.github.com/articles/about-pull-requests#draft-pull-requests)"
+ *   in the GitHub Help documentation to learn more.
  * @param issue - An issue in the repository to convert to a pull request. The
  *   issue title, body, and comments will become the title, body, and comments on
  *   the new pull request. Required unless `title` is specified.
@@ -222,13 +220,14 @@ export function pullsCreate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkPullRequest), "PullRequest") as PullRequest,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkPullRequest), "PullRequest") as PullRequest,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -293,13 +292,14 @@ export function pullsGet(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkPullRequest), "PullRequest") as PullRequest,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkPullRequest), "PullRequest") as PullRequest,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -348,8 +348,8 @@ export interface PullsUpdateParams {
  *   should be an existing branch on the current repository. You cannot update the
  *   base branch on a pull request to point to another repository.
  * @param maintainerCanModify - Indicates whether [maintainers can
- *   modify](https://docs.github.com/articles/allowing-changes-to-a-pull-request-br
- *   anch-created-from-a-fork/) the pull request.
+ *   modify](https://docs.github.com/articles/allowing-changes-to-a-pull-request-branch-created-from-a-fork/)
+ *   the pull request.
  */
 export function pullsUpdate(
   config: ClientConfig,
@@ -385,13 +385,14 @@ export function pullsUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkPullRequest), "PullRequest") as PullRequest,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkPullRequest), "PullRequest") as PullRequest,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -37,17 +37,8 @@ export interface Runner {
    * @example "online"
    */
   status: string;
-  /**
-   * Required `boolean` value serialized in the `busy` wire field.
-   */
   busy: boolean;
-  /**
-   * Required array value serialized in the `labels` wire field.
-   */
   labels: RunnerLabel[];
-  /**
-   * Optional `boolean` value serialized in the `ephemeral` wire field.
-   */
   ephemeral?: boolean;
   /**
    * The version of the GitHub Actions Runner software. This is only set if the runner has connected to the service at least once.
@@ -68,29 +59,14 @@ export const checkRunner: ResponseCheck = (value, path) => {
  * Runner Application
  */
 export interface RunnerApplication {
-  /**
-   * Required `string` value serialized in the `os` wire field.
-   */
   os: string;
-  /**
-   * Required `string` value serialized in the `architecture` wire field.
-   */
   architecture: string;
-  /**
-   * Required `string` value serialized in the `download_url` wire field.
-   */
   downloadUrl: string;
-  /**
-   * Required `string` value serialized in the `filename` wire field.
-   */
   filename: string;
   /**
    * A short lived bearer token used to download the runner, if needed.
    */
   tempDownloadToken?: string;
-  /**
-   * Optional `string` value serialized in the `sha256_checksum` wire field.
-   */
   sha256Checksum?: string;
   [key: string]: any;
 }
@@ -100,53 +76,23 @@ export const checkRunnerApplication: ResponseCheck = (value, path) => {
   requireFields(value, path, ["os", "architecture", "download_url", "filename"]);
 };
 
-/**
- * Typed representation of the `RunnerGroupsOrg` API schema.
- */
 export interface RunnerGroupsOrg {
-  /**
-   * Required `number` value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `name` wire field.
-   */
   name: string;
-  /**
-   * Required `string` value serialized in the `visibility` wire field.
-   */
   visibility: string;
-  /**
-   * Required `boolean` value serialized in the `default` wire field.
-   */
   default: boolean;
   /**
    * Link to the selected repositories resource for this runner group. Not present unless visibility was set to `selected`
    */
   selectedRepositoriesUrl?: string;
-  /**
-   * Required `string` value serialized in the `runners_url` wire field.
-   */
   runnersUrl: string;
-  /**
-   * Optional `string` value serialized in the `hosted_runners_url` wire field.
-   */
   hostedRunnersUrl?: string;
   /**
    * The identifier of a hosted compute network configuration.
    */
   networkConfigurationId?: string;
-  /**
-   * Required `boolean` value serialized in the `inherited` wire field.
-   */
   inherited: boolean;
-  /**
-   * Optional `boolean` value serialized in the `inherited_allows_public_repositories` wire field.
-   */
   inheritedAllowsPublicRepositories?: boolean;
-  /**
-   * Required `boolean` value serialized in the `allows_public_repositories` wire field.
-   */
   allowsPublicRepositories: boolean;
   /**
    * If `true`, the `restricted_to_workflows` and `selected_workflows` fields cannot be modified.

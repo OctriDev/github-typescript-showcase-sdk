@@ -294,11 +294,11 @@ export function issuesUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
-          fromWire(checkResponse(_resp.data, checkIssue), "issuesUpdate response") as Issue & {
+          fromWire(checkResponse(response.data, checkIssue), "issuesUpdate response") as Issue & {
             /**
              * Pending suggestions for each suggestible field (`type`,
              * `issue_field_values`, `labels`, `assignees`, `state`) the
@@ -408,12 +408,10 @@ export interface IssuesListForAuthenticatedUserParams {
  *   format: `YYYY-MM-DDTHH:MM:SSZ`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function issuesListForAuthenticatedUser(
   config: ClientConfig,
@@ -431,7 +429,7 @@ export function issuesListForAuthenticatedUser(
 ): SdkPromise<SdkResource<Issue>[]> {
   return sdkPromise(
     async () => {
-      if (since != null) {
+      if (since !== undefined) {
         validateDateTime("since", since);
       }
 
@@ -439,7 +437,7 @@ export function issuesListForAuthenticatedUser(
         method: "GET",
         path: `/user/issues`,
         operationId: "issuesListForAuthenticatedUser",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -455,19 +453,19 @@ export function issuesListForAuthenticatedUser(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkIssue);
               }),
               "Issue",
             ) as Issue[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

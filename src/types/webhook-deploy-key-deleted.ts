@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksDeployKey } from "./webhooks-deploy";
 
 /**
- * Typed representation of the `WebhookDeployKeyDeleted` API schema.
+ * deploy_key deleted event
  */
 export interface WebhookDeployKeyDeleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "deleted" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

@@ -127,13 +127,7 @@ export interface OrgPrivateRegistryConfiguration {
    * The GCP service account email to impersonate. If omitted, the federated token is used directly (direct WIF).
    */
   serviceAccount?: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   [key: string]: any;
 }
@@ -272,13 +266,7 @@ export interface OrgPrivateRegistryConfigurationWithSelectedRepositories {
    * The GCP service account email to impersonate. If omitted, the federated token is used directly (direct WIF).
    */
   serviceAccount?: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   [key: string]: any;
 }

@@ -42,17 +42,17 @@ export function orgsGetImmutableReleasesSettings(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkImmutableReleasesOrganizationSettings),
+              checkResponse(response.data, checkImmutableReleasesOrganizationSettings),
               "ImmutableReleasesOrganizationSettings",
             ) as ImmutableReleasesOrganizationSettings,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -75,11 +75,10 @@ export interface OrgsSetImmutableReleasesSettingsParams {
  *   repository ids when the `enforced_repositories` is set to `selected`. You can
  *   add and remove individual repositories using the [Enable a selected repository
  *   for immutable releases in an
- *   organization](https://docs.github.com/rest/orgs/orgs#enable-a-selected-reposit
- *   ory-for-immutable-releases-in-an-organization) and [Disable a selected
- *   repository for immutable releases in an
- *   organization](https://docs.github.com/rest/orgs/orgs#disable-a-selected-reposi
- *   tory-for-immutable-releases-in-an-organization) endpoints.
+ *   organization](https://docs.github.com/rest/orgs/orgs#enable-a-selected-repository-for-immutable-releases-in-an-organization)
+ *   and [Disable a selected repository for immutable releases in an
+ *   organization](https://docs.github.com/rest/orgs/orgs#disable-a-selected-repository-for-immutable-releases-in-an-organization)
+ *   endpoints.
  */
 export function orgsSetImmutableReleasesSettings(
   config: ClientConfig,
@@ -124,12 +123,10 @@ export interface OrgsGetImmutableReleasesSettingsRepositoriesParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function orgsGetImmutableReleasesSettingsRepositories(
   config: ClientConfig,
@@ -158,12 +155,12 @@ export function orgsGetImmutableReleasesSettingsRepositories(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", checkMinimalRepository);
             }),
@@ -195,11 +192,10 @@ export interface OrgsSetImmutableReleasesSettingsRepositoriesParams {
  *   repository ids when the `enforced_repositories` is set to `selected`. You can
  *   add and remove individual repositories using the [Enable a selected repository
  *   for immutable releases in an
- *   organization](https://docs.github.com/rest/orgs/orgs#enable-a-selected-reposit
- *   ory-for-immutable-releases-in-an-organization) and [Disable a selected
- *   repository for immutable releases in an
- *   organization](https://docs.github.com/rest/orgs/orgs#disable-a-selected-reposi
- *   tory-for-immutable-releases-in-an-organization) endpoints.
+ *   organization](https://docs.github.com/rest/orgs/orgs#enable-a-selected-repository-for-immutable-releases-in-an-organization)
+ *   and [Disable a selected repository for immutable releases in an
+ *   organization](https://docs.github.com/rest/orgs/orgs#disable-a-selected-repository-for-immutable-releases-in-an-organization)
+ *   endpoints.
  */
 export function orgsSetImmutableReleasesSettingsRepositories(
   config: ClientConfig,

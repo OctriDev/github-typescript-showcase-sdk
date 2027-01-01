@@ -6,9 +6,6 @@ import type {
   SecurityAdvisoryEcosystems,
 } from "./security-advisories-shared";
 
-/**
- * Typed representation of the `RepositoryAdvisoryUpdate` API schema.
- */
 export interface RepositoryAdvisoryUpdate {
   /**
    * A short summary of the advisory.

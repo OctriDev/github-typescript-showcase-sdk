@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookRepositoryPublicized` API schema.
+ * repository publicized event
  */
 export interface WebhookRepositoryPublicized {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "publicized" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

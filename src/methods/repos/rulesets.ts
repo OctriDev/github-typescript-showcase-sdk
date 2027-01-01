@@ -54,12 +54,10 @@ export interface ReposGetRepoRulesetsParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param includesParents - Include rulesets configured at higher levels that
  *   apply to this repository
  * @param targets - A comma-separated list of rule targets to filter by. If
@@ -77,7 +75,7 @@ export function reposGetRepoRulesets(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/rulesets`,
         operationId: "reposGetRepoRulesets",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -88,19 +86,19 @@ export function reposGetRepoRulesets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRepositoryRuleset);
               }),
               "RepositoryRuleset",
             ) as RepositoryRuleset[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -175,17 +173,17 @@ export function reposCreateRepoRuleset(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryRuleset),
+              checkResponse(response.data, checkRepositoryRuleset),
               "RepositoryRuleset",
             ) as RepositoryRuleset,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -232,12 +230,10 @@ export interface ReposGetRepoRuleSuitesParams {
  *   be returned.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposGetRepoRuleSuites(
   config: ClientConfig,
@@ -260,7 +256,7 @@ export function reposGetRepoRuleSuites(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/rulesets/rule-suites`,
         operationId: "reposGetRepoRuleSuites",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -274,7 +270,7 @@ export function reposGetRepoRuleSuites(
         },
         config,
       }),
-    (_resp) => sdkDecode(_resp, () => fromWire(_resp.data, "RuleSuites") as RuleSuites),
+    (response) => sdkDecode(response, () => fromWire(response.data, "RuleSuites") as RuleSuites),
   );
 }
 
@@ -298,10 +294,10 @@ export interface ReposGetRepoRuleSuiteParams {
  *   name is not case sensitive.
  * @param ruleSuiteId - The unique identifier of the rule suite result. To get
  *   this ID, you can use [GET
- *   /repos/{owner}/{repo}/rulesets/rule-suites](https://docs.github.com/rest/repos
- *   /rule-suites#list-repository-rule-suites) for repositories and [GET
- *   /orgs/{org}/rulesets/rule-suites](https://docs.github.com/rest/orgs/rule-suite
- *   s#list-organization-rule-suites) for organizations.
+ *   /repos/{owner}/{repo}/rulesets/rule-suites](https://docs.github.com/rest/repos/rule-suites#list-repository-rule-suites)
+ *   for repositories and [GET
+ *   /orgs/{org}/rulesets/rule-suites](https://docs.github.com/rest/orgs/rule-suites#list-organization-rule-suites)
+ *   for organizations.
  * @param includeMetadata - When set to `true`, the response will include
  *   additional metadata for pull request and required status check rule
  *   evaluation. Results are capped at 50 entries.
@@ -317,7 +313,7 @@ export function reposGetRepoRuleSuite(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/rulesets/rule-suites/${encodePathSegment(ruleSuiteId, "rule_suite_id")}`,
         operationId: "reposGetRepoRuleSuite",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -325,13 +321,13 @@ export function reposGetRepoRuleSuite(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkRuleSuite), "RuleSuite") as RuleSuite,
+          response,
+          () => fromWire(checkResponse(response.data, checkRuleSuite), "RuleSuite") as RuleSuite,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -369,7 +365,7 @@ export function reposGetRepoRuleset(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/rulesets/${encodePathSegment(rulesetId, "ruleset_id")}`,
         operationId: "reposGetRepoRuleset",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -377,17 +373,17 @@ export function reposGetRepoRuleset(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryRuleset),
+              checkResponse(response.data, checkRepositoryRuleset),
               "RepositoryRuleset",
             ) as RepositoryRuleset,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -465,17 +461,17 @@ export function reposUpdateRepoRuleset(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRepositoryRuleset),
+              checkResponse(response.data, checkRepositoryRuleset),
               "RepositoryRuleset",
             ) as RepositoryRuleset,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -511,7 +507,7 @@ export function reposDeleteRepoRuleset(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/rulesets/${encodePathSegment(rulesetId, "ruleset_id")}`,
         operationId: "reposDeleteRepoRuleset",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -544,12 +540,10 @@ export interface ReposGetRepoRulesetHistoryParams {
  * @param rulesetId - The ID of the ruleset.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function reposGetRepoRulesetHistory(
   config: ClientConfig,
@@ -562,7 +556,7 @@ export function reposGetRepoRulesetHistory(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/rulesets/${encodePathSegment(rulesetId, "ruleset_id")}/history`,
         operationId: "reposGetRepoRulesetHistory",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -571,19 +565,19 @@ export function reposGetRepoRulesetHistory(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkRulesetVersion);
               }),
               "RulesetVersion",
             ) as RulesetVersion[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -625,22 +619,22 @@ export function reposGetRepoRulesetVersion(
           `/rulesets/${encodePathSegment(rulesetId, "ruleset_id")}` +
           `/history/${encodePathSegment(versionId, "version_id")}`,
         operationId: "reposGetRepoRulesetVersion",
-        errors: { "404": "BasicError", "500": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkRulesetVersionWithState),
+              checkResponse(response.data, checkRulesetVersionWithState),
               "RulesetVersionWithState",
             ) as RulesetVersionWithState,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

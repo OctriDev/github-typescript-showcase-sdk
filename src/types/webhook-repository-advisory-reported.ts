@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookRepositoryAdvisoryReported` API schema.
+ * Repository advisory reported event
  */
 export interface WebhookRepositoryAdvisoryReported {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "reported" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

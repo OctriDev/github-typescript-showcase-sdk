@@ -50,22 +50,22 @@ export function appsGetSubscriptionPlanForAccount(
         method: "GET",
         path: `/marketplace_listing/accounts/${encodePathSegment(accountId, "account_id")}`,
         operationId: "appsGetSubscriptionPlanForAccount",
-        errors: { "401": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkMarketplacePurchase),
+              checkResponse(response.data, checkMarketplacePurchase),
               "MarketplacePurchase",
             ) as MarketplacePurchase,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -86,12 +86,10 @@ export interface AppsListPlansParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function appsListPlans(
   config: ClientConfig,
@@ -104,7 +102,7 @@ export function appsListPlans(
         method: "GET",
         path: `/marketplace_listing/plans`,
         operationId: "appsListPlans",
-        errors: { "401": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -113,19 +111,19 @@ export function appsListPlans(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMarketplaceListingPlan);
               }),
               "MarketplaceListingPlan",
             ) as MarketplaceListingPlan[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -156,12 +154,10 @@ export interface AppsListAccountsForPlanParams {
  *   without the `sort` parameter.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function appsListAccountsForPlan(
   config: ClientConfig,
@@ -185,19 +181,19 @@ export function appsListAccountsForPlan(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMarketplacePurchase);
               }),
               "MarketplacePurchase",
             ) as MarketplacePurchase[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -230,22 +226,22 @@ export function appsGetSubscriptionPlanForAccountStubbed(
         method: "GET",
         path: `/marketplace_listing/stubbed/accounts/${encodePathSegment(accountId, "account_id")}`,
         operationId: "appsGetSubscriptionPlanForAccountStubbed",
-        errors: { "401": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkMarketplacePurchase),
+              checkResponse(response.data, checkMarketplacePurchase),
               "MarketplacePurchase",
             ) as MarketplacePurchase,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -266,12 +262,10 @@ export interface AppsListPlansStubbedParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function appsListPlansStubbed(
   config: ClientConfig,
@@ -284,7 +278,7 @@ export function appsListPlansStubbed(
         method: "GET",
         path: `/marketplace_listing/stubbed/plans`,
         operationId: "appsListPlansStubbed",
-        errors: { "401": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -293,19 +287,19 @@ export function appsListPlansStubbed(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMarketplaceListingPlan);
               }),
               "MarketplaceListingPlan",
             ) as MarketplaceListingPlan[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -337,12 +331,10 @@ export interface AppsListAccountsForPlanStubbedParams {
  *   without the `sort` parameter.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function appsListAccountsForPlanStubbed(
   config: ClientConfig,
@@ -355,7 +347,7 @@ export function appsListAccountsForPlanStubbed(
         method: "GET",
         path: `/marketplace_listing/stubbed/plans/${encodePathSegment(planId, "plan_id")}/accounts`,
         operationId: "appsListAccountsForPlanStubbed",
-        errors: { "401": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -366,19 +358,19 @@ export function appsListAccountsForPlanStubbed(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkMarketplacePurchase);
               }),
               "MarketplacePurchase",
             ) as MarketplacePurchase[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

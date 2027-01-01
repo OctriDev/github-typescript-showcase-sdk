@@ -2,7 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./reactions/reactions";
-export * from "./reactions/createForRelease";
+export * from "./reactions/deleteForRelease";
 import type { ClientConfig, RequestOptions } from "../client";
 
 import type {
@@ -10,6 +10,7 @@ import type {
   ReactionsCreateForIssueCommentParams,
   ReactionsCreateForIssueParams,
   ReactionsCreateForPullRequestReviewCommentParams,
+  ReactionsCreateForReleaseParams,
   ReactionsDeleteForCommitCommentParams,
   ReactionsDeleteForIssueCommentParams,
   ReactionsDeleteForIssueParams,
@@ -25,6 +26,7 @@ import {
   reactionsCreateForIssue,
   reactionsCreateForIssueComment,
   reactionsCreateForPullRequestReviewComment,
+  reactionsCreateForRelease,
   reactionsDeleteForCommitComment,
   reactionsDeleteForIssue,
   reactionsDeleteForIssueComment,
@@ -35,11 +37,8 @@ import {
   reactionsListForPullRequestReviewComment,
   reactionsListForRelease,
 } from "./reactions/reactions";
-import type {
-  ReactionsCreateForReleaseParams,
-  ReactionsDeleteForReleaseParams,
-} from "./reactions/createForRelease";
-import { reactionsCreateForRelease, reactionsDeleteForRelease } from "./reactions/createForRelease";
+import type { ReactionsDeleteForReleaseParams } from "./reactions/deleteForRelease";
+import { reactionsDeleteForRelease } from "./reactions/deleteForRelease";
 
 export class ReactionsNamespace {
   constructor(private readonly _config: ClientConfig) {}

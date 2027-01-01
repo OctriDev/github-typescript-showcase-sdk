@@ -67,9 +67,6 @@ export interface GlobalAdvisory {
    * The URL of the advisory's source code.
    */
   sourceCodeLocation: string | null;
-  /**
-   * Required array value serialized in the `identifiers` wire field.
-   */
   identifiers:
     | {
         /**
@@ -83,9 +80,6 @@ export interface GlobalAdvisory {
         [key: string]: any;
       }[]
     | null;
-  /**
-   * Required array value serialized in the `references` wire field.
-   */
   references: string[] | null;
   /**
    * The date and time of when the advisory was published, in ISO 8601 format.
@@ -112,9 +106,6 @@ export interface GlobalAdvisory {
    * The products and respective version ranges affected by the advisory.
    */
   vulnerabilities: Vulnerability[] | null;
-  /**
-   * Required object value serialized in the `cvss` wire field.
-   */
   cvss: {
     /**
      * The CVSS vector.
@@ -126,17 +117,11 @@ export interface GlobalAdvisory {
     score: number | null;
     [key: string]: any;
   } | null;
-  /**
-   * Optional object value serialized in the `cvss_severities` wire field.
-   */
   cvssSeverities?: CvssSeverities | null;
   /**
    * The EPSS scores as calculated by the [Exploit Prediction Scoring System](https://www.first.org/epss).
    */
   epss?: SecurityAdvisoryEpss | null;
-  /**
-   * Required array value serialized in the `cwes` wire field.
-   */
   cwes:
     | {
         /**
@@ -252,9 +237,6 @@ export interface RepositoryAdvisory {
    * The publisher of the advisory.
    */
   publisher: SimpleUser | null;
-  /**
-   * Required array value serialized in the `identifiers` wire field.
-   */
   identifiers: {
     /**
      * The type of identifier.
@@ -290,9 +272,6 @@ export interface RepositoryAdvisory {
    * The date and time of when the advisory was withdrawn, in ISO 8601 format.
    */
   withdrawnAt: string | null;
-  /**
-   * Required object value serialized in the `submission` wire field.
-   */
   submission: {
     /**
      * Whether a private vulnerability report was accepted by the repository's administrators.
@@ -300,13 +279,7 @@ export interface RepositoryAdvisory {
     accepted: boolean;
     [key: string]: any;
   } | null;
-  /**
-   * Required array value serialized in the `vulnerabilities` wire field.
-   */
   vulnerabilities: RepositoryAdvisoryVulnerability[] | null;
-  /**
-   * Required object value serialized in the `cvss` wire field.
-   */
   cvss: {
     /**
      * The CVSS vector.
@@ -318,13 +291,7 @@ export interface RepositoryAdvisory {
     score: number | null;
     [key: string]: any;
   } | null;
-  /**
-   * Optional object value serialized in the `cvss_severities` wire field.
-   */
   cvssSeverities?: CvssSeverities | null;
-  /**
-   * Required array value serialized in the `cwes` wire field.
-   */
   cwes:
     | {
         /**
@@ -342,9 +309,6 @@ export interface RepositoryAdvisory {
    * A list of only the CWE IDs.
    */
   cweIds: string[] | null;
-  /**
-   * Required array value serialized in the `credits` wire field.
-   */
   credits:
     | {
         /**
@@ -358,9 +322,6 @@ export interface RepositoryAdvisory {
         [key: string]: any;
       }[]
     | null;
-  /**
-   * Required array value serialized in the `credits_detailed` wire field.
-   */
   creditsDetailed: RepositoryAdvisoryCredit[] | null;
   /**
    * A list of users that collaborate on the advisory.
@@ -451,29 +412,11 @@ export const checkRepositoryAdvisoryCredit: ResponseCheck = (value, path) => {
  * The description does not answer the repository's report template.
  */
 export interface RepositoryAdvisoryDescriptionValidationError {
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
-  /**
-   * Required `string` value serialized in the `documentation_url` wire field.
-   */
   documentationUrl: string;
-  /**
-   * Optional array value serialized in the `errors` wire field.
-   */
   errors?: {
-    /**
-     * Optional `string` value serialized in the `resource` wire field.
-     */
     resource?: string;
-    /**
-     * Optional `string` value serialized in the `field` wire field.
-     */
     field?: string;
-    /**
-     * Optional `string` value serialized in the `message` wire field.
-     */
     message?: string;
     /**
      * A machine-readable identifier for the problem. `missing_section`, `empty_section`,
@@ -482,13 +425,7 @@ export interface RepositoryAdvisoryDescriptionValidationError {
      * failures on this endpoint.
      */
     code: string;
-    /**
-     * Optional `integer` value serialized in the `index` wire field.
-     */
     index?: number;
-    /**
-     * Optional API value serialized in the `value` wire field.
-     */
     value?: string | number | string[] | null;
     /**
      * The report template section the violation concerns.

@@ -41,22 +41,22 @@ export function actionsGetCustomOidcSubClaimForRepo(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/oidc/customization/sub`,
         operationId: "actionsGetCustomOidcSubClaimForRepo",
-        errors: { "400": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOidcCustomSubRepo),
+              checkResponse(response.data, checkOidcCustomSubRepo),
               "OidcCustomSubRepo",
             ) as OidcCustomSubRepo,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -121,6 +121,6 @@ export function actionsSetCustomOidcSubClaimForRepo(
         },
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

@@ -3,9 +3,6 @@
 
 import type { CodeScanningAnalysisSarifId } from "./code-scanning-code-scanning-analysis";
 
-/**
- * Typed representation of the `CodeScanningSarifsReceipt` API schema.
- */
 export interface CodeScanningSarifsReceipt {
   /**
    * An identifier for the upload.
@@ -20,9 +17,6 @@ export interface CodeScanningSarifsReceipt {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `CodeScanningSarifsStatus` API schema.
- */
 export interface CodeScanningSarifsStatus {
   /**
    * `pending` files have not yet been processed, while `complete` means results from the SARIF have

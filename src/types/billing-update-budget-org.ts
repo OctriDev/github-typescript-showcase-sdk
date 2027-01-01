@@ -3,17 +3,11 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `UpdateBudget` API schema.
- */
 export interface UpdateBudget {
   /**
    * A message indicating the result of the update operation
    */
   message: string;
-  /**
-   * Required object value serialized in the `budget` wire field.
-   */
   budget: {
     /**
      * ID of the budget.
@@ -75,9 +69,6 @@ export interface UpdateBudget {
      * @example "ProductPricing"
      */
     budgetType?: "ProductPricing" | (string & {}) | "SkuPricing" | (string & {});
-    /**
-     * Optional object value serialized in the `budget_alerting` wire field.
-     */
     budgetAlerting?: {
       /**
        * Whether alerts are enabled for this budget. Ignored for user-scope as alerting is always disabled for them.

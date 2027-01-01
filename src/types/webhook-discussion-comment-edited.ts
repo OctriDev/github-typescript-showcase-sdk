@@ -11,35 +11,20 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksComment } from "./webhooks-comment";
+import type { WebhooksComment } from "./webhooks-shared";
 
 /**
- * Typed representation of the `WebhookDiscussionCommentEdited` API schema.
+ * discussion_comment edited event
  */
 export interface WebhookDiscussionCommentEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Required object value serialized in the `body` wire field.
-     */
     body: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string;
       [key: string]: any;
     };
     [key: string]: any;
   };
-  /**
-   * Required object value serialized in the `comment` wire field.
-   */
   comment: WebhooksComment;
   /**
    * A Discussion in a repository.

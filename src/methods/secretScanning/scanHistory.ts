@@ -44,18 +44,18 @@ export function secretScanningGetScanHistory(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/secret-scanning/scan-history`,
         operationId: "secretScanningGetScanHistory",
-        errors: { "503": "ServiceUnavailable" },
+        errors: "ServiceUnavailable",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(_resp.data, "SecretScanningScanHistory") as SecretScanningScanHistory,
+          response,
+          () => fromWire(response.data, "SecretScanningScanHistory") as SecretScanningScanHistory,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

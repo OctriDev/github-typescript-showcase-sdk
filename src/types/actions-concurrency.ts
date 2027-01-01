@@ -16,13 +16,7 @@ export interface ConcurrencyGroup {
    * API URL for this concurrency group.
    */
   groupUrl: string;
-  /**
-   * Required `integer` value serialized in the `total_count` wire field.
-   */
   totalCount: number;
-  /**
-   * Required array value serialized in the `group_members` wire field.
-   */
   groupMembers: {
     /**
      * The ID of the workflow run.
@@ -56,9 +50,6 @@ export interface ConcurrencyGroup {
      * Web URL for the job.
      */
     jobHtmlUrl?: string | null;
-    /**
-     * Required enumerated value serialized in the `status` wire field.
-     */
     status: "in_progress" | "pending" | (string & {});
     [key: string]: any;
   }[];
@@ -78,13 +69,7 @@ export const checkConcurrencyGroup: ResponseCheck = (value, path) => {
  * A list of active concurrency groups for a repository.
  */
 export interface ConcurrencyGroupList {
-  /**
-   * Required `integer` value serialized in the `total_count` wire field.
-   */
   totalCount: number;
-  /**
-   * Required array value serialized in the `concurrency_groups` wire field.
-   */
   concurrencyGroups: {
     /**
      * The name of the concurrency group.
@@ -94,9 +79,6 @@ export interface ConcurrencyGroupList {
      * API URL for this concurrency group.
      */
     groupUrl: string;
-    /**
-     * Required `date-time`-formatted value serialized in the `last_acquired_at` wire field.
-     */
     lastAcquiredAt: string | null;
     [key: string]: any;
   }[];
@@ -124,9 +106,6 @@ export interface ConcurrencyGroupRunList {
    * the run has already released its lease in that group).
    */
   totalCount: number;
-  /**
-   * Required array value serialized in the `concurrency_groups` wire field.
-   */
   concurrencyGroups: {
     /**
      * The name of the concurrency group.
@@ -186,9 +165,6 @@ export interface ConcurrencyGroupRunList {
        * Web URL for the job.
        */
       jobHtmlUrl?: string | null;
-      /**
-       * Required enumerated value serialized in the `status` wire field.
-       */
       status: "in_progress" | "pending" | (string & {});
       [key: string]: any;
     }[];

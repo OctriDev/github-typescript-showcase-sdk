@@ -9,23 +9,14 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksRelease } from "./webhooks-previous-marketplace-purchase";
+import type { WebhooksRelease } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookReleaseEdited` API schema.
+ * release edited event
  */
 export interface WebhookReleaseEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Optional object value serialized in the `body` wire field.
-     */
     body?: {
       /**
        * The previous version of the body if the action was `edited`.
@@ -33,9 +24,6 @@ export interface WebhookReleaseEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `name` wire field.
-     */
     name?: {
       /**
        * The previous version of the name if the action was `edited`.
@@ -43,9 +31,6 @@ export interface WebhookReleaseEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `tag_name` wire field.
-     */
     tagName?: {
       /**
        * The previous version of the tag_name if the action was `edited`.
@@ -53,9 +38,6 @@ export interface WebhookReleaseEdited {
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `make_latest` wire field.
-     */
     makeLatest?: {
       /**
        * Whether this release was explicitly `edited` to be the latest.

@@ -50,17 +50,15 @@ export interface SecretScanningListOrgCustomPatternsParams {
  * @param sort - The property to sort the results by.
  * @param direction - The direction to sort the results by.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function secretScanningListOrgCustomPatterns(
   config: ClientConfig,
@@ -81,7 +79,7 @@ export function secretScanningListOrgCustomPatterns(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/secret-scanning/custom-patterns`,
         operationId: "secretScanningListOrgCustomPatterns",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -94,19 +92,19 @@ export function secretScanningListOrgCustomPatterns(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSecretScanningCustomPattern);
               }),
               "SecretScanningCustomPattern",
             ) as SecretScanningCustomPattern[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -168,12 +166,12 @@ export function secretScanningBulkCreateOrgCustomPatterns(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkItems(value, path, "created_patterns", checkSecretScanningCustomPattern);
             }),
             "secretScanningBulkCreateOrgCustomPatterns response",
@@ -225,12 +223,7 @@ export function secretScanningBulkDeleteOrgCustomPatterns(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/secret-scanning/custom-patterns`,
         operationId: "secretScanningBulkDeleteOrgCustomPatterns",
-        errors: {
-          "400": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "412": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -308,17 +301,17 @@ export function secretScanningUpdateOrgCustomPattern(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSecretScanningCustomPattern),
+              checkResponse(response.data, checkSecretScanningCustomPattern),
               "SecretScanningCustomPattern",
             ) as SecretScanningCustomPattern,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -353,17 +346,15 @@ export interface SecretScanningListRepoCustomPatternsParams {
  * @param sort - The property to sort the results by.
  * @param direction - The direction to sort the results by.
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function secretScanningListRepoCustomPatterns(
   config: ClientConfig,
@@ -385,7 +376,7 @@ export function secretScanningListRepoCustomPatterns(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/secret-scanning/custom-patterns`,
         operationId: "secretScanningListRepoCustomPatterns",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -398,19 +389,19 @@ export function secretScanningListRepoCustomPatterns(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSecretScanningCustomPattern);
               }),
               "SecretScanningCustomPattern",
             ) as SecretScanningCustomPattern[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -479,12 +470,12 @@ export function secretScanningBulkCreateRepoCustomPatterns(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkItems(value, path, "created_patterns", checkSecretScanningCustomPattern);
             }),
             "secretScanningBulkCreateRepoCustomPatterns response",
@@ -544,12 +535,7 @@ export function secretScanningBulkDeleteRepoCustomPatterns(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/secret-scanning/custom-patterns`,
         operationId: "secretScanningBulkDeleteRepoCustomPatterns",
-        errors: {
-          "400": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "412": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -635,17 +621,17 @@ export function secretScanningUpdateRepoCustomPattern(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkSecretScanningCustomPattern),
+              checkResponse(response.data, checkSecretScanningCustomPattern),
               "SecretScanningCustomPattern",
             ) as SecretScanningCustomPattern,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

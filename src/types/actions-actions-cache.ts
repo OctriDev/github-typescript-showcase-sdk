@@ -18,44 +18,30 @@ export interface ActionsCacheList {
    */
   actionsCaches: {
     /**
-     * Optional `integer` value serialized in the `id` wire field.
-     *
      * @example 2
      */
     id?: number;
     /**
-     * Optional `string` value serialized in the `ref` wire field.
-     *
      * @example "refs/heads/main"
      */
     ref?: string;
     /**
-     * Optional `string` value serialized in the `key` wire field.
-     *
      * @example "Linux-node-958aff96db2d75d67787d1e634ae70b659de937b"
      */
     key?: string;
     /**
-     * Optional `string` value serialized in the `version` wire field.
-     *
      * @example "73885106f58cc52a7df9ec4d4a5622a5614813162cb516c759a30af6bf56e6f0"
      */
     version?: string;
     /**
-     * Optional `date-time`-formatted value serialized in the `last_accessed_at` wire field.
-     *
      * @example "2019-01-24T22:45:36.000Z"
      */
     lastAccessedAt?: string;
     /**
-     * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-     *
      * @example "2019-01-24T22:45:36.000Z"
      */
     createdAt?: string;
     /**
-     * Optional `integer` value serialized in the `size_in_bytes` wire field.
-     *
      * @example 1024
      */
     sizeInBytes?: number;
@@ -177,9 +163,6 @@ export const checkActionsCacheUsageByRepository: ResponseCheck = (value, path) =
   requireFields(value, path, ["full_name", "active_caches_size_in_bytes", "active_caches_count"]);
 };
 
-/**
- * Typed representation of the `ActionsCacheUsageOrgEnterprise` API schema.
- */
 export interface ActionsCacheUsageOrgEnterprise {
   /**
    * The count of active caches across all repositories of an enterprise or an organization.

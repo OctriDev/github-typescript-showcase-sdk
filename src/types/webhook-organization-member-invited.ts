@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksUser } from "./webhooks-user";
 
 /**
- * Typed representation of the `WebhookOrganizationMemberInvited` API schema.
+ * organization member_invited event
  */
 export interface WebhookOrganizationMemberInvited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "member_invited" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -35,143 +32,44 @@ export interface WebhookOrganizationMemberInvited {
    * The invitation for the user or email if the action is `member_invited`.
    */
   invitation: {
-    /**
-     * Required `date-time`-formatted value serialized in the `created_at` wire field.
-     */
     createdAt: string;
-    /**
-     * Required `string` value serialized in the `email` wire field.
-     */
     email: string | null;
-    /**
-     * Required `date-time`-formatted value serialized in the `failed_at` wire field.
-     */
     failedAt: string | null;
-    /**
-     * Required `string` value serialized in the `failed_reason` wire field.
-     */
     failedReason: string | null;
-    /**
-     * Required `number` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required `uri`-formatted value serialized in the `invitation_teams_url` wire field.
-     */
     invitationTeamsUrl: string;
     /**
-     * Required object value serialized in the `inviter` wire field.
+     * User
      */
     inviter: {
-      /**
-       * Optional `uri`-formatted value serialized in the `avatar_url` wire field.
-       */
       avatarUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `deleted` wire field.
-       */
       deleted?: boolean;
-      /**
-       * Optional `string` value serialized in the `email` wire field.
-       */
       email?: string | null;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `events_url` wire field.
-       */
       eventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `followers_url` wire field.
-       */
       followersUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `following_url` wire field.
-       */
       followingUrl?: string;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `gists_url` wire field.
-       */
       gistsUrl?: string;
-      /**
-       * Optional `string` value serialized in the `gravatar_id` wire field.
-       */
       gravatarId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `html_url` wire field.
-       */
       htmlUrl?: string;
-      /**
-       * Required `integer` value serialized in the `id` wire field.
-       */
       id: number;
-      /**
-       * Required `string` value serialized in the `login` wire field.
-       */
       login: string;
-      /**
-       * Optional `string` value serialized in the `name` wire field.
-       */
       name?: string;
-      /**
-       * Optional `string` value serialized in the `node_id` wire field.
-       */
       nodeId?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `organizations_url` wire field.
-       */
       organizationsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `received_events_url` wire field.
-       */
       receivedEventsUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `repos_url` wire field.
-       */
       reposUrl?: string;
-      /**
-       * Optional `boolean` value serialized in the `site_admin` wire field.
-       */
       siteAdmin?: boolean;
-      /**
-       * Optional `uri-template`-formatted value serialized in the `starred_url` wire field.
-       */
       starredUrl?: string;
-      /**
-       * Optional `uri`-formatted value serialized in the `subscriptions_url` wire field.
-       */
       subscriptionsUrl?: string;
-      /**
-       * Optional enumerated value serialized in the `type` wire field.
-       */
       type?: "Bot" | "User" | "Organization" | (string & {});
-      /**
-       * Optional `uri`-formatted value serialized in the `url` wire field.
-       */
       url?: string;
-      /**
-       * Optional `string` value serialized in the `user_view_type` wire field.
-       */
       userViewType?: string;
       [key: string]: any;
     } | null;
-    /**
-     * Required `string` value serialized in the `login` wire field.
-     */
     login: string | null;
-    /**
-     * Required `string` value serialized in the `node_id` wire field.
-     */
     nodeId: string;
-    /**
-     * Required `string` value serialized in the `role` wire field.
-     */
     role: string;
-    /**
-     * Required `number` value serialized in the `team_count` wire field.
-     */
     teamCount: number;
-    /**
-     * Optional `string` value serialized in the `invitation_source` wire field.
-     */
     invitationSource?: string;
     [key: string]: any;
   };
@@ -190,7 +88,7 @@ export interface WebhookOrganizationMemberInvited {
    */
   sender: SimpleUser;
   /**
-   * Optional object value serialized in the `user` wire field.
+   * User
    */
   user?: WebhooksUser | null;
   [key: string]: any;

@@ -54,22 +54,22 @@ export function orgsGet(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}`,
         operationId: "orgsGet",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrganizationFull),
+              checkResponse(response.data, checkOrganizationFull),
               "OrganizationFull",
             ) as OrganizationFull,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -161,22 +161,19 @@ export interface OrgsUpdateParams {
  *   associated with an enterprise account using GitHub Enterprise Cloud or GitHub
  *   Enterprise Server 2.20+. For more information, see "[Restricting repository
  *   creation in your
- *   organization](https://docs.github.com/github/setting-up-and-managing-organizat
- *   ions-and-teams/restricting-repository-creation-in-your-organization)" in the
- *   GitHub Help documentation.
+ *   organization](https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/restricting-repository-creation-in-your-organization)"
+ *   in the GitHub Help documentation.
  * @param membersCanCreatePrivateRepositories - Whether organization members can
  *   create private repositories, which are visible to organization members with
  *   permission. For more information, see "[Restricting repository creation in
  *   your
- *   organization](https://docs.github.com/github/setting-up-and-managing-organizat
- *   ions-and-teams/restricting-repository-creation-in-your-organization)" in the
- *   GitHub Help documentation.
+ *   organization](https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/restricting-repository-creation-in-your-organization)"
+ *   in the GitHub Help documentation.
  * @param membersCanCreatePublicRepositories - Whether organization members can
  *   create public repositories, which are visible to anyone. For more information,
  *   see "[Restricting repository creation in your
- *   organization](https://docs.github.com/github/setting-up-and-managing-organizat
- *   ions-and-teams/restricting-repository-creation-in-your-organization)" in the
- *   GitHub Help documentation.
+ *   organization](https://docs.github.com/github/setting-up-and-managing-organizations-and-teams/restricting-repository-creation-in-your-organization)"
+ *   in the GitHub Help documentation.
  * @param membersAllowedRepositoryCreationType - Specifies which types of
  *   repositories non-admin organization members can create. `private` is only
  *   available to repositories that are part of an organization on GitHub
@@ -203,9 +200,8 @@ export interface OrgsUpdateParams {
  *   parameter, you must have admin permissions for the repository or be an owner
  *   or security manager for the organization that owns the repository. For more
  *   information, see "[Managing security managers in your
- *   organization](https://docs.github.com/organizations/managing-peoples-access-to
- *   -your-organization-with-roles/managing-security-managers-in-your-organization)
- *   ." You can check which security and analysis features are currently enabled by
+ *   organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+ *   You can check which security and analysis features are currently enabled by
  *   using a `GET /orgs/{org}` request.
  * @param dependabotAlertsEnabledForNewRepositories - **Endpoint closing down
  *   notice.** Please use [code security
@@ -215,9 +211,8 @@ export interface OrgsUpdateParams {
  *   parameter, you must have admin permissions for the repository or be an owner
  *   or security manager for the organization that owns the repository. For more
  *   information, see "[Managing security managers in your
- *   organization](https://docs.github.com/organizations/managing-peoples-access-to
- *   -your-organization-with-roles/managing-security-managers-in-your-organization)
- *   ." You can check which security and analysis features are currently enabled by
+ *   organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+ *   You can check which security and analysis features are currently enabled by
  *   using a `GET /orgs/{org}` request.
  * @param dependabotSecurityUpdatesEnabledForNewRepositories - **Endpoint closing
  *   down notice.** Please use [code security
@@ -227,9 +222,8 @@ export interface OrgsUpdateParams {
  *   parameter, you must have admin permissions for the repository or be an owner
  *   or security manager for the organization that owns the repository. For more
  *   information, see "[Managing security managers in your
- *   organization](https://docs.github.com/organizations/managing-peoples-access-to
- *   -your-organization-with-roles/managing-security-managers-in-your-organization)
- *   ." You can check which security and analysis features are currently enabled by
+ *   organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+ *   You can check which security and analysis features are currently enabled by
  *   using a `GET /orgs/{org}` request.
  * @param dependencyGraphEnabledForNewRepositories - **Endpoint closing down
  *   notice.** Please use [code security
@@ -239,9 +233,8 @@ export interface OrgsUpdateParams {
  *   parameter, you must have admin permissions for the repository or be an owner
  *   or security manager for the organization that owns the repository. For more
  *   information, see "[Managing security managers in your
- *   organization](https://docs.github.com/organizations/managing-peoples-access-to
- *   -your-organization-with-roles/managing-security-managers-in-your-organization)
- *   ." You can check which security and analysis features are currently enabled by
+ *   organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+ *   You can check which security and analysis features are currently enabled by
  *   using a `GET /orgs/{org}` request.
  * @param secretScanningEnabledForNewRepositories - **Endpoint closing down
  *   notice.** Please use [code security
@@ -251,9 +244,8 @@ export interface OrgsUpdateParams {
  *   must have admin permissions for the repository or be an owner or security
  *   manager for the organization that owns the repository. For more information,
  *   see "[Managing security managers in your
- *   organization](https://docs.github.com/organizations/managing-peoples-access-to
- *   -your-organization-with-roles/managing-security-managers-in-your-organization)
- *   ." You can check which security and analysis features are currently enabled by
+ *   organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+ *   You can check which security and analysis features are currently enabled by
  *   using a `GET /orgs/{org}` request.
  * @param secretScanningPushProtectionEnabledForNewRepositories - **Endpoint
  *   closing down notice.** Please use [code security
@@ -263,9 +255,8 @@ export interface OrgsUpdateParams {
  *   this parameter, you must have admin permissions for the repository or be an
  *   owner or security manager for the organization that owns the repository. For
  *   more information, see "[Managing security managers in your
- *   organization](https://docs.github.com/organizations/managing-peoples-access-to
- *   -your-organization-with-roles/managing-security-managers-in-your-organization)
- *   ." You can check which security and analysis features are currently enabled by
+ *   organization](https://docs.github.com/organizations/managing-peoples-access-to-your-organization-with-roles/managing-security-managers-in-your-organization)."
+ *   You can check which security and analysis features are currently enabled by
  *   using a `GET /orgs/{org}` request.
  * @param secretScanningPushProtectionCustomLinkEnabled - Whether a custom link
  *   is shown to contributors who are blocked from pushing a secret by push
@@ -361,17 +352,17 @@ export function orgsUpdate(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrganizationFull),
+              checkResponse(response.data, checkOrganizationFull),
               "OrganizationFull",
             ) as OrganizationFull,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -400,12 +391,12 @@ export function orgsDelete(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}`,
         operationId: "orgsDelete",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -497,12 +488,10 @@ export interface OrgsListMembershipsForAuthenticatedUserParams {
  *   specified, the API returns both active and pending memberships.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function orgsListMembershipsForAuthenticatedUser(
   config: ClientConfig,
@@ -525,19 +514,19 @@ export function orgsListMembershipsForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOrgMembership);
               }),
               "OrgMembership",
             ) as OrgMembership[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -567,22 +556,22 @@ export function orgsGetMembershipForAuthenticatedUser(
         method: "GET",
         path: `/user/memberships/orgs/${encodePathSegment(org, "org")}`,
         operationId: "orgsGetMembershipForAuthenticatedUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrgMembership),
+              checkResponse(response.data, checkOrgMembership),
               "OrgMembership",
             ) as OrgMembership,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -622,17 +611,17 @@ export function orgsUpdateMembershipForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrgMembership),
+              checkResponse(response.data, checkOrgMembership),
               "OrgMembership",
             ) as OrgMembership,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -655,12 +644,10 @@ export interface OrgsListForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function orgsListForAuthenticatedUser(
   config: ClientConfig,
@@ -673,7 +660,7 @@ export function orgsListForAuthenticatedUser(
         method: "GET",
         path: `/user/orgs`,
         operationId: "orgsListForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -682,19 +669,19 @@ export function orgsListForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOrganizationSimple);
               }),
               "OrganizationSimple",
             ) as OrganizationSimple[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -717,12 +704,10 @@ export interface OrgsListForUserParams {
  * @param username - The handle for the GitHub user account.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function orgsListForUser(
   config: ClientConfig,
@@ -743,19 +728,19 @@ export function orgsListForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkOrganizationSimple);
               }),
               "OrganizationSimple",
             ) as OrganizationSimple[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

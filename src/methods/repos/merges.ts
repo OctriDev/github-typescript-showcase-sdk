@@ -62,13 +62,13 @@ export function reposMerge(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCommit), "Commit") as Commit,
+          response,
+          () => fromWire(checkResponse(response.data, checkCommit), "Commit") as Commit,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

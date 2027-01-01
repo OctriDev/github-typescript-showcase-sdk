@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookCustomPropertyValuesUpdated` API schema.
+ * Custom property values updated event
  */
 export interface WebhookCustomPropertyValuesUpdated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "updated" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

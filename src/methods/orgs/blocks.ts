@@ -30,12 +30,10 @@ export interface OrgsListBlockedUsersParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function orgsListBlockedUsers(
   config: ClientConfig,
@@ -56,19 +54,19 @@ export function orgsListBlockedUsers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -99,7 +97,7 @@ export function orgsCheckBlockedUser(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/blocks/${encodePathSegment(username, "username")}`,
         operationId: "orgsCheckBlockedUser",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -132,7 +130,7 @@ export function orgsBlockUser(
         method: "PUT",
         path: `/orgs/${encodePathSegment(org, "org")}/blocks/${encodePathSegment(username, "username")}`,
         operationId: "orgsBlockUser",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

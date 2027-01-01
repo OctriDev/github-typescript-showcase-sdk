@@ -30,12 +30,10 @@ export interface CodespacesListInOrganizationParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function codespacesListInOrganization(
   config: ClientConfig,
@@ -56,12 +54,7 @@ export function codespacesListInOrganization(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/codespaces`,
         operationId: "codespacesListInOrganization",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -70,12 +63,12 @@ export function codespacesListInOrganization(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "codespaces"]);
               checkItems(value, path, "codespaces", checkCodespace);
             }),
@@ -107,12 +100,10 @@ export interface CodespacesGetCodespacesForUserInOrgParams {
  * @param username - The handle for the GitHub user account.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function codespacesGetCodespacesForUserInOrg(
   config: ClientConfig,
@@ -133,12 +124,7 @@ export function codespacesGetCodespacesForUserInOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/members/${encodePathSegment(username, "username")}/codespaces`,
         operationId: "codespacesGetCodespacesForUserInOrg",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -147,12 +133,12 @@ export function codespacesGetCodespacesForUserInOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "codespaces"]);
               checkItems(value, path, "codespaces", checkCodespace);
             }),
@@ -192,17 +178,12 @@ export function codespacesDeleteFromOrganization(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/members/${encodePathSegment(username, "username")}/codespaces/${encodePathSegment(codespaceName, "codespace_name")}`,
         operationId: "codespacesDeleteFromOrganization",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -225,12 +206,10 @@ export interface CodespacesListInRepositoryForAuthenticatedUserParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function codespacesListInRepositoryForAuthenticatedUser(
   config: ClientConfig,
@@ -251,12 +230,7 @@ export function codespacesListInRepositoryForAuthenticatedUser(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/codespaces`,
         operationId: "codespacesListInRepositoryForAuthenticatedUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -265,12 +239,12 @@ export function codespacesListInRepositoryForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "codespaces"]);
               checkItems(value, path, "codespaces", checkCodespace);
             }),
@@ -385,13 +359,13 @@ export function codespacesCreateWithRepoForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCodespace), "Codespace") as Codespace,
+          response,
+          () => fromWire(checkResponse(response.data, checkCodespace), "Codespace") as Codespace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -492,13 +466,13 @@ export function codespacesCreateWithPrForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCodespace), "Codespace") as Codespace,
+          response,
+          () => fromWire(checkResponse(response.data, checkCodespace), "Codespace") as Codespace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -516,12 +490,10 @@ export interface CodespacesListForAuthenticatedUserParams {
  *
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param repositoryId - ID of the Repository to filter on
  */
 export function codespacesListForAuthenticatedUser(
@@ -543,12 +515,7 @@ export function codespacesListForAuthenticatedUser(
         method: "GET",
         path: `/user/codespaces`,
         operationId: "codespacesListForAuthenticatedUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -558,12 +525,12 @@ export function codespacesListForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "codespaces"]);
               checkItems(value, path, "codespaces", checkCodespace);
             }),
@@ -703,13 +670,13 @@ export function codespacesCreateForAuthenticatedUser(
         body: toWire(body, "codespacesCreateForAuthenticatedUser body"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCodespace), "Codespace") as Codespace,
+          response,
+          () => fromWire(checkResponse(response.data, checkCodespace), "Codespace") as Codespace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -736,23 +703,18 @@ export function codespacesGetForAuthenticatedUser(
         method: "GET",
         path: `/user/codespaces/${encodePathSegment(codespaceName, "codespace_name")}`,
         operationId: "codespacesGetForAuthenticatedUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCodespace), "Codespace") as Codespace,
+          response,
+          () => fromWire(checkResponse(response.data, checkCodespace), "Codespace") as Codespace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -797,7 +759,7 @@ export function codespacesUpdateForAuthenticatedUser(
         method: "PATCH",
         path: `/user/codespaces/${encodePathSegment(codespaceName, "codespace_name")}`,
         operationId: "codespacesUpdateForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -808,13 +770,13 @@ export function codespacesUpdateForAuthenticatedUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkCodespace), "Codespace") as Codespace,
+          response,
+          () => fromWire(checkResponse(response.data, checkCodespace), "Codespace") as Codespace,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -841,16 +803,11 @@ export function codespacesDeleteForAuthenticatedUser(
         method: "DELETE",
         path: `/user/codespaces/${encodePathSegment(codespaceName, "codespace_name")}`,
         operationId: "codespacesDeleteForAuthenticatedUser",
-        errors: {
-          "401": "BasicError",
-          "403": "BasicError",
-          "404": "BasicError",
-          "500": "BasicError",
-        },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

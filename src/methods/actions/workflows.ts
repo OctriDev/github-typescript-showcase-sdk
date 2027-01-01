@@ -42,12 +42,10 @@ export interface ActionsListRepoWorkflowsParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListRepoWorkflows(
   config: ClientConfig,
@@ -76,12 +74,12 @@ export function actionsListRepoWorkflows(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "workflows"]);
               checkItems(value, path, "workflows", checkWorkflow);
             }),
@@ -129,13 +127,13 @@ export function actionsGetWorkflow(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkWorkflow), "Workflow") as Workflow,
+          response,
+          () => fromWire(checkResponse(response.data, checkWorkflow), "Workflow") as Workflow,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -238,17 +236,17 @@ export function actionsCreateWorkflowDispatch(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkWorkflowDispatchResponse),
+              checkResponse(response.data, checkWorkflowDispatchResponse),
               "WorkflowDispatchResponse",
             ) as WorkflowDispatchResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -344,24 +342,20 @@ export interface ActionsListWorkflowRunsParams {
  * @param event - Returns workflow run triggered by the event you specify. For
  *   example, `push`, `pull_request` or `issue`. For more information, see "[Events
  *   that trigger
- *   workflows](https://docs.github.com/actions/automating-your-workflow-with-githu
- *   b-actions/events-that-trigger-workflows)."
+ *   workflows](https://docs.github.com/actions/automating-your-workflow-with-github-actions/events-that-trigger-workflows)."
  * @param status - Returns workflow runs with the check run `status` or
  *   `conclusion` that you specify. For example, a conclusion can be `success` or a
  *   status can be `in_progress`. Only GitHub Actions can set a status of
  *   `waiting`, `pending`, or `requested`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param created - Returns workflow runs created within the given date-time
  *   range. For more information on the syntax, see "[Understanding the search
- *   syntax](https://docs.github.com/search-github/getting-started-with-searching-o
- *   n-github/understanding-the-search-syntax#query-for-dates)."
+ *   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
  * @param excludePullRequests - If `true` pull requests are omitted from the
  *   response (empty array).
  * @param checkSuiteId - Returns workflow runs with the `check_suite_id` that you
@@ -394,7 +388,7 @@ export function actionsListWorkflowRuns(
 }> {
   return sdkPromise(
     async () => {
-      if (created != null) {
+      if (created !== undefined) {
         validateDateTime("created", created);
       }
 
@@ -428,12 +422,12 @@ export function actionsListWorkflowRuns(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "workflow_runs"]);
               checkItems(value, path, "workflow_runs", checkWorkflowRun);
             }),
@@ -491,17 +485,17 @@ export function actionsGetWorkflowUsage(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkWorkflowUsage),
+              checkResponse(response.data, checkWorkflowUsage),
               "WorkflowUsage",
             ) as WorkflowUsage,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

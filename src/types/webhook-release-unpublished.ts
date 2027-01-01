@@ -9,15 +9,12 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksRelease1 } from "./webhooks-release1";
+import type { WebhooksRelease1 } from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookReleaseUnpublished` API schema.
+ * release unpublished event
  */
 export interface WebhookReleaseUnpublished {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "unpublished" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured

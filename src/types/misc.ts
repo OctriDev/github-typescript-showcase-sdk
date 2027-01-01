@@ -7,7 +7,7 @@ import type { PullRequest } from "./pulls-shared";
 
 import type { Integration } from "./shared-integration";
 
-import type { PullRequestMinimal } from "./shared-pull-shared";
+import type { PullRequestMinimal } from "./shared-pull";
 
 import type { SimpleRepository, SimpleUser } from "./shared-simple";
 
@@ -30,14 +30,10 @@ export interface CheckRunWithSimpleCheckSuite {
    */
   checkSuite: SimpleCheckSuite;
   /**
-   * Required `date-time`-formatted value serialized in the `completed_at` wire field.
-   *
    * @example "2018-05-04T01:14:52Z"
    */
   completedAt: string | null;
   /**
-   * Required enumerated value serialized in the `conclusion` wire field.
-   *
    * @example "neutral"
    */
   conclusion:
@@ -59,14 +55,10 @@ export interface CheckRunWithSimpleCheckSuite {
    */
   deployment?: DeploymentSimple;
   /**
-   * Required `string` value serialized in the `details_url` wire field.
-   *
    * @example "https://example.com"
    */
   detailsUrl: string;
   /**
-   * Required `string` value serialized in the `external_id` wire field.
-   *
    * @example "42"
    */
   externalId: string;
@@ -77,8 +69,6 @@ export interface CheckRunWithSimpleCheckSuite {
    */
   headSha: string;
   /**
-   * Required `string` value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/github/hello-world/runs/4"
    */
   htmlUrl: string;
@@ -95,44 +85,19 @@ export interface CheckRunWithSimpleCheckSuite {
    */
   name: string;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDg6Q2hlY2tSdW40"
    */
   nodeId: string;
-  /**
-   * Required object value serialized in the `output` wire field.
-   */
   output: {
-    /**
-     * Required `integer` value serialized in the `annotations_count` wire field.
-     */
     annotationsCount: number;
-    /**
-     * Required `uri`-formatted value serialized in the `annotations_url` wire field.
-     */
     annotationsUrl: string;
-    /**
-     * Required `string` value serialized in the `summary` wire field.
-     */
     summary: string | null;
-    /**
-     * Required `string` value serialized in the `text` wire field.
-     */
     text: string | null;
-    /**
-     * Required `string` value serialized in the `title` wire field.
-     */
     title: string | null;
     [key: string]: any;
   };
-  /**
-   * Required array value serialized in the `pull_requests` wire field.
-   */
   pullRequests: PullRequestMinimal[];
   /**
-   * Required `date-time`-formatted value serialized in the `started_at` wire field.
-   *
    * @example "2018-05-04T01:14:52Z"
    */
   startedAt: string;
@@ -143,8 +108,6 @@ export interface CheckRunWithSimpleCheckSuite {
    */
   status: "queued" | "in_progress" | "completed" | "pending" | (string & {});
   /**
-   * Required `string` value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/github/hello-world/check-runs/4"
    */
   url: string;
@@ -162,8 +125,6 @@ export interface EnterpriseWebhooks {
    */
   description?: string | null;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/enterprises/octo-business"
    */
   htmlUrl: string;
@@ -178,8 +139,6 @@ export interface EnterpriseWebhooks {
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDEwOlJlcG9zaXRvcnkxMjk2MjY5"
    */
   nodeId: string;
@@ -196,20 +155,13 @@ export interface EnterpriseWebhooks {
    */
   slug: string;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   *
    * @example "2019-01-26T19:01:12Z"
    */
   createdAt: string | null;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2019-01-26T19:14:43Z"
    */
   updatedAt: string | null;
-  /**
-   * Required `uri`-formatted value serialized in the `avatar_url` wire field.
-   */
   avatarUrl: string;
   [key: string]: any;
 }
@@ -296,74 +248,50 @@ export interface MergeGroup {
  */
 export interface OrganizationSimpleWebhooks {
   /**
-   * Required `string` value serialized in the `login` wire field.
-   *
    * @example "github"
    */
   login: string;
   /**
-   * Required `integer` value serialized in the `id` wire field.
-   *
    * @example 1
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDEyOk9yZ2FuaXphdGlvbjE="
    */
   nodeId: string;
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/orgs/github"
    */
   url: string;
   /**
-   * Required `uri`-formatted value serialized in the `repos_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/repos"
    */
   reposUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `events_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/events"
    */
   eventsUrl: string;
   /**
-   * Required `string` value serialized in the `hooks_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/hooks"
    */
   hooksUrl: string;
   /**
-   * Required `string` value serialized in the `issues_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/issues"
    */
   issuesUrl: string;
   /**
-   * Required `string` value serialized in the `members_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/members{/member}"
    */
   membersUrl: string;
   /**
-   * Required `string` value serialized in the `public_members_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/public_members{/member}"
    */
   publicMembersUrl: string;
   /**
-   * Required `string` value serialized in the `avatar_url` wire field.
-   *
    * @example "https://github.com/images/error/octocat_happy.gif"
    */
   avatarUrl: string;
   /**
-   * Required `string` value serialized in the `description` wire field.
-   *
    * @example "A great organization"
    */
   description: string | null;
@@ -386,17 +314,8 @@ export interface PersonalAccessTokenRequest {
    * New requested permissions, categorized by type of permission.
    */
   permissionsAdded: {
-    /**
-     * Optional object value serialized in the `organization` wire field.
-     */
     organization?: { [key: string]: string };
-    /**
-     * Optional object value serialized in the `repository` wire field.
-     */
     repository?: { [key: string]: string };
-    /**
-     * Optional object value serialized in the `other` wire field.
-     */
     other?: { [key: string]: string };
     [key: string]: any;
   };
@@ -404,17 +323,8 @@ export interface PersonalAccessTokenRequest {
    * Requested permissions that elevate access for a previously approved request for access, categorized by type of permission.
    */
   permissionsUpgraded: {
-    /**
-     * Optional object value serialized in the `organization` wire field.
-     */
     organization?: { [key: string]: string };
-    /**
-     * Optional object value serialized in the `repository` wire field.
-     */
     repository?: { [key: string]: string };
-    /**
-     * Optional object value serialized in the `other` wire field.
-     */
     other?: { [key: string]: string };
     [key: string]: any;
   };
@@ -422,17 +332,8 @@ export interface PersonalAccessTokenRequest {
    * Permissions requested, categorized by type of permission. This field incorporates `permissions_added` and `permissions_upgraded`.
    */
   permissionsResult: {
-    /**
-     * Optional object value serialized in the `organization` wire field.
-     */
     organization?: { [key: string]: string };
-    /**
-     * Optional object value serialized in the `repository` wire field.
-     */
     repository?: { [key: string]: string };
-    /**
-     * Optional object value serialized in the `other` wire field.
-     */
     other?: { [key: string]: string };
     [key: string]: any;
   };
@@ -449,9 +350,6 @@ export interface PersonalAccessTokenRequest {
    */
   repositories:
     | {
-        /**
-         * Required `string` value serialized in the `full_name` wire field.
-         */
         fullName: string;
         /**
          * Unique identifier of the repository
@@ -461,9 +359,6 @@ export interface PersonalAccessTokenRequest {
          * The name of the repository.
          */
         name: string;
-        /**
-         * Required `string` value serialized in the `node_id` wire field.
-         */
         nodeId: string;
         /**
          * Whether the repository is private or public.

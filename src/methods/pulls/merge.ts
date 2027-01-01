@@ -125,10 +125,10 @@ export function pullsMerge(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkPullRequestMergeResult)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkPullRequestMergeResult)),
+        response.data,
       ),
   );
 }

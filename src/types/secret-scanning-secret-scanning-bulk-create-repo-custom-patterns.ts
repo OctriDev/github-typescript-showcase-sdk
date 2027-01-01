@@ -3,9 +3,6 @@
 
 import type { SecretScanningCustomPatternValidationError } from "./secret-scanning-secret-shared";
 
-/**
- * Typed representation of the `SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError` API schema.
- */
 export interface SecretScanningBulkCreateRepoCustomPatternsUnprocessableEntityError {
   /**
    * A summary message describing the error.

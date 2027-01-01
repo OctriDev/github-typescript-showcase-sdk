@@ -41,19 +41,19 @@ export function orgsListSecurityManagerTeams(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeamSimple);
               }),
               "TeamSimple",
             ) as TeamSimple[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksLabel } from "./webhooks-label";
 
 /**
- * Typed representation of the `WebhookLabelCreated` API schema.
+ * label created event
  */
 export interface WebhookLabelCreated {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "created" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -32,7 +29,7 @@ export interface WebhookLabelCreated {
    */
   installation?: SimpleInstallation;
   /**
-   * Required object value serialized in the `label` wire field.
+   * Label
    */
   label: WebhooksLabel;
   /**

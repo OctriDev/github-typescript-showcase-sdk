@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookWorkflowJobCompleted` API schema.
+ * workflow_job completed event
  */
 export interface WebhookWorkflowJobCompleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "completed" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -45,21 +42,9 @@ export interface WebhookWorkflowJobCompleted {
    * A GitHub user.
    */
   sender: SimpleUser;
-  /**
-   * Required object value serialized in the `workflow_job` wire field.
-   */
   workflowJob: {
-    /**
-     * Required `string` value serialized in the `check_run_url` wire field.
-     */
     checkRunUrl: string;
-    /**
-     * Required `string` value serialized in the `completed_at` wire field.
-     */
     completedAt: string;
-    /**
-     * Required enumerated value serialized in the `conclusion` wire field.
-     */
     conclusion:
       | "success"
       | "failure"
@@ -73,65 +58,20 @@ export interface WebhookWorkflowJobCompleted {
      * The time that the job created.
      */
     createdAt: string;
-    /**
-     * Required `string` value serialized in the `head_sha` wire field.
-     */
     headSha: string;
-    /**
-     * Required `string` value serialized in the `html_url` wire field.
-     */
     htmlUrl: string;
-    /**
-     * Required `integer` value serialized in the `id` wire field.
-     */
     id: number;
-    /**
-     * Required array value serialized in the `labels` wire field.
-     */
     labels: (string | null)[];
-    /**
-     * Required `string` value serialized in the `name` wire field.
-     */
     name: string;
-    /**
-     * Required `string` value serialized in the `node_id` wire field.
-     */
     nodeId: string;
-    /**
-     * Required `integer` value serialized in the `run_attempt` wire field.
-     */
     runAttempt: number;
-    /**
-     * Required `integer` value serialized in the `run_id` wire field.
-     */
     runId: number;
-    /**
-     * Required `string` value serialized in the `run_url` wire field.
-     */
     runUrl: string;
-    /**
-     * Required `number` value serialized in the `runner_group_id` wire field.
-     */
     runnerGroupId: number | null;
-    /**
-     * Required `string` value serialized in the `runner_group_name` wire field.
-     */
     runnerGroupName: string | null;
-    /**
-     * Required `number` value serialized in the `runner_id` wire field.
-     */
     runnerId: number | null;
-    /**
-     * Required `string` value serialized in the `runner_name` wire field.
-     */
     runnerName: string | null;
-    /**
-     * Required `string` value serialized in the `started_at` wire field.
-     */
     startedAt: string;
-    /**
-     * Required `string` value serialized in the `status` wire field.
-     */
     status: string;
     /**
      * The name of the current branch.
@@ -141,13 +81,7 @@ export interface WebhookWorkflowJobCompleted {
      * The name of the workflow.
      */
     workflowName: string | null;
-    /**
-     * Required array value serialized in the `steps` wire field.
-     */
     steps: ({ [key: string]: unknown } | null)[];
-    /**
-     * Required `string` value serialized in the `url` wire field.
-     */
     url: string;
     [key: string]: any;
   };

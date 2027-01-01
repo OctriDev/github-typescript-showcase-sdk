@@ -56,17 +56,17 @@ export function copilotSpacesListResourcesForOrg(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}/resources`,
         operationId: "copilotSpacesListResourcesForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["resources"]);
               checkItems(value, path, "resources", checkCopilotSpaceResource);
             }),
@@ -142,17 +142,17 @@ export function copilotSpacesCreateResourceForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotSpaceResource),
+              checkResponse(response.data, checkCopilotSpaceResource),
               "CopilotSpaceResource",
             ) as CopilotSpaceResource,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -190,22 +190,22 @@ export function copilotSpacesGetResourceForOrg(
           `/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}` +
           `/resources/${encodePathSegment(spaceResourceId, "space_resource_id")}`,
         operationId: "copilotSpacesGetResourceForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotSpaceResource),
+              checkResponse(response.data, checkCopilotSpaceResource),
               "CopilotSpaceResource",
             ) as CopilotSpaceResource,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -262,17 +262,17 @@ export function copilotSpacesUpdateResourceForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotSpaceResource),
+              checkResponse(response.data, checkCopilotSpaceResource),
               "CopilotSpaceResource",
             ) as CopilotSpaceResource,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -310,7 +310,7 @@ export function copilotSpacesDeleteResourceForOrg(
           `/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}` +
           `/resources/${encodePathSegment(spaceResourceId, "space_resource_id")}`,
         operationId: "copilotSpacesDeleteResourceForOrg",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,
@@ -357,17 +357,17 @@ export function copilotSpacesListResourcesForUser(
         method: "GET",
         path: `/users/${encodePathSegment(username, "username")}/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}/resources`,
         operationId: "copilotSpacesListResourcesForUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["resources"]);
               checkItems(value, path, "resources", checkCopilotSpaceResource);
             }),
@@ -440,17 +440,17 @@ export function copilotSpacesCreateResourceForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotSpaceResource),
+              checkResponse(response.data, checkCopilotSpaceResource),
               "CopilotSpaceResource",
             ) as CopilotSpaceResource,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -486,22 +486,22 @@ export function copilotSpacesGetResourceForUser(
           `/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}` +
           `/resources/${encodePathSegment(spaceResourceId, "space_resource_id")}`,
         operationId: "copilotSpacesGetResourceForUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotSpaceResource),
+              checkResponse(response.data, checkCopilotSpaceResource),
               "CopilotSpaceResource",
             ) as CopilotSpaceResource,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -555,17 +555,17 @@ export function copilotSpacesUpdateResourceForUser(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCopilotSpaceResource),
+              checkResponse(response.data, checkCopilotSpaceResource),
               "CopilotSpaceResource",
             ) as CopilotSpaceResource,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -601,7 +601,7 @@ export function copilotSpacesDeleteResourceForUser(
           `/copilot-spaces/${encodePathSegment(spaceNumber, "space_number")}` +
           `/resources/${encodePathSegment(spaceResourceId, "space_resource_id")}`,
         operationId: "copilotSpacesDeleteResourceForUser",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

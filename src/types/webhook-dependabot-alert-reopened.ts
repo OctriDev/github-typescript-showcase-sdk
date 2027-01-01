@@ -12,12 +12,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDependabotAlertReopened` API schema.
+ * Dependabot alert reopened event
  */
 export interface WebhookDependabotAlertReopened {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "reopened" | (string & {});
   /**
    * A Dependabot alert.

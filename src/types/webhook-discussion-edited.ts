@@ -12,34 +12,16 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookDiscussionEdited` API schema.
+ * discussion edited event
  */
 export interface WebhookDiscussionEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
-  /**
-   * Optional object value serialized in the `changes` wire field.
-   */
   changes?: {
-    /**
-     * Optional object value serialized in the `body` wire field.
-     */
     body?: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `title` wire field.
-     */
     title?: {
-      /**
-       * Required `string` value serialized in the `from` wire field.
-       */
       from: string;
       [key: string]: any;
     };

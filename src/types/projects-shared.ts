@@ -5,9 +5,9 @@ import type { ProjectsV2SingleSelectOptions } from "./projects-v2-single-select-
 
 import type { Issue } from "./shared-issue";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
-import type { PullRequestSimple } from "./shared-pull-request-simple";
+import type { PullRequestSimple } from "./shared-pull";
 
 import type { SimpleUser } from "./shared-simple";
 
@@ -22,11 +22,11 @@ import {
 
 import { checkIssue } from "./shared-issue";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 import { checkProjectsV2SingleSelectOptions } from "./projects-v2-single-select-option";
 
-import { checkPullRequestSimple } from "./shared-pull-request-simple";
+import { checkPullRequestSimple } from "./shared-pull";
 
 import { checkSimpleUser } from "./shared-simple";
 
@@ -306,9 +306,6 @@ export interface ProjectsV2Field {
      * The duration of the iteration in days.
      */
     duration?: number;
-    /**
-     * Optional array value serialized in the `iterations` wire field.
-     */
     iterations?: ProjectsV2IterationSettings[];
     [key: string]: any;
   };
@@ -375,9 +372,6 @@ export interface ProjectsV2FieldIterationConfiguration {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `ProjectsV2FieldSingleSelectOption` API schema.
- */
 export interface ProjectsV2FieldSingleSelectOption {
   /**
    * The display name of the option.
@@ -642,13 +636,7 @@ export interface ProjectsV2IterationSettings {
    * The iteration title, in raw text and HTML formats.
    */
   title: {
-    /**
-     * Required `string` value serialized in the `raw` wire field.
-     */
     raw: string;
-    /**
-     * Required `string` value serialized in the `html` wire field.
-     */
     html: string;
     [key: string]: any;
   };

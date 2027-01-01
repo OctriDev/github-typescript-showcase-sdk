@@ -9,127 +9,58 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksRule } from "./webhooks-release1";
+import type { WebhooksRule } from "./webhooks-rule";
 
 /**
- * Typed representation of the `WebhookBranchProtectionRuleEdited` API schema.
+ * branch protection rule edited event
  */
 export interface WebhookBranchProtectionRuleEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
   /**
    * If the action was `edited`, the changes to the rule.
    */
   changes?: {
-    /**
-     * Optional object value serialized in the `admin_enforced` wire field.
-     */
     adminEnforced?: {
-      /**
-       * Required `boolean` value serialized in the `from` wire field.
-       */
       from: boolean | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `authorized_actor_names` wire field.
-     */
     authorizedActorNames?: {
-      /**
-       * Required array value serialized in the `from` wire field.
-       */
       from: string[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `authorized_actors_only` wire field.
-     */
     authorizedActorsOnly?: {
-      /**
-       * Required `boolean` value serialized in the `from` wire field.
-       */
       from: boolean | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `authorized_dismissal_actors_only` wire field.
-     */
     authorizedDismissalActorsOnly?: {
-      /**
-       * Required `boolean` value serialized in the `from` wire field.
-       */
       from: boolean | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `linear_history_requirement_enforcement_level` wire field.
-     */
     linearHistoryRequirementEnforcementLevel?: {
-      /**
-       * Required enumerated value serialized in the `from` wire field.
-       */
       from: "off" | "non_admins" | "everyone" | (string & {});
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `lock_branch_enforcement_level` wire field.
-     */
     lockBranchEnforcementLevel?: {
-      /**
-       * Required enumerated value serialized in the `from` wire field.
-       */
       from: "off" | "non_admins" | "everyone" | (string & {});
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `lock_allows_fork_sync` wire field.
-     */
     lockAllowsForkSync?: {
-      /**
-       * Required `boolean` value serialized in the `from` wire field.
-       */
       from: boolean | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `pull_request_reviews_enforcement_level` wire field.
-     */
     pullRequestReviewsEnforcementLevel?: {
-      /**
-       * Required enumerated value serialized in the `from` wire field.
-       */
       from: "off" | "non_admins" | "everyone" | (string & {});
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `require_last_push_approval` wire field.
-     */
     requireLastPushApproval?: {
-      /**
-       * Required `boolean` value serialized in the `from` wire field.
-       */
       from: boolean | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `required_status_checks` wire field.
-     */
     requiredStatusChecks?: {
-      /**
-       * Required array value serialized in the `from` wire field.
-       */
       from: string[];
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `required_status_checks_enforcement_level` wire field.
-     */
     requiredStatusChecksEnforcementLevel?: {
-      /**
-       * Required enumerated value serialized in the `from` wire field.
-       */
       from: "off" | "non_admins" | "everyone" | (string & {});
       [key: string]: any;
     };

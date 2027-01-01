@@ -10,7 +10,7 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookGollum` API schema.
+ * gollum event
  */
 export interface WebhookGollum {
   /**
@@ -50,9 +50,6 @@ export interface WebhookGollum {
      * The latest commit SHA of the page.
      */
     sha: string;
-    /**
-     * Required `string` value serialized in the `summary` wire field.
-     */
     summary: string | null;
     /**
      * The current page title.

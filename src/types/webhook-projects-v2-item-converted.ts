@@ -10,28 +10,13 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookProjectsV2ItemConverted` API schema.
+ * Projects v2 Item Converted Event
  */
 export interface WebhookProjectsV2ItemConverted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "converted" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Optional object value serialized in the `content_type` wire field.
-     */
     contentType?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string | null;
-      /**
-       * Optional `string` value serialized in the `to` wire field.
-       */
       to?: string;
       [key: string]: any;
     };

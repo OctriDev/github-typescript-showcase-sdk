@@ -14,16 +14,10 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksAnswer } from "./webhooks-shared";
 
 /**
- * Typed representation of the `WebhookDiscussionAnswered` API schema.
+ * discussion answered event
  */
 export interface WebhookDiscussionAnswered {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "answered" | (string & {});
-  /**
-   * Required object value serialized in the `answer` wire field.
-   */
   answer: WebhooksAnswer;
   /**
    * A Discussion in a repository.

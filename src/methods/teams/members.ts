@@ -37,12 +37,10 @@ export interface TeamsListMembersInOrgParams {
  * @param role - Filters members returned by their role in the team.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function teamsListMembersInOrg(
   config: ClientConfig,
@@ -64,19 +62,19 @@ export function teamsListMembersInOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeamMember);
               }),
               "TeamMember",
             ) as TeamMember[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -102,12 +100,10 @@ export interface TeamsListMembersLegacyParams {
  * @param role - Filters members returned by their role in the team.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @deprecated This operation is deprecated and may be removed in a future
  *   release.
  */
@@ -122,7 +118,7 @@ export function teamsListMembersLegacy(
         method: "GET",
         path: `/teams/${encodePathSegment(teamId, "team_id")}/members`,
         operationId: "teamsListMembersLegacy",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -132,19 +128,19 @@ export function teamsListMembersLegacy(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeamMember);
               }),
               "TeamMember",
             ) as TeamMember[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -229,7 +225,7 @@ export function teamsAddMemberLegacy(
         method: "PUT",
         path: `/teams/${encodePathSegment(teamId, "team_id")}/members/${encodePathSegment(username, "username")}`,
         operationId: "teamsAddMemberLegacy",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

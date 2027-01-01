@@ -16,9 +16,6 @@ import type {
   WebhookConfigUrl,
 } from "./shared-webhook";
 
-/**
- * Typed representation of the `WebhookPing` API schema.
- */
 export interface WebhookPing {
   /**
    * The webhook that is being pinged
@@ -34,9 +31,6 @@ export interface WebhookPing {
      * required for authenticating an app.
      */
     appId?: number;
-    /**
-     * Required object value serialized in the `config` wire field.
-     */
     config: {
       /**
        * The media type used to serialize the payloads. Supported values include `json` and `form`. The default is `form`.
@@ -44,9 +38,6 @@ export interface WebhookPing {
        * @example "\"json\""
        */
       contentType?: WebhookConfigContentType;
-      /**
-       * Optional API value serialized in the `insecure_ssl` wire field.
-       */
       insecureSsl?: WebhookConfigInsecureSsl;
       /**
        * If provided, the `secret` will be used as the `key` to generate the HMAC hex digest value
@@ -64,13 +55,7 @@ export interface WebhookPing {
       url?: WebhookConfigUrl;
       [key: string]: any;
     };
-    /**
-     * Required `date-time`-formatted value serialized in the `created_at` wire field.
-     */
     createdAt: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `deliveries_url` wire field.
-     */
     deliveriesUrl?: string;
     /**
      * Determines what events the hook is triggered for. Default: ['push'].
@@ -81,32 +66,17 @@ export interface WebhookPing {
      */
     id: number;
     /**
-     * Optional object value serialized in the `last_response` wire field.
+     * Hook Response
      */
     lastResponse?: HookResponse;
     /**
      * The type of webhook. The only valid value is 'web'.
      */
     name: "web" | (string & {});
-    /**
-     * Optional `uri`-formatted value serialized in the `ping_url` wire field.
-     */
     pingUrl?: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `test_url` wire field.
-     */
     testUrl?: string;
-    /**
-     * Required `string` value serialized in the `type` wire field.
-     */
     type: string;
-    /**
-     * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-     */
     updatedAt: string;
-    /**
-     * Optional `uri`-formatted value serialized in the `url` wire field.
-     */
     url?: string;
     [key: string]: any;
   };

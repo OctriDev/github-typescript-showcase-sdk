@@ -10,12 +10,11 @@ import type {
 } from "./actions-enterprise";
 
 import type {
+  RepositoryRuleEnforcement,
   RepositoryRulesetConditionsRepositoryIdTarget,
   RepositoryRulesetConditionsRepositoryNameTarget,
   RepositoryRulesetConditionsRepositoryPropertyTarget,
-} from "./shared-repository-ruleset-conditions-repository-id-target";
-
-import type { RepositoryRuleEnforcement } from "./shared-repository-shared";
+} from "./shared-repository";
 
 import { type ResponseCheck, checkItems, requireFields } from "../response-checks";
 
@@ -61,17 +60,8 @@ export interface ActionsPolicy {
    * An array of rules within the policy
    */
   rules?: ActionsRule[];
-  /**
-   * Optional `string` value serialized in the `node_id` wire field.
-   */
   nodeId?: string;
-  /**
-   * Optional object value serialized in the `_links` wire field.
-   */
   links?: {
-    /**
-     * Optional object value serialized in the `self` wire field.
-     */
     self?: {
       /**
        * The URL of the policy
@@ -79,9 +69,6 @@ export interface ActionsPolicy {
       href?: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `html` wire field.
-     */
     html?: {
       /**
        * The html URL of the policy
@@ -91,13 +78,7 @@ export interface ActionsPolicy {
     };
     [key: string]: any;
   };
-  /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt?: string;
-  /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt?: string;
   [key: string]: any;
 }
@@ -142,9 +123,6 @@ export type ActionsPolicyOrgConditions =
 export type ActionsPolicyRepoConditions =
   | { [key: string]: unknown }
   | {
-      /**
-       * Optional object value serialized in the `workflow_path` wire field.
-       */
       workflowPath: {
         /**
          * Array of workflow file paths or glob patterns to include. An empty array includes all
@@ -170,9 +148,6 @@ export type ActionsPolicyRepoConditions =
  * this schema, which can also describe existing stored conditions.
  */
 export interface ActionsPolicyWorkflowPathCondition {
-  /**
-   * Optional object value serialized in the `workflow_path` wire field.
-   */
   workflowPath?: {
     /**
      * Array of workflow file paths or glob patterns to include. An empty array includes all

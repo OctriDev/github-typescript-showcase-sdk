@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `DeleteBudget` API schema.
- */
 export interface DeleteBudget {
   /**
    * A message indicating the result of the deletion operation

@@ -10,70 +10,28 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookProjectsV2ProjectEdited` API schema.
+ * Projects v2 Project Edited Event
  */
 export interface WebhookProjectsV2ProjectEdited {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "edited" | (string & {});
-  /**
-   * Required object value serialized in the `changes` wire field.
-   */
   changes: {
-    /**
-     * Optional object value serialized in the `description` wire field.
-     */
     description?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string | null;
-      /**
-       * Optional `string` value serialized in the `to` wire field.
-       */
       to?: string | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `public` wire field.
-     */
     public?: {
-      /**
-       * Optional `boolean` value serialized in the `from` wire field.
-       */
       from?: boolean;
-      /**
-       * Optional `boolean` value serialized in the `to` wire field.
-       */
       to?: boolean;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `short_description` wire field.
-     */
     shortDescription?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string | null;
-      /**
-       * Optional `string` value serialized in the `to` wire field.
-       */
       to?: string | null;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `title` wire field.
-     */
     title?: {
-      /**
-       * Optional `string` value serialized in the `from` wire field.
-       */
       from?: string;
-      /**
-       * Optional `string` value serialized in the `to` wire field.
-       */
       to?: string;
       [key: string]: any;
     };

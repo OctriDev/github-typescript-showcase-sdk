@@ -10,12 +10,9 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookProjectsV2ProjectClosed` API schema.
+ * Projects v2 Project Closed Event
  */
 export interface WebhookProjectsV2ProjectClosed {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "closed" | (string & {});
   /**
    * The GitHub App installation. Webhook payloads contain the `installation` property when the event is configured

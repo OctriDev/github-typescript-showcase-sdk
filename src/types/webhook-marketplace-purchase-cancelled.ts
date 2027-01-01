@@ -9,21 +9,16 @@ import type { SimpleUser } from "./shared-simple";
 
 import type { SimpleInstallation } from "./simple";
 
-import type { WebhooksMarketplacePurchase } from "./webhooks-marketplace-purchase";
-
-import type { WebhooksPreviousMarketplacePurchase } from "./webhooks-previous-marketplace-purchase";
+import type {
+  WebhooksMarketplacePurchase,
+  WebhooksPreviousMarketplacePurchase,
+} from "./webhooks-marketplace-purchase";
 
 /**
- * Typed representation of the `WebhookMarketplacePurchaseCancelled` API schema.
+ * marketplace_purchase cancelled event
  */
 export interface WebhookMarketplacePurchaseCancelled {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "cancelled" | (string & {});
-  /**
-   * Required `string` value serialized in the `effective_date` wire field.
-   */
   effectiveDate: string;
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -38,7 +33,7 @@ export interface WebhookMarketplacePurchaseCancelled {
    */
   installation?: SimpleInstallation;
   /**
-   * Required object value serialized in the `marketplace_purchase` wire field.
+   * Marketplace Purchase
    */
   marketplacePurchase: WebhooksMarketplacePurchase;
   /**
@@ -47,7 +42,7 @@ export interface WebhookMarketplacePurchaseCancelled {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Optional object value serialized in the `previous_marketplace_purchase` wire field.
+   * Marketplace Purchase
    */
   previousMarketplacePurchase?: WebhooksPreviousMarketplacePurchase;
   /**

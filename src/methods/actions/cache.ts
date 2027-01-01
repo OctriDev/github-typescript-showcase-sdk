@@ -52,22 +52,22 @@ export function actionsGetActionsCacheRetentionLimitForEnterprise(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/actions/cache/retention-limit`,
         operationId: "actionsGetActionsCacheRetentionLimitForEnterprise",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ActionsCacheRetentionLimitForEnterprise",
             ) as ActionsCacheRetentionLimitForEnterprise,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -106,7 +106,7 @@ export function actionsSetActionsCacheRetentionLimitForEnterprise(
         method: "PUT",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/actions/cache/retention-limit`,
         operationId: "actionsSetActionsCacheRetentionLimitForEnterprise",
-        errors: { "400": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -145,22 +145,22 @@ export function actionsGetActionsCacheStorageLimitForEnterprise(
         method: "GET",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/actions/cache/storage-limit`,
         operationId: "actionsGetActionsCacheStorageLimitForEnterprise",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ActionsCacheStorageLimitForEnterprise",
             ) as ActionsCacheStorageLimitForEnterprise,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -198,7 +198,7 @@ export function actionsSetActionsCacheStorageLimitForEnterprise(
         method: "PUT",
         path: `/enterprises/${encodePathSegment(enterprise, "enterprise")}/actions/cache/storage-limit`,
         operationId: "actionsSetActionsCacheStorageLimitForEnterprise",
-        errors: { "400": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -235,22 +235,22 @@ export function actionsGetActionsCacheRetentionLimitForOrganization(
         method: "GET",
         path: `/organizations/${encodePathSegment(org, "org")}/actions/cache/retention-limit`,
         operationId: "actionsGetActionsCacheRetentionLimitForOrganization",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ActionsCacheRetentionLimitForOrganization",
             ) as ActionsCacheRetentionLimitForOrganization,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -286,7 +286,7 @@ export function actionsSetActionsCacheRetentionLimitForOrganization(
         method: "PUT",
         path: `/organizations/${encodePathSegment(org, "org")}/actions/cache/retention-limit`,
         operationId: "actionsSetActionsCacheRetentionLimitForOrganization",
-        errors: { "400": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -323,22 +323,22 @@ export function actionsGetActionsCacheStorageLimitForOrganization(
         method: "GET",
         path: `/organizations/${encodePathSegment(org, "org")}/actions/cache/storage-limit`,
         operationId: "actionsGetActionsCacheStorageLimitForOrganization",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ActionsCacheStorageLimitForOrganization",
             ) as ActionsCacheStorageLimitForOrganization,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -370,7 +370,7 @@ export function actionsSetActionsCacheStorageLimitForOrganization(
         method: "PUT",
         path: `/organizations/${encodePathSegment(org, "org")}/actions/cache/storage-limit`,
         operationId: "actionsSetActionsCacheStorageLimitForOrganization",
-        errors: { "400": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -410,17 +410,17 @@ export function actionsGetActionsCacheUsageForOrg(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsCacheUsageOrgEnterprise),
+              checkResponse(response.data, checkActionsCacheUsageOrgEnterprise),
               "ActionsCacheUsageOrgEnterprise",
             ) as ActionsCacheUsageOrgEnterprise,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -440,12 +440,10 @@ export interface ActionsGetActionsCacheUsageByRepoForOrgParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsGetActionsCacheUsageByRepoForOrg(
   config: ClientConfig,
@@ -474,12 +472,12 @@ export function actionsGetActionsCacheUsageByRepoForOrg(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repository_cache_usages"]);
               checkItems(
                 value,
@@ -526,22 +524,22 @@ export function actionsGetActionsCacheRetentionLimitForRepository(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/cache/retention-limit`,
         operationId: "actionsGetActionsCacheRetentionLimitForRepository",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ActionsCacheRetentionLimitForRepository",
             ) as ActionsCacheRetentionLimitForRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -582,7 +580,7 @@ export function actionsSetActionsCacheRetentionLimitForRepository(
         method: "PUT",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/cache/retention-limit`,
         operationId: "actionsSetActionsCacheRetentionLimitForRepository",
-        errors: { "400": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -623,22 +621,22 @@ export function actionsGetActionsCacheStorageLimitForRepository(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/cache/storage-limit`,
         operationId: "actionsGetActionsCacheStorageLimitForRepository",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              _resp.data,
+              response.data,
               "ActionsCacheStorageLimitForRepository",
             ) as ActionsCacheStorageLimitForRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -679,7 +677,7 @@ export function actionsSetActionsCacheStorageLimitForRepository(
         method: "PUT",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/cache/storage-limit`,
         operationId: "actionsSetActionsCacheStorageLimitForRepository",
-        errors: { "400": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         body: {
@@ -724,17 +722,17 @@ export function actionsGetActionsCacheUsage(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkActionsCacheUsageByRepository),
+              checkResponse(response.data, checkActionsCacheUsageByRepository),
               "ActionsCacheUsageByRepository",
             ) as ActionsCacheUsageByRepository,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

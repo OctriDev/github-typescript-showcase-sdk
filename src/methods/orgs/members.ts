@@ -35,20 +35,15 @@ export interface OrgsListMembersParams {
  *   authentication](https://github.com/blog/1614-two-factor-authentication)
  *   enabled will be returned. `2fa_insecure` means that only members with
  *   [insecure 2FA
- *   methods](https://docs.github.com/organizations/keeping-your-organization-secur
- *   e/managing-two-factor-authentication-for-your-organization/requiring-two-facto
- *   r-authentication-in-your-organization#requiring-secure-methods-of-two-factor-a
- *   uthentication-in-your-organization) will be returned. These options are only
- *   available for organization owners.
+ *   methods](https://docs.github.com/organizations/keeping-your-organization-secure/managing-two-factor-authentication-for-your-organization/requiring-two-factor-authentication-in-your-organization#requiring-secure-methods-of-two-factor-authentication-in-your-organization)
+ *   will be returned. These options are only available for organization owners.
  * @param role - Filter members returned by their role.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function orgsListMembers(
   config: ClientConfig,
@@ -61,7 +56,7 @@ export function orgsListMembers(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/members`,
         operationId: "orgsListMembers",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -72,19 +67,19 @@ export function orgsListMembers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -147,7 +142,7 @@ export function orgsRemoveMember(
         method: "DELETE",
         path: `/orgs/${encodePathSegment(org, "org")}/members/${encodePathSegment(username, "username")}`,
         operationId: "orgsRemoveMember",
-        errors: { "403": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         config,

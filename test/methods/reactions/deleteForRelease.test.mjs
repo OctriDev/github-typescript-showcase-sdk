@@ -18,11 +18,7 @@ import {
 } from "../../helpers/mock-sdk.mjs";
 import { configureClient } from "../../../dist/client.js";
 import { SdkHttpError, SdkNetworkError, SdkResponseDecodeError } from "../../../dist/errors.js";
-import {
-  orgsCreateArtifactStorageRecord,
-  orgsListArtifactDeploymentRecords,
-  orgsListArtifactStorageRecords,
-} from "../../../dist/methods/orgs/createArtifactStorageRecord.js";
+import { reactionsDeleteForRelease } from "../../../dist/methods/reactions/deleteForRelease.js";
 
 // Assigned once the mock server has a port. Declared at module scope because
 // the call map below is built here too, and a config-first SDK's call
@@ -34,51 +30,21 @@ let config;
 // the generated part: it encodes each method's real signature (argument order
 // for positional style, the params object otherwise).
 const CALL = {
-  orgsCreateArtifactStorageRecord: {
-    route: "orgsCreateArtifactStorageRecord",
-    endpoint: "POST /orgs/{org}/artifacts/metadata/storage-record",
-    mediaType: "application/json",
-    renamedKeys: ["total_count", "storage_records"],
-    invoke: (bag) =>
-      orgsCreateArtifactStorageRecord(config, {
-        name: bag.__body?.["name"],
-        digest: bag.__body?.["digest"],
-        registryUrl: bag.__body?.["registry_url"],
-        version: bag.__body?.["version"],
-        artifactUrl: bag.__body?.["artifact_url"],
-        path: bag.__body?.["path"],
-        repository: bag.__body?.["repository"],
-        status: bag.__body?.["status"],
-        githubRepository: bag.__body?.["github_repository"],
-        returnRecords: bag.__body?.["return_records"],
-        org: bag["org"],
-      }),
-  },
-  orgsListArtifactDeploymentRecords: {
-    route: "orgsListArtifactDeploymentRecords",
-    endpoint: "GET /orgs/{org}/artifacts/{subject_digest}/metadata/deployment-records",
+  reactionsDeleteForRelease: {
+    route: "reactionsDeleteForRelease",
+    endpoint: "DELETE /repos/{owner}/{repo}/releases/{release_id}/reactions/{reaction_id}",
     mediaType: null,
-    renamedKeys: ["total_count", "deployment_records"],
     invoke: (bag) =>
-      orgsListArtifactDeploymentRecords(config, {
-        org: bag["org"],
-        subjectDigest: bag["subject_digest"],
-      }),
-  },
-  orgsListArtifactStorageRecords: {
-    route: "orgsListArtifactStorageRecords",
-    endpoint: "GET /orgs/{org}/artifacts/{subject_digest}/metadata/storage-records",
-    mediaType: null,
-    renamedKeys: ["total_count", "storage_records"],
-    invoke: (bag) =>
-      orgsListArtifactStorageRecords(config, {
-        org: bag["org"],
-        subjectDigest: bag["subject_digest"],
+      reactionsDeleteForRelease(config, {
+        owner: bag["owner"],
+        repo: bag["repo"],
+        releaseId: bag["release_id"],
+        reactionId: bag["reaction_id"],
       }),
   },
 };
 
-test("orgs/createArtifactStorageRecord methods reach the mock server and decode its responses", async (t) => {
+test("reactions/deleteForRelease methods reach the mock server and decode its responses", async (t) => {
   const mock = await startMockServer();
   config = configureClient({ baseUrl: mock.baseUrl });
   void config;

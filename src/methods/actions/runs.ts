@@ -85,24 +85,20 @@ export interface ActionsListWorkflowRunsForRepoParams {
  * @param event - Returns workflow run triggered by the event you specify. For
  *   example, `push`, `pull_request` or `issue`. For more information, see "[Events
  *   that trigger
- *   workflows](https://docs.github.com/actions/automating-your-workflow-with-githu
- *   b-actions/events-that-trigger-workflows)."
+ *   workflows](https://docs.github.com/actions/automating-your-workflow-with-github-actions/events-that-trigger-workflows)."
  * @param status - Returns workflow runs with the check run `status` or
  *   `conclusion` that you specify. For example, a conclusion can be `success` or a
  *   status can be `in_progress`. Only GitHub Actions can set a status of
  *   `waiting`, `pending`, or `requested`.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param created - Returns workflow runs created within the given date-time
  *   range. For more information on the syntax, see "[Understanding the search
- *   syntax](https://docs.github.com/search-github/getting-started-with-searching-o
- *   n-github/understanding-the-search-syntax#query-for-dates)."
+ *   syntax](https://docs.github.com/search-github/getting-started-with-searching-on-github/understanding-the-search-syntax#query-for-dates)."
  * @param excludePullRequests - If `true` pull requests are omitted from the
  *   response (empty array).
  * @param checkSuiteId - Returns workflow runs with the `check_suite_id` that you
@@ -134,7 +130,7 @@ export function actionsListWorkflowRunsForRepo(
 }> {
   return sdkPromise(
     async () => {
-      if (created != null) {
+      if (created !== undefined) {
         validateDateTime("created", created);
       }
 
@@ -168,12 +164,12 @@ export function actionsListWorkflowRunsForRepo(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "workflow_runs"]);
               checkItems(value, path, "workflow_runs", checkWorkflowRun);
             }),
@@ -230,13 +226,14 @@ export function actionsGetWorkflowRun(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkWorkflowRun), "WorkflowRun") as WorkflowRun,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkWorkflowRun), "WorkflowRun") as WorkflowRun,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -308,19 +305,19 @@ export function actionsGetReviewsForRun(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkEnvironmentApprovals);
               }),
               "EnvironmentApprovals",
             ) as EnvironmentApprovals[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -356,12 +353,12 @@ export function actionsApproveWorkflowRun(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/runs/${encodePathSegment(runId, "run_id")}/approve`,
         operationId: "actionsApproveWorkflowRun",
-        errors: { "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -387,12 +384,10 @@ export interface ActionsListWorkflowRunArtifactsParams {
  * @param runId - The unique identifier of the workflow run.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param name - The name field of an artifact. When specified, only artifacts
  *   with this name will be returned.
  * @param direction - The direction to sort the results by.
@@ -426,12 +421,12 @@ export function actionsListWorkflowRunArtifacts(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "artifacts"]);
               checkItems(value, path, "artifacts", checkArtifact);
             }),
@@ -493,13 +488,14 @@ export function actionsGetWorkflowRunAttempt(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkWorkflowRun), "WorkflowRun") as WorkflowRun,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkWorkflowRun), "WorkflowRun") as WorkflowRun,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -530,12 +526,10 @@ export interface ActionsListJobsForWorkflowRunAttemptParams {
  * @param attemptNumber - The attempt number of the workflow run.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListJobsForWorkflowRunAttempt(
   config: ClientConfig,
@@ -559,7 +553,7 @@ export function actionsListJobsForWorkflowRunAttempt(
           `/actions/runs/${encodePathSegment(runId, "run_id")}` +
           `/attempts/${encodePathSegment(attemptNumber, "attempt_number")}/jobs`,
         operationId: "actionsListJobsForWorkflowRunAttempt",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -568,12 +562,12 @@ export function actionsListJobsForWorkflowRunAttempt(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "jobs"]);
               checkItems(value, path, "jobs", checkJob);
             }),
@@ -626,7 +620,7 @@ export function actionsDownloadWorkflowRunAttemptLogs(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -658,12 +652,12 @@ export function actionsCancelWorkflowRun(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/runs/${encodePathSegment(runId, "run_id")}/cancel`,
         operationId: "actionsCancelWorkflowRun",
-        errors: { "409": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -699,20 +693,17 @@ export interface ActionsListConcurrencyGroupsForWorkflowRunParams {
  * @param runId - The unique identifier of the workflow run.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param before - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results before
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results before this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param after - A cursor, as given in the [Link
- *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#u
- *   sing-link-headers). If specified, the query only searches for results after
- *   this cursor. For more information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   header](https://docs.github.com/rest/guides/using-pagination-in-the-rest-api#using-link-headers).
+ *   If specified, the query only searches for results after this cursor. For more
+ *   information, see "[Using pagination in the REST
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function actionsListConcurrencyGroupsForWorkflowRun(
   config: ClientConfig,
@@ -735,17 +726,17 @@ export function actionsListConcurrencyGroupsForWorkflowRun(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkConcurrencyGroupRunList),
+              checkResponse(response.data, checkConcurrencyGroupRunList),
               "ConcurrencyGroupRunList",
             ) as ConcurrencyGroupRunList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -793,5 +784,46 @@ export function actionsReviewCustomGatesForRun(
         config,
       }),
     () => undefined,
+  );
+}
+
+export type ActionsForceCancelWorkflowRunError = BasicError;
+
+export interface ActionsForceCancelWorkflowRunParams {
+  owner: string;
+  repo: string;
+  runId: number;
+}
+
+/**
+ * Cancels a workflow run and bypasses conditions that would otherwise cause a workflow execution to
+ * continue, such as an `always()` condition on a job. You should only use this endpoint to cancel a
+ * workflow run when the workflow run is not responding to `POST
+ * /repos/{owner}/{repo}/actions/runs/{run_id}/cancel`. OAuth tokens and personal access tokens
+ * (classic) need the `repo` scope to use this endpoint.
+ *
+ * @param owner - The account owner of the repository. The name is not case
+ *   sensitive.
+ * @param repo - The name of the repository without the `.git` extension. The
+ *   name is not case sensitive.
+ * @param runId - The unique identifier of the workflow run.
+ */
+export function actionsForceCancelWorkflowRun(
+  config: ClientConfig,
+  { owner, repo, runId }: ActionsForceCancelWorkflowRunParams,
+  requestOptions?: RequestOptions,
+): SdkPromise<EmptyObject> {
+  return sdkPromise(
+    () =>
+      sdkRequest<EmptyObject>({
+        method: "POST",
+        path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/actions/runs/${encodePathSegment(runId, "run_id")}/force-cancel`,
+        operationId: "actionsForceCancelWorkflowRun",
+        errors: "BasicError",
+        responseDecoder: "json",
+        ...requestOptions,
+        config,
+      }),
+    (response) => response.data,
   );
 }

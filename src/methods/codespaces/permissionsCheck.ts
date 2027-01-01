@@ -74,12 +74,12 @@ export function codespacesCheckPermissionsForDevcontainer(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, checkCodespacesPermissionsCheckForDevcontainer),
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkCodespacesPermissionsCheckForDevcontainer),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

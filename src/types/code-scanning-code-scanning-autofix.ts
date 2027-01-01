@@ -3,9 +3,6 @@
 
 import { type ResponseCheck, nullWhenMissing, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `CodeScanningAutofix` API schema.
- */
 export interface CodeScanningAutofix {
   /**
    * The status of an autofix.
@@ -46,9 +43,6 @@ export type CodeScanningAutofixCommits = {
   [key: string]: any;
 } | null;
 
-/**
- * Typed representation of the `CodeScanningAutofixCommitsResponse` API schema.
- */
 export interface CodeScanningAutofixCommitsResponse {
   /**
    * The Git reference of target branch for the commit. For more information, see "[Git

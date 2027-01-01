@@ -51,7 +51,7 @@ export function packagesRestorePackageForOrg(
         method: "POST",
         path: `/orgs/${encodePathSegment(org, "org")}/packages/${encodePathSegment(packageType, "package_type")}/${encodePathSegment(packageName, "package_name")}/restore`,
         operationId: "packagesRestorePackageForOrg",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {
@@ -102,7 +102,7 @@ export function packagesRestorePackageForAuthenticatedUser(
         method: "POST",
         path: `/user/packages/${encodePathSegment(packageType, "package_type")}/${encodePathSegment(packageName, "package_name")}/restore`,
         operationId: "packagesRestorePackageForAuthenticatedUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {
@@ -162,7 +162,7 @@ export function packagesRestorePackageForUser(
           `/packages/${encodePathSegment(packageType, "package_type")}` +
           `/${encodePathSegment(packageName, "package_name")}/restore`,
         operationId: "packagesRestorePackageForUser",
-        errors: { "401": "BasicError", "403": "BasicError", "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "empty",
         ...requestOptions,
         query: {

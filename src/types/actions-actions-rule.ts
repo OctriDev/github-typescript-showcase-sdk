@@ -69,13 +69,7 @@ export const checkActionsRuleParamsActor: ResponseCheck = (value, path) => {
  * Choose specific GitHub events that will trigger Actions workflows.
  */
 export interface ActionsRuleRestrictActionEvents {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "restrict_action_events";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * Select the events that can trigger Actions workflows.
@@ -137,13 +131,7 @@ export const checkActionsRuleRestrictActionEvents: ResponseCheck = (value, path)
  * Choose specific actors that are authorized to trigger Actions workflows.
  */
 export interface ActionsRuleRestrictActionsActors {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "restrict_actions_actors";
-  /**
-   * Optional object value serialized in the `parameters` wire field.
-   */
   parameters?: {
     /**
      * Select the actors who can run Actions workflows.

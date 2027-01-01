@@ -5,7 +5,7 @@ import type { OrgRulesetConditions } from "./repos-org";
 
 import type { RepositoryRule } from "./repos-repository-rule-shared";
 
-import type { RepositoryRuleEnforcement } from "./shared-repository-shared";
+import type { RepositoryRuleEnforcement } from "./shared-repository";
 
 import { type ResponseCheck, checkItems, requireFields } from "../response-checks";
 
@@ -50,17 +50,8 @@ export interface RepositoryRuleset {
    * querying the repository-level endpoint.
    */
   currentUserCanBypass?: "always" | "pull_requests_only" | "never" | "exempt" | (string & {});
-  /**
-   * Optional `string` value serialized in the `node_id` wire field.
-   */
   nodeId?: string;
-  /**
-   * Optional object value serialized in the `_links` wire field.
-   */
   links?: {
-    /**
-     * Optional object value serialized in the `self` wire field.
-     */
     self?: {
       /**
        * The URL of the ruleset
@@ -68,9 +59,6 @@ export interface RepositoryRuleset {
       href?: string;
       [key: string]: any;
     };
-    /**
-     * Optional object value serialized in the `html` wire field.
-     */
     html?: {
       /**
        * The html URL of the ruleset
@@ -80,21 +68,9 @@ export interface RepositoryRuleset {
     } | null;
     [key: string]: any;
   };
-  /**
-   * Optional API value serialized in the `conditions` wire field.
-   */
   conditions?: RepositoryRulesetConditionsValue | null;
-  /**
-   * Optional array value serialized in the `rules` wire field.
-   */
   rules?: RepositoryRule[];
-  /**
-   * Optional `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt?: string;
-  /**
-   * Optional `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt?: string;
   [key: string]: any;
 }
@@ -147,9 +123,6 @@ export const checkRepositoryRulesetBypassActor: ResponseCheck = (value, path) =>
  * Parameters for a repository ruleset ref name condition
  */
 export interface RepositoryRulesetConditions {
-  /**
-   * Optional object value serialized in the `ref_name` wire field.
-   */
   refName?: {
     /**
      * Array of ref names or patterns to include. One of these patterns must match for the condition

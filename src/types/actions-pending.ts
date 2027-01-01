@@ -24,9 +24,6 @@ import { checkTeam } from "./shared-team";
  * Details of a deployment that is waiting for protection rules to pass
  */
 export interface PendingDeployment {
-  /**
-   * Required object value serialized in the `environment` wire field.
-   */
   environment: {
     /**
      * The id of the environment.
@@ -35,8 +32,6 @@ export interface PendingDeployment {
      */
     id?: number;
     /**
-     * Optional `string` value serialized in the `node_id` wire field.
-     *
      * @example "MDExOkVudmlyb25tZW50NTY3ODA0Mjg="
      */
     nodeId?: string;
@@ -47,14 +42,10 @@ export interface PendingDeployment {
      */
     name?: string;
     /**
-     * Optional `string` value serialized in the `url` wire field.
-     *
      * @example "https://api.github.com/repos/github/hello-world/environments/staging"
      */
     url?: string;
     /**
-     * Optional `string` value serialized in the `html_url` wire field.
-     *
      * @example "https://github.com/github/hello-world/deployments/activity_log?environments_filter=staging"
      */
     htmlUrl?: string;
@@ -90,9 +81,6 @@ export interface PendingDeployment {
      * @example "User"
      */
     type?: DeploymentReviewerType;
-    /**
-     * Optional API value serialized in the `reviewer` wire field.
-     */
     reviewer?: PendingDeploymentReviewersItemReviewer;
     [key: string]: any;
   }[];

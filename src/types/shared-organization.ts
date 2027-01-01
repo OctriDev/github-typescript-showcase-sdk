@@ -17,21 +17,13 @@ export interface OrganizationActionsSecret {
    * @example "SECRET_TOKEN"
    */
   name: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   /**
    * Visibility of a secret
    */
   visibility: "all" | "private" | "selected" | (string & {});
   /**
-   * Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
-   *
    * @example "https://api.github.com/organizations/org/secrets/my_secret/repositories"
    */
   selectedRepositoriesUrl?: string;
@@ -76,8 +68,6 @@ export interface OrganizationActionsVariable {
    */
   visibility: "all" | "private" | "selected" | (string & {});
   /**
-   * Optional `uri`-formatted value serialized in the `selected_repositories_url` wire field.
-   *
    * @example "https://api.github.com/organizations/org/variables/USERNAME/repositories"
    */
   selectedRepositoriesUrl?: string;
@@ -93,57 +83,27 @@ export const checkOrganizationActionsVariable: ResponseCheck = (value, path) => 
  * Organization Invitation
  */
 export interface OrganizationInvitation {
-  /**
-   * Required `int64`-formatted value serialized in the `id` wire field.
-   */
   id: number;
-  /**
-   * Required `string` value serialized in the `login` wire field.
-   */
   login: string | null;
-  /**
-   * Required `string` value serialized in the `email` wire field.
-   */
   email: string | null;
-  /**
-   * Required `string` value serialized in the `role` wire field.
-   */
   role: string;
-  /**
-   * Required `string` value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Optional `string` value serialized in the `failed_at` wire field.
-   */
   failedAt?: string | null;
-  /**
-   * Optional `string` value serialized in the `failed_reason` wire field.
-   */
   failedReason?: string | null;
   /**
    * A GitHub user.
    */
   inviter: SimpleUser;
-  /**
-   * Required `integer` value serialized in the `team_count` wire field.
-   */
   teamCount: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "\"MDIyOk9yZ2FuaXphdGlvbkludml0YXRpb24x\""
    */
   nodeId: string;
   /**
-   * Required `string` value serialized in the `invitation_teams_url` wire field.
-   *
    * @example "\"https://api.github.com/organizations/16/invitations/1/teams\""
    */
   invitationTeamsUrl: string;
   /**
-   * Optional `string` value serialized in the `invitation_source` wire field.
-   *
    * @example "\"member\""
    */
   invitationSource?: string;
@@ -170,74 +130,50 @@ export const checkOrganizationInvitation: ResponseCheck = (value, path) => {
  */
 export interface OrganizationSimple {
   /**
-   * Required `string` value serialized in the `login` wire field.
-   *
    * @example "github"
    */
   login: string;
   /**
-   * Required `integer` value serialized in the `id` wire field.
-   *
    * @example 1
    */
   id: number;
   /**
-   * Required `string` value serialized in the `node_id` wire field.
-   *
    * @example "MDEyOk9yZ2FuaXphdGlvbjE="
    */
   nodeId: string;
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/orgs/github"
    */
   url: string;
   /**
-   * Required `uri`-formatted value serialized in the `repos_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/repos"
    */
   reposUrl: string;
   /**
-   * Required `uri`-formatted value serialized in the `events_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/events"
    */
   eventsUrl: string;
   /**
-   * Required `string` value serialized in the `hooks_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/hooks"
    */
   hooksUrl: string;
   /**
-   * Required `string` value serialized in the `issues_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/issues"
    */
   issuesUrl: string;
   /**
-   * Required `string` value serialized in the `members_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/members{/member}"
    */
   membersUrl: string;
   /**
-   * Required `string` value serialized in the `public_members_url` wire field.
-   *
    * @example "https://api.github.com/orgs/github/public_members{/member}"
    */
   publicMembersUrl: string;
   /**
-   * Required `string` value serialized in the `avatar_url` wire field.
-   *
    * @example "https://github.com/images/error/octocat_happy.gif"
    */
   avatarUrl: string;
   /**
-   * Required `string` value serialized in the `description` wire field.
-   *
    * @example "A great organization"
    */
   description: string | null;

@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksProject } from "./webhooks-project";
 
 /**
- * Typed representation of the `WebhookProjectClosed` API schema.
+ * project closed event
  */
 export interface WebhookProjectClosed {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "closed" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -37,7 +34,7 @@ export interface WebhookProjectClosed {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Required object value serialized in the `project` wire field.
+   * Project
    */
   project: WebhooksProject;
   /**

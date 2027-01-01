@@ -47,7 +47,7 @@ export function reposGetCodeFrequencyStats(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -79,14 +79,14 @@ export function reposGetCommitActivityStats(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, (value, path) => {
+        sdkDecode(response, () =>
+          checkResponse(response.data, (value, path) => {
             checkEach(value, path, checkCommitActivity);
           }),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -124,19 +124,19 @@ export function reposGetContributorsStats(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkContributorActivity);
               }),
               "ContributorActivity",
             ) as ContributorActivity[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -171,15 +171,15 @@ export function reposGetParticipationStats(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/stats/participation`,
         operationId: "reposGetParticipationStats",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkParticipationStats)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkParticipationStats)),
+        response.data,
       ),
   );
 }
@@ -215,6 +215,6 @@ export function reposGetPunchCardStats(
         ...requestOptions,
         config,
       }),
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }

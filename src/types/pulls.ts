@@ -2,7 +2,6 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./pulls-shared";
-export * from "./pulls-pull-request-review";
 export * from "./pulls-merge";
 export * from "./pulls-list-requested-reviewers";
 export * from "./pulls-pull-request-stacks-list";

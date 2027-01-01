@@ -10,7 +10,7 @@ import type {
   RepositoryRuleTagNamePattern,
   RepositoryRuleUpdate,
   RepositoryRuleWorkflows,
-} from "./repos-repository-rule-params-code-scanning-tool";
+} from "./repos-repository-rule-params-reviewer";
 
 import type {
   RepositoryRuleBranchNamePattern,
@@ -34,7 +34,7 @@ import type {
   RepositoryRulesetConditionsRepositoryIdTarget,
   RepositoryRulesetConditionsRepositoryNameTarget,
   RepositoryRulesetConditionsRepositoryPropertyTarget,
-} from "./shared-repository-ruleset-conditions-repository-id-target";
+} from "./shared-repository";
 
 /**
  * A `OrgRules` of a kind this SDK does not know, kept as received.

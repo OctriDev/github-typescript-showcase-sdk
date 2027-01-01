@@ -43,7 +43,7 @@ export function codespacesSetCodespacesAccess(
 ): SdkPromise<void> {
   return sdkPromise(
     async () => {
-      if (selectedUsernames != null) {
+      if (selectedUsernames !== undefined) {
         validateItems("selected_usernames", selectedUsernames, { max: 100 });
       }
 

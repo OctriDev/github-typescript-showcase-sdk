@@ -12,12 +12,9 @@ import type { SimpleInstallation } from "./simple";
 import type { WebhooksProjectColumn } from "./webhooks-project";
 
 /**
- * Typed representation of the `WebhookProjectColumnDeleted` API schema.
+ * project_column deleted event
  */
 export interface WebhookProjectColumnDeleted {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "deleted" | (string & {});
   /**
    * An enterprise on GitHub. Webhook payloads contain the `enterprise` property when the webhook is configured
@@ -37,7 +34,7 @@ export interface WebhookProjectColumnDeleted {
    */
   organization?: OrganizationSimpleWebhooks;
   /**
-   * Required object value serialized in the `project_column` wire field.
+   * Project Column
    */
   projectColumn: WebhooksProjectColumn;
   /**

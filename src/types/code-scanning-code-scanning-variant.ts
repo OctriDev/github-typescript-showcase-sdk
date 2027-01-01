@@ -51,9 +51,6 @@ export interface CodeScanningVariantAnalysis {
    * information is not available.
    */
   completedAt?: string | null;
-  /**
-   * Required enumerated value serialized in the `status` wire field.
-   */
   status: "in_progress" | "succeeded" | "failed" | "cancelled" | (string & {});
   /**
    * The GitHub Actions workflow run used to execute this variant analysis. This is only available if the workflow run has started.
@@ -67,9 +64,6 @@ export interface CodeScanningVariantAnalysis {
     | "actions_workflow_run_failed"
     | "internal_error"
     | (string & {});
-  /**
-   * Optional array value serialized in the `scanned_repositories` wire field.
-   */
   scannedRepositories?: {
     /**
      * Repository Identifier
@@ -97,13 +91,7 @@ export interface CodeScanningVariantAnalysis {
    * Information about repositories that were skipped from processing. This information is only available to the user that initiated the variant analysis.
    */
   skippedRepositories?: {
-    /**
-     * Required object value serialized in the `access_mismatch_repos` wire field.
-     */
     accessMismatchRepos: CodeScanningVariantAnalysisSkippedRepoGroup;
-    /**
-     * Required object value serialized in the `not_found_repos` wire field.
-     */
     notFoundRepos: {
       /**
        * The total number of repositories that were skipped for this reason.
@@ -117,13 +105,7 @@ export interface CodeScanningVariantAnalysis {
       repositoryFullNames: string[];
       [key: string]: any;
     };
-    /**
-     * Required object value serialized in the `no_codeql_db_repos` wire field.
-     */
     noCodeqlDbRepos: CodeScanningVariantAnalysisSkippedRepoGroup;
-    /**
-     * Required object value serialized in the `over_limit_repos` wire field.
-     */
     overLimitRepos: CodeScanningVariantAnalysisSkippedRepoGroup;
     [key: string]: any;
   };
@@ -207,14 +189,10 @@ export interface CodeScanningVariantAnalysisRepository {
    */
   private: boolean;
   /**
-   * Required `integer` value serialized in the `stargazers_count` wire field.
-   *
    * @example 80
    */
   stargazersCount: number;
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   *
    * @example "2011-01-26T19:14:43Z"
    */
   updatedAt: string | null;
@@ -227,9 +205,6 @@ export const checkCodeScanningVariantAnalysisRepository: ResponseCheck = (value,
   nullWhenMissing(value, ["updated_at"]);
 };
 
-/**
- * Typed representation of the `CodeScanningVariantAnalysisRepoTask` API schema.
- */
 export interface CodeScanningVariantAnalysisRepoTask {
   /**
    * A GitHub repository.
@@ -272,9 +247,6 @@ export const checkCodeScanningVariantAnalysisRepoTask: ResponseCheck = (value, p
   checkField(value, path, "repository", checkSimpleRepository);
 };
 
-/**
- * Typed representation of the `CodeScanningVariantAnalysisSkippedRepoGroup` API schema.
- */
 export interface CodeScanningVariantAnalysisSkippedRepoGroup {
   /**
    * The total number of repositories that were skipped for this reason.

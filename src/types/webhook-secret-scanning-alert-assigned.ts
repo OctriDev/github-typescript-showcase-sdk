@@ -12,16 +12,10 @@ import type { SimpleUser } from "./shared-simple";
 import type { SimpleInstallation } from "./simple";
 
 /**
- * Typed representation of the `WebhookSecretScanningAlertAssigned` API schema.
+ * secret_scanning_alert assigned event
  */
 export interface WebhookSecretScanningAlertAssigned {
-  /**
-   * Required enumerated value serialized in the `action` wire field.
-   */
   action: "assigned" | (string & {});
-  /**
-   * Required object value serialized in the `alert` wire field.
-   */
   alert: SecretScanningAlertWebhook;
   /**
    * A GitHub user.

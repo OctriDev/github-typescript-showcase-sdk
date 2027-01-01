@@ -6,21 +6,9 @@ export type WebhookPackagePublishedPackagePackageVersionNugetMetadataItemValue =
   | string
   | number
   | {
-      /**
-       * Optional `string` value serialized in the `url` wire field.
-       */
       url?: string;
-      /**
-       * Optional `string` value serialized in the `branch` wire field.
-       */
       branch?: string;
-      /**
-       * Optional `string` value serialized in the `commit` wire field.
-       */
       commit?: string;
-      /**
-       * Optional `string` value serialized in the `type` wire field.
-       */
       type?: string;
       [key: string]: any;
     };

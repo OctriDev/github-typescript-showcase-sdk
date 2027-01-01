@@ -35,17 +35,17 @@ export function orgsListIssueFields(
         method: "GET",
         path: `/orgs/${encodePathSegment(org, "org")}/issue-fields`,
         operationId: "orgsListIssueFields",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, checkIssueField);
             }),
             "IssueField",
@@ -110,10 +110,10 @@ export function orgsCreateIssueField(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
-        () => fromWire(checkResponse(_resp.data, checkIssueField), "IssueField") as IssueField,
+        response,
+        () => fromWire(checkResponse(response.data, checkIssueField), "IssueField") as IssueField,
       ),
   );
 }
@@ -178,10 +178,10 @@ export function orgsUpdateIssueField(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
-        () => fromWire(checkResponse(_resp.data, checkIssueField), "IssueField") as IssueField,
+        response,
+        () => fromWire(checkResponse(response.data, checkIssueField), "IssueField") as IssueField,
       ),
   );
 }

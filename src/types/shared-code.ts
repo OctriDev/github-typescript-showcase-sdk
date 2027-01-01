@@ -8,26 +8,18 @@ import { type ResponseCheck, nullWhenMissing, requireFields } from "../response-
  */
 export interface CodeOfConduct {
   /**
-   * Required `string` value serialized in the `key` wire field.
-   *
    * @example "contributor_covenant"
    */
   key: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "Contributor Covenant"
    */
   name: string;
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/codes_of_conduct/contributor_covenant"
    */
   url: string;
   /**
-   * Optional `string` value serialized in the `body` wire field.
-   *
    * @example "# Contributor Covenant Code of Conduct\n\n## Our Pledge\n\nIn the interest of
    *   fostering an open and welcoming environment, we as contributors and maintainers pledge to
    *   making participation in our project and our community a harassment-free experience for
@@ -66,9 +58,6 @@ export interface CodeOfConduct {
    *   [http://contributor-covenant.org/version/1/4](http://contributor-covenant.org/version/1/4/).\n"
    */
   body?: string;
-  /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   */
   htmlUrl: string | null;
   [key: string]: any;
 }
@@ -84,26 +73,18 @@ export const checkCodeOfConduct: ResponseCheck = (value, path) => {
  */
 export interface CodeOfConductSimple {
   /**
-   * Required `uri`-formatted value serialized in the `url` wire field.
-   *
    * @example "https://api.github.com/repos/github/docs/community/code_of_conduct"
    */
   url: string;
   /**
-   * Required `string` value serialized in the `key` wire field.
-   *
    * @example "citizen_code_of_conduct"
    */
   key: string;
   /**
-   * Required `string` value serialized in the `name` wire field.
-   *
    * @example "Citizen Code of Conduct"
    */
   name: string;
   /**
-   * Required `uri`-formatted value serialized in the `html_url` wire field.
-   *
    * @example "https://github.com/github/docs/blob/main/CODE_OF_CONDUCT.md"
    */
   htmlUrl: string | null;

@@ -15,7 +15,7 @@ import type {
 
 import type { CvssSeverities } from "./shared-app-permissions";
 
-import type { NullableSimpleUser } from "./shared-nullable-simple-user";
+import type { NullableSimpleUser } from "./shared-nullable-repository";
 
 import type { SecurityAdvisoryEpss } from "./shared-security";
 
@@ -33,7 +33,7 @@ import { checkCvssSeverities } from "./shared-app-permissions";
 
 import { checkNullableSimpleRepository } from "./dependabot-nullable-simple-repository";
 
-import { checkNullableSimpleUser } from "./shared-nullable-simple-user";
+import { checkNullableSimpleUser } from "./shared-nullable-repository";
 
 import { checkSimpleRepository, checkSimpleUser } from "./shared-simple";
 
@@ -271,9 +271,6 @@ export interface DependabotAlertSecurityAdvisory {
      */
     vectorString: string | null;
   };
-  /**
-   * Optional object value serialized in the `cvss_severities` wire field.
-   */
   cvssSeverities?: CvssSeverities | null;
   /**
    * The EPSS scores as calculated by the [Exploit Prediction Scoring System](https://www.first.org/epss).
@@ -645,9 +642,6 @@ export interface DependabotRepositoryAccessDetails {
    * @example "internal"
    */
   defaultLevel?: "public" | "internal" | (string & {}) | null;
-  /**
-   * Optional array value serialized in the `accessible_repositories` wire field.
-   */
   accessibleRepositories?: (NullableSimpleRepository | null)[];
 }
 
@@ -666,13 +660,7 @@ export interface DependabotSecret {
    * @example "MY_ARTIFACTORY_PASSWORD"
    */
   name: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
-   */
   createdAt: string;
-  /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
-   */
   updatedAt: string;
   [key: string]: any;
 }

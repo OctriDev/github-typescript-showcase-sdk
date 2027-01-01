@@ -36,12 +36,10 @@ export interface DependabotListOrgSecretsParams {
  * @param org - The organization name. The name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function dependabotListOrgSecrets(
   config: ClientConfig,
@@ -70,12 +68,12 @@ export function dependabotListOrgSecrets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "secrets"]);
               checkItems(value, path, "secrets", checkOrganizationDependabotSecret);
             }),
@@ -115,17 +113,17 @@ export function dependabotGetOrgPublicKey(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDependabotPublicKey),
+              checkResponse(response.data, checkDependabotPublicKey),
               "DependabotPublicKey",
             ) as DependabotPublicKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -156,17 +154,17 @@ export function dependabotGetOrgSecret(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkOrganizationDependabotSecret),
+              checkResponse(response.data, checkOrganizationDependabotSecret),
               "OrganizationDependabotSecret",
             ) as OrganizationDependabotSecret,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -196,21 +194,19 @@ export interface DependabotCreateOrUpdateOrgSecretParams {
  * @param encryptedValue - Value for your secret, encrypted with
  *   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
  *   using the public key retrieved from the [Get an organization public
- *   key](https://docs.github.com/rest/dependabot/secrets#get-an-organization-publi
- *   c-key) endpoint.
+ *   key](https://docs.github.com/rest/dependabot/secrets#get-an-organization-public-key)
+ *   endpoint.
  * @param keyId - ID of the key you used to encrypt the secret.
  * @param selectedRepositoryIds - An array of repository ids that can access the
  *   organization secret. You can only provide a list of repository ids when the
  *   `visibility` is set to `selected`. You can manage the list of selected
  *   repositories using the [List selected repositories for an organization
- *   secret](https://docs.github.com/rest/dependabot/secrets#list-selected-reposito
- *   ries-for-an-organization-secret), [Set selected repositories for an
- *   organization
- *   secret](https://docs.github.com/rest/dependabot/secrets#set-selected-repositor
- *   ies-for-an-organization-secret), and [Remove selected repository from an
- *   organization
- *   secret](https://docs.github.com/rest/dependabot/secrets#remove-selected-reposi
- *   tory-from-an-organization-secret) endpoints.
+ *   secret](https://docs.github.com/rest/dependabot/secrets#list-selected-repositories-for-an-organization-secret),
+ *   [Set selected repositories for an organization
+ *   secret](https://docs.github.com/rest/dependabot/secrets#set-selected-repositories-for-an-organization-secret),
+ *   and [Remove selected repository from an organization
+ *   secret](https://docs.github.com/rest/dependabot/secrets#remove-selected-repository-from-an-organization-secret)
+ *   endpoints.
  */
 export function dependabotCreateOrUpdateOrgSecret(
   config: ClientConfig,
@@ -227,7 +223,7 @@ export function dependabotCreateOrUpdateOrgSecret(
 ): SdkPromise<EmptyObject> {
   return sdkPromise(
     async () => {
-      if (encryptedValue != null) {
+      if (encryptedValue !== undefined) {
         validatePattern(
           "encrypted_value",
           encryptedValue,
@@ -251,7 +247,7 @@ export function dependabotCreateOrUpdateOrgSecret(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 
@@ -301,12 +297,10 @@ export interface DependabotListSelectedReposForOrgSecretParams {
  * @param secretName - The name of the secret.
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function dependabotListSelectedReposForOrgSecret(
   config: ClientConfig,
@@ -335,12 +329,12 @@ export function dependabotListSelectedReposForOrgSecret(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "repositories"]);
               checkItems(value, path, "repositories", checkMinimalRepository);
             }),
@@ -374,11 +368,10 @@ export interface DependabotSetSelectedReposForOrgSecretParams {
  *   organization secret. You can only provide a list of repository ids when the
  *   `visibility` is set to `selected`. You can add and remove individual
  *   repositories using the [Set selected repositories for an organization
- *   secret](https://docs.github.com/rest/dependabot/secrets#set-selected-repositor
- *   ies-for-an-organization-secret) and [Remove selected repository from an
- *   organization
- *   secret](https://docs.github.com/rest/dependabot/secrets#remove-selected-reposi
- *   tory-from-an-organization-secret) endpoints.
+ *   secret](https://docs.github.com/rest/dependabot/secrets#set-selected-repositories-for-an-organization-secret)
+ *   and [Remove selected repository from an organization
+ *   secret](https://docs.github.com/rest/dependabot/secrets#remove-selected-repository-from-an-organization-secret)
+ *   endpoints.
  */
 export function dependabotSetSelectedReposForOrgSecret(
   config: ClientConfig,
@@ -509,12 +502,10 @@ export interface DependabotListRepoSecretsParams {
  *   name is not case sensitive.
  * @param perPage - The number of results per page (max 100). For more
  *   information, see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  * @param page - The page number of the results to fetch. For more information,
  *   see "[Using pagination in the REST
- *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-r
- *   est-api)."
+ *   API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
  */
 export function dependabotListRepoSecrets(
   config: ClientConfig,
@@ -543,12 +534,12 @@ export function dependabotListRepoSecrets(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               requireFields(value, path, ["total_count", "secrets"]);
               checkItems(value, path, "secrets", checkDependabotSecret);
             }),
@@ -593,17 +584,17 @@ export function dependabotGetRepoPublicKey(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDependabotPublicKey),
+              checkResponse(response.data, checkDependabotPublicKey),
               "DependabotPublicKey",
             ) as DependabotPublicKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -638,17 +629,17 @@ export function dependabotGetRepoSecret(
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkDependabotSecret),
+              checkResponse(response.data, checkDependabotSecret),
               "DependabotSecret",
             ) as DependabotSecret,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -677,8 +668,8 @@ export interface DependabotCreateOrUpdateRepoSecretParams {
  * @param encryptedValue - Value for your secret, encrypted with
  *   [LibSodium](https://libsodium.gitbook.io/doc/bindings_for_other_languages)
  *   using the public key retrieved from the [Get a repository public
- *   key](https://docs.github.com/rest/dependabot/secrets#get-a-repository-public-k
- *   ey) endpoint.
+ *   key](https://docs.github.com/rest/dependabot/secrets#get-a-repository-public-key)
+ *   endpoint.
  * @param keyId - ID of the key you used to encrypt the secret.
  */
 export function dependabotCreateOrUpdateRepoSecret(
@@ -695,7 +686,7 @@ export function dependabotCreateOrUpdateRepoSecret(
 ): SdkPromise<EmptyObject> {
   return sdkPromise(
     async () => {
-      if (encryptedValue != null) {
+      if (encryptedValue !== undefined) {
         validatePattern(
           "encrypted_value",
           encryptedValue,
@@ -717,7 +708,7 @@ export function dependabotCreateOrUpdateRepoSecret(
         config,
       });
     },
-    (_resp) => _resp.data,
+    (response) => response.data,
   );
 }
 

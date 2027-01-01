@@ -5,9 +5,6 @@ import type { CodeScanningRef } from "./shared-code";
 
 import { type ResponseCheck, nullWhenMissing, requireFields } from "../response-checks";
 
-/**
- * Typed representation of the `CodeScanningAnalysis` API schema.
- */
 export interface CodeScanningAnalysis {
   /**
    * The Git reference, formatted as `refs/pull/<number>/merge`, `refs/pull/<number>/head`,
@@ -33,8 +30,6 @@ export interface CodeScanningAnalysis {
    */
   category?: CodeScanningAnalysisCategory;
   /**
-   * Required `string` value serialized in the `error` wire field.
-   *
    * @example "error reading field xyz"
    */
   error: string;
@@ -64,13 +59,7 @@ export interface CodeScanningAnalysis {
    * @example "6c81cd8e-b078-4ac3-a3be-1dad7dbd0b53"
    */
   sarifId: CodeScanningAnalysisSarifId;
-  /**
-   * Required object value serialized in the `tool` wire field.
-   */
   tool: CodeScanningAnalysisTool;
-  /**
-   * Required `boolean` value serialized in the `deletable` wire field.
-   */
   deletable: boolean;
   /**
    * Warning generated when processing the analysis
@@ -135,9 +124,6 @@ export type CodeScanningAnalysisSarifFile = string;
 
 export type CodeScanningAnalysisSarifId = string;
 
-/**
- * Typed representation of the `CodeScanningAnalysisTool` API schema.
- */
 export interface CodeScanningAnalysisTool {
   /**
    * The name of the tool used to generate the code scanning analysis.

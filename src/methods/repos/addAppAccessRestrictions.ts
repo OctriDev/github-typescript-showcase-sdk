@@ -60,7 +60,7 @@ export function reposAddAppAccessRestrictions(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/apps`,
         operationId: "reposAddAppAccessRestrictions",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -69,12 +69,12 @@ export function reposAddAppAccessRestrictions(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, checkIntegration);
             }),
             "Integration",
@@ -125,7 +125,7 @@ export function reposSetAppAccessRestrictions(
         method: "PUT",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/apps`,
         operationId: "reposSetAppAccessRestrictions",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -134,12 +134,12 @@ export function reposSetAppAccessRestrictions(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, checkIntegration);
             }),
             "Integration",
@@ -189,7 +189,7 @@ export function reposRemoveAppAccessRestrictions(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/apps`,
         operationId: "reposRemoveAppAccessRestrictions",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -198,12 +198,12 @@ export function reposRemoveAppAccessRestrictions(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, (value, path) => {
+            checkResponse(response.data, (value, path) => {
               checkEach(value, path, checkIntegration);
             }),
             "Integration",
@@ -247,24 +247,24 @@ export function reposGetTeamsWithAccessToProtectedBranch(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/teams`,
         operationId: "reposGetTeamsWithAccessToProtectedBranch",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeam);
               }),
               "Team",
             ) as Team[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -316,25 +316,25 @@ export function reposAddTeamAccessRestrictions(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/teams`,
         operationId: "reposAddTeamAccessRestrictions",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeam);
               }),
               "Team",
             ) as Team[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -388,25 +388,25 @@ export function reposSetTeamAccessRestrictions(
         method: "PUT",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/teams`,
         operationId: "reposSetTeamAccessRestrictions",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeam);
               }),
               "Team",
             ) as Team[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -458,25 +458,25 @@ export function reposRemoveTeamAccessRestrictions(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/teams`,
         operationId: "reposRemoveTeamAccessRestrictions",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkTeam);
               }),
               "Team",
             ) as Team[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -515,24 +515,24 @@ export function reposGetUsersWithAccessToProtectedBranch(
         method: "GET",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/users`,
         operationId: "reposGetUsersWithAccessToProtectedBranch",
-        errors: { "404": "BasicError" },
+        errors: "BasicError",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -578,7 +578,7 @@ export function reposAddUserAccessRestrictions(
         method: "POST",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/users`,
         operationId: "reposAddUserAccessRestrictions",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -587,19 +587,19 @@ export function reposAddUserAccessRestrictions(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -646,7 +646,7 @@ export function reposSetUserAccessRestrictions(
         method: "PUT",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/users`,
         operationId: "reposSetUserAccessRestrictions",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -655,19 +655,19 @@ export function reposSetUserAccessRestrictions(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -713,7 +713,7 @@ export function reposRemoveUserAccessRestrictions(
         method: "DELETE",
         path: `/repos/${encodePathSegment(owner, "owner")}/${encodePathSegment(repo, "repo")}/branches/${encodePathSegment(branch, "branch")}/protection/restrictions/users`,
         operationId: "reposRemoveUserAccessRestrictions",
-        errors: { "422": "ValidationError" },
+        errors: "ValidationError",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -722,19 +722,19 @@ export function reposRemoveUserAccessRestrictions(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResources(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, (value, path) => {
+              checkResponse(response.data, (value, path) => {
                 checkEach(value, path, checkSimpleUser);
               }),
               "SimpleUser",
             ) as SimpleUser[],
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -788,17 +788,17 @@ export function reposRenameBranch(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBranchWithProtection),
+              checkResponse(response.data, checkBranchWithProtection),
               "BranchWithProtection",
             ) as BranchWithProtection,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
